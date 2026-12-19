@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test output
+playwright-report/
+test-results/
+blob-report/
+coverage/
+.lighthouseci/
+
+# Local environment files (may hold settings; never commit)
+.env
+.env.*
+
+# PRIVACY safety net: survey data never enters this public repo (AGENTS.md rule 1)
+*.csv
+*.xlsx
+*.xls
+*.rds
+*.RData
+*.rda
+*.sav
+*.dta
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
