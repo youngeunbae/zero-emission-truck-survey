@@ -1,0 +1,96 @@
+/* Design tokens (SPEC §8): every color, font size and spacing value used by the site.
+   Components use these variables only; no raw hex values elsewhere.
+   Light values first, then dark. Dark applies when the device prefers dark and the
+   visitor hasn't chosen light, or when the visitor picks dark with the theme button. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --color-bg: #ffffff;
+  --color-surface: #f5f6f7;
+  --color-text: #1b1d1f;
+  --color-text-muted: #545a61;
+  --color-border: #d9dcdf;
+  --color-control-border: #767c83;
+  --color-link: #1a5fb4;
+  --color-accent: #1a5fb4;
+  --color-focus: #1a5fb4;
+
+  /* Truck types (never used in the same chart as fleet-size colors) */
+  --color-truck-bet: #257de0;
+  --color-truck-hfcet: #00b894;
+  --color-truck-cngt: #f2a600;
+  --color-truck-dt: #5c5c5c;
+
+  /* Fleet size */
+  --color-fleet-small: #4f7d2a;
+  --color-fleet-large: #e24d8b;
+
+  /* Typography: system fonts, so nothing loads from outside servers */
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  --line-height: 1.5;
+
+  /* Spacing scale (4 px steps) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Layout */
+  --content-max: 72rem;
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --target-min: 44px; /* touch targets (SPEC §9) */
+  --sticky-offset: 4rem; /* height kept clear under the sticky tab strip */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-bg: #131518;
+    --color-surface: #1d2024;
+    --color-text: #eceef0;
+    --color-text-muted: #aab1b8;
+    --color-border: #34393f;
+    --color-control-border: #8a9199;
+    --color-link: #8cc2ff;
+    --color-accent: #8cc2ff;
+    --color-focus: #8cc2ff;
+    --color-truck-bet: #338ced;
+    --color-truck-hfcet: #00a888;
+    --color-truck-cngt: #d28e05;
+    --color-truck-dt: #d6d6d6;
+    --color-fleet-small: #7cad45;
+    --color-fleet-large: #e8609c;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #131518;
+  --color-surface: #1d2024;
+  --color-text: #eceef0;
+  --color-text-muted: #aab1b8;
+  --color-border: #34393f;
+  --color-control-border: #8a9199;
+  --color-link: #8cc2ff;
+  --color-accent: #8cc2ff;
+  --color-focus: #8cc2ff;
+  --color-truck-bet: #338ced;
+  --color-truck-hfcet: #00a888;
+  --color-truck-cngt: #d28e05;
+  --color-truck-dt: #d6d6d6;
+  --color-fleet-small: #7cad45;
+  --color-fleet-large: #e8609c;
+}

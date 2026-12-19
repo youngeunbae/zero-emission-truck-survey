@@ -1,0 +1,54 @@
+/* Sticky tab strip (SPEC §7). Its height is reserved in --sticky-offset so that
+   keyboard focus is never hidden behind it (WCAG 2.2, "focus not obscured"). */
+.stripWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Scrolls sideways on narrow phones instead of wrapping. */
+.list {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.trigger {
+  flex: 0 0 auto;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  color: var(--color-text);
+}
+
+.trigger[data-state='active'] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.trigger:focus-visible {
+  outline-offset: -3px;
+}
+
+.panel {
+  padding-block: var(--space-6);
+}
+
+.panel:focus-visible {
+  outline-offset: 2px;
+}
