@@ -1,19 +1,21 @@
 import { Link } from 'react-router';
-import { Placeholder } from '../../components/Placeholder.tsx';
 import { aboutContent } from '../../content/about.ts';
 import { site } from '../../content/site.ts';
 import styles from './AboutPage.module.css';
 
+// The site title in the header is the page's only <h1>; "About" is a section heading.
 export function AboutPage() {
   return (
-    <div className={styles.about}>
+    <section className={styles.about} aria-labelledby="about-heading">
       <p>
         <Link to="/" className={styles.back}>
           ← {site.backToDashboard}
         </Link>
       </p>
-      <h1 className={styles.heading}>{aboutContent.heading}</h1>
-      <Placeholder heading={aboutContent.heading} text={aboutContent.placeholder} />
-    </div>
+      <h2 id="about-heading" className={styles.heading}>
+        {aboutContent.heading}
+      </h2>
+      <p className={styles.placeholder}>{aboutContent.placeholder}</p>
+    </section>
   );
 }

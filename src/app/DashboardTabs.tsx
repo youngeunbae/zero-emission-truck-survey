@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { site, tabLabels } from '../content/site.ts';
 import styles from './DashboardTabs.module.css';
+import { TabErrorBoundary } from './TabErrorBoundary.tsx';
 import { DEFAULT_TAB, isTabId, TAB_IDS, tabPath, type TabId } from './tabs.ts';
 
 // Each tab's code loads only when the tab is opened (SPEC §10: smaller first load).
@@ -54,9 +55,11 @@ export function DashboardTabs() {
         const Panel = panels[id];
         return (
           <Tabs.Content key={id} value={id} className={styles.panel}>
-            <Suspense fallback={<p>{site.loading}</p>}>
-              <Panel />
-            </Suspense>
+            <TabErrorBoundary>
+              <Suspense fallback={<p>{site.loading}</p>}>
+                <Panel />
+              </Suspense>
+            </TabErrorBoundary>
           </Tabs.Content>
         );
       })}
