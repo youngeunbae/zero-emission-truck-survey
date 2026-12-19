@@ -1,0 +1,45 @@
+# Publishes each pull request to its own preview address, e.g.
+# https://youngeunbae.github.io/zero-emission-truck-survey/pr-preview/pr-12/
+# and posts the link on the PR. The preview is removed when the PR closes.
+name: PR preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    # Fork PRs can't write to this repo; previews are for branches in this repo only.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: github.event.action != 'closed'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Build for the preview address
+        if: github.event.action != 'closed'
+        run: |
+          npm ci
+          npm run build
+          npm run check:privacy
+        env:
+          BASE_PATH: /zero-emission-truck-survey/pr-preview/pr-${{ github.event.number }}/
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto
+          wait-for-pages-deployment: false
+          qr-code: false

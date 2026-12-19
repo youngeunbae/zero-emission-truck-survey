@@ -20,7 +20,9 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:update": "playwright test --update-snapshots",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run e2e"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:privacy && npm run build && npm run check:privacy && npm run e2e && npm run lighthouse",
+    "check:privacy": "node scripts/check-privacy.ts",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@radix-ui/react-tabs": "1.2.6",
@@ -31,6 +33,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.18.0",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
