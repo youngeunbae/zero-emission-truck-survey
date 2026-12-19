@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   checkDataJsonKeys,
   collectJsonKeys,
+  findForbiddenJsonKeys,
   findRespondentIds,
   hasForbiddenExtension,
   shouldScanContent,
@@ -12,7 +13,18 @@ const id = (prefix: string, digits: string) => prefix + digits;
 
 describe('privacy rules', () => {
   it('blocks data file types, in any letter case', () => {
-    for (const f of ['a.csv', 'b/C.XLSX', 'm.rds', 'x.RData', 's.sav', 'd.dta', 'p.parquet']) {
+    for (const f of [
+      'a.csv',
+      'b/C.XLSX',
+      'm.rds',
+      'x.RData',
+      's.sav',
+      'd.dta',
+      'p.parquet',
+      'z.zip',
+      'a.csv.gz',
+      'w.xlsm',
+    ]) {
       expect(hasForbiddenExtension(f)).toBe(true);
     }
     for (const f of ['src/App.tsx', 'public/data/kpi.json', 'README.md']) {
@@ -30,6 +42,18 @@ describe('privacy rules', () => {
     expect(findRespondentIds(`${id('en', '_99')}`)).toHaveLength(1);
   });
 
+  it('finds IDs inside longer names', () => {
+    const cases = [
+      `resp_${id('en', '12')}`, // underscore before
+      `${id('sp', '03')}_wave`, // underscore after
+      `id${id('Pilot', '07')}`, // camelCase
+      id('en', '1234'), // four digits
+      `${id('en', '12')}b`, // trailing letter
+      `data/${id('sp', '03')}/notes.md`, // folder name
+    ];
+    for (const text of cases) expect(findRespondentIds(text), text).toHaveLength(1);
+  });
+
   it('ignores ordinary words and numbers', () => {
     const text = 'open 2023, spend 12, tokens, sp, en dash, pilot survey, lengthen12x, en1';
     expect(findRespondentIds(text)).toEqual([]);
@@ -44,6 +68,11 @@ describe('privacy rules', () => {
   it('collects JSON keys at every depth', () => {
     const keys = collectJsonKeys({ a: 1, b: [{ c: 2 }, { d: { e: 3 } }] });
     expect([...keys].sort()).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('finds forbidden keys in any JSON', () => {
+    expect(findForbiddenJsonKeys(new Set(['n', 'Respondent_ID']))).toEqual(['Respondent_ID']);
+    expect(findForbiddenJsonKeys(new Set(['n', 'group']))).toEqual([]);
   });
 
   it('rejects forbidden and unapproved JSON fields', () => {

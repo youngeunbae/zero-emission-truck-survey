@@ -14,17 +14,41 @@ export const FORBIDDEN_EXTENSIONS = [
   '.dta',
   '.parquet',
   '.feather',
+  '.arrow',
+  '.qs',
+  '.xlsm',
+  '.ods',
+  '.sas7bdat',
+  '.zsav',
+  '.por',
+  // Archives could hide any of the above.
+  '.zip',
+  '.gz',
+  '.7z',
+  '.tar',
 ] as const;
 
-/** Respondent IDs look like the letters en, sp or pilot followed by two or three digits. */
-export const RESPONDENT_ID_PATTERN = /\b(?:en|sp|pilot)[-_]?\d{2,3}\b/gi;
+/** Respondent IDs look like the letters en, sp or pilot followed by digits. The
+ *  pattern also catches them inside names such as resp_<id>, <id>_wave or camelCase,
+ *  but not inside ordinary words (a letter right before "en" means it's a word). */
+export const RESPONDENT_ID_PATTERN = new RegExp(
+  [
+    // Not right after a letter, any letter case (also after _ or -, or before _wave)
+    '(?:(?<![A-Za-z])(?:[eE][nN]|[sS][pP]|[pP][iI][lL][oO][tT])',
+    // ...or a capitalized ID inside a camelCase name ("id" + "En" + digits)
+    '|(?<=[a-z])(?:E[nN]|S[pP]|P(?:ilot|ILOT)))',
+    // then an optional - or _, and 2-4 digits not followed by another digit
+    '[-_]?\\d{2,4}(?!\\d)',
+  ].join(''),
+  'g',
+);
 
 /** JSON keys that would reveal individual respondents. */
 export const FORBIDDEN_JSON_KEYS = ['respondent_id', 'original_id', 'wave', 'id_respondent'];
 
 /** Files that are not scanned for ID patterns: lock files hold random hashes,
  *  and images/fonts are binary. */
-const SKIP_CONTENT_SCAN = [/(^|\/)package-lock\.json$/, /\.(png|jpe?g|gif|webp|ico|woff2?|zip)$/i];
+const SKIP_CONTENT_SCAN = [/(^|\/)package-lock\.json$/, /\.(png|jpe?g|gif|webp|ico|woff2?)$/i];
 
 export function hasForbiddenExtension(path: string): boolean {
   const lower = path.toLowerCase();
@@ -57,6 +81,11 @@ export function collectJsonKeys(value: unknown, keys = new Set<string>()): Set<s
     }
   }
   return keys;
+}
+
+/** Forbidden keys in any JSON file (test fixtures, configs, data). */
+export function findForbiddenJsonKeys(keys: Set<string>): string[] {
+  return [...keys].filter((key) => FORBIDDEN_JSON_KEYS.includes(key.toLowerCase()));
 }
 
 /** Problems with the keys of one data JSON file: forbidden keys, and keys that are

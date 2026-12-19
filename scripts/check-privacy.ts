@@ -7,6 +7,7 @@ import { join, relative } from 'node:path';
 import {
   checkDataJsonKeys,
   collectJsonKeys,
+  findForbiddenJsonKeys,
   findRespondentIds,
   hasForbiddenExtension,
   shouldScanContent,
@@ -37,9 +38,16 @@ function walk(dir: string): string[] {
   });
 }
 
-function scan(files: string[], label: string) {
+function scan(files: string[], label: string, checkPaths: boolean) {
   for (const file of files) {
     const path = file.replaceAll('\\', '/');
+    // File and folder names count too (built-site asset names are random hashes, so
+    // they are skipped).
+    if (checkPaths && findRespondentIds(path).length > 0) {
+      problems.push(
+        `${label}: a file or folder name looks like a respondent ID (${path.length}-character path)`,
+      );
+    }
     if (hasForbiddenExtension(path)) {
       problems.push(`${label}: ${path}: data file type is not allowed`);
       continue;
@@ -52,6 +60,24 @@ function scan(files: string[], label: string) {
         `${label}: ${path}:${line}: looks like a respondent ID (${match.length} characters)`,
       );
     }
+    if (path.endsWith('.json')) {
+      try {
+        for (const key of findForbiddenJsonKeys(collectJsonKeys(JSON.parse(text)))) {
+          problems.push(`${label}: ${path}: forbidden field "${key}"`);
+        }
+      } catch {
+        // Not plain JSON (e.g. tsconfig with comments); the text scan above still ran.
+      }
+    }
+  }
+}
+
+// Commit messages and the branch name (AGENTS.md rule 2). CI passes them in
+// PRIVACY_EXTRA_TEXT; locally this is usually empty.
+function scanExtraText() {
+  const text = process.env.PRIVACY_EXTRA_TEXT ?? '';
+  for (const { line } of findRespondentIds(text)) {
+    problems.push(`commit messages or branch name, line ${line}: looks like a respondent ID`);
   }
 }
 
@@ -68,9 +94,10 @@ function checkDataJson(files: string[]) {
 }
 
 const files = repoFiles().map((f) => f.replaceAll('\\', '/'));
-scan(files, 'repo');
+scan(files, 'repo', true);
 checkDataJson(files);
-if (existsSync(join(root, 'dist'))) scan(walk(join(root, 'dist')), 'built site');
+scanExtraText();
+if (existsSync(join(root, 'dist'))) scan(walk(join(root, 'dist')), 'built site', false);
 
 if (problems.length > 0) {
   console.error('Privacy check FAILED:\n' + problems.map((p) => `  - ${p}`).join('\n'));
