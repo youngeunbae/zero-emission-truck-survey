@@ -11,7 +11,18 @@ export function Layout() {
 
   return (
     <div className={styles.page}>
-      <a href="#main" className={styles.skipLink}>
+      {/* With hash routing, a plain "#main" link would be read as a page address,
+          so the click is handled here: move focus to the main content instead. */}
+      <a
+        href="#main"
+        className={styles.skipLink}
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById('main');
+          main?.focus();
+          main?.scrollIntoView();
+        }}
+      >
         {site.skipLink}
       </a>
       <Header />

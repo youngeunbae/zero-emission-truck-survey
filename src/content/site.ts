@@ -13,6 +13,8 @@ export const site = {
   themeToDark: 'Switch to dark theme',
   themeToLight: 'Switch to light theme',
   loading: 'Loading…',
+  tabLoadError: 'This section could not be loaded. The site may have just been updated.',
+  reload: 'Reload the page',
   footer: {
     copyright: '© 2026 Youngeun Bae',
     contentLicense: 'Visualizations and text: CC BY 4.0',

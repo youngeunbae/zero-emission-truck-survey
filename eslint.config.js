@@ -12,7 +12,7 @@ export default tseslint.config(
     extends: [js.configs.recommended, ...tseslint.configs.strict, prettier],
     languageOptions: {
       ecmaVersion: 2022,
-      globals: { ...globals.browser, ...globals.node },
+      globals: globals.browser,
     },
     plugins: {
       'react-hooks': reactHooks,
@@ -23,5 +23,10 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-explicit-any': 'error',
     },
+  },
+  {
+    // Node-only code: tests, scripts and tool configs (not shipped to the browser).
+    files: ['tests/**', 'scripts/**', '*.config.ts', '*.config.js'],
+    languageOptions: { globals: globals.node },
   },
 );

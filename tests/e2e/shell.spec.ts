@@ -63,7 +63,8 @@ test('About page opens from the header and links back', async ({ page }) => {
   await page.goto('./#/fleet');
   await page.getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL(/#\/about$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'About' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await page.getByRole('link', { name: /Back to the dashboard/ }).click();
   await expect(page.getByRole('tab', { name: 'Fleet overview' })).toHaveAttribute(
     'aria-selected',
@@ -75,7 +76,11 @@ test('theme button switches between light and dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./#/fleet');
   const html = page.locator('html');
-  await expect(html).toHaveAttribute('data-theme', 'light');
+  // Before any click the page follows the device setting, with no override.
+  await expect(html).not.toHaveAttribute('data-theme');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
@@ -120,3 +125,22 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+test('skip link moves focus to the main content without changing the tab', async ({ page }) => {
+  await page.goto('./#/simulator');
+  // Focused directly: Safari's engine skips links on Tab unless a setting is on.
+  const skip = page.getByRole('link', { name: 'Skip to main content' });
+  await skip.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/simulator$/);
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('a tab whose code fails to load shows a message, not a blank page', async ({ page }) => {
+  await page.route('**/assets/PolicyTab-*.js', (route) => route.abort());
+  await page.goto('./#/fleet');
+  await page.getByRole('tab', { name: 'Policy & technologies' }).click();
+  await expect(page.getByRole('alert')).toContainText('could not be loaded');
+  await expect(page.getByRole('button', { name: 'Reload the page' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
