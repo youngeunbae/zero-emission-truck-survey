@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./index-BBd15Tof.js";var r={placeholder:`TODO(Yune): content for this tab arrives in a later milestone.`},i=t();function a(){return i.jsx(e,{heading:n.fleet,text:r.placeholder})}export{a as FleetTab};
