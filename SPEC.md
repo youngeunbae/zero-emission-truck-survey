@@ -111,7 +111,7 @@ zero-emission-truck-survey/   (public)
 │   ├── unit/              # Vitest: model, selectors, formatting
 │   ├── golden/            # simulator_cases.json (written by the private repo's R script)
 │   └── e2e/               # Playwright: flows, accessibility (axe), screenshots
-├── scripts/check-privacy.mjs   # CI guard: fails on any .csv/.xlsx or respondent-ID pattern
+├── scripts/check-privacy.ts    # CI guard: fails on any .csv/.xlsx or respondent-ID pattern
 ├── .github/workflows/     # ci.yml (checks on every PR), deploy.yml (Pages), pr-preview.yml
 ├── package.json, package-lock.json, vite.config.ts, tsconfig.json,
 ├── playwright.config.ts, eslint.config.js, .prettierrc

@@ -20,6 +20,7 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "tests",
-    "src/app/tabs.ts"
+    "src/app/tabs.ts",
+    "scripts"
   ]
 }
