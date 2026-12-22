@@ -43,25 +43,6 @@
       }
     }
   },
-  "location_by_operation_type": {
-    "values": [1, 2, 3],
-    "groups": {
-      "1": {
-        "n": 30,
-        "counts": [22, 2, 6]
-      },
-      "2": {
-        "n": 3,
-        "counts": null,
-        "suppressed": true
-      },
-      "3": {
-        "n": 20,
-        "counts": null,
-        "suppressed": true
-      }
-    }
-  },
   "access_onsite": {
     "values": [1, 2, 3],
     "groups": {

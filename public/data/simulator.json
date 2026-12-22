@@ -7,7 +7,6 @@
       "robust_t": null,
       "robust_p": null,
       "stars": null,
-      "type": "constant",
       "fixed": true
     },
     {
@@ -17,7 +16,6 @@
       "robust_t": 3.798,
       "robust_p": 0.0001,
       "stars": "***",
-      "type": "constant",
       "fixed": false
     },
     {
@@ -27,7 +25,6 @@
       "robust_t": -2.443,
       "robust_p": 0.0146,
       "stars": "**",
-      "type": "constant",
       "fixed": false
     },
     {
@@ -37,7 +34,6 @@
       "robust_t": 2.276,
       "robust_p": 0.0228,
       "stars": "***",
-      "type": "constant",
       "fixed": false
     },
     {
@@ -47,7 +43,6 @@
       "robust_t": -0.723,
       "robust_p": 0.4697,
       "stars": null,
-      "type": "constant",
       "fixed": false
     },
     {
@@ -57,7 +52,6 @@
       "robust_t": 0.579,
       "robust_p": 0.5626,
       "stars": null,
-      "type": "constant",
       "fixed": false
     },
     {
@@ -67,7 +61,6 @@
       "robust_t": -2.334,
       "robust_p": 0.0196,
       "stars": "**",
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -77,7 +70,6 @@
       "robust_t": -1.122,
       "robust_p": 0.2619,
       "stars": null,
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -87,7 +79,6 @@
       "robust_t": -1.481,
       "robust_p": 0.1386,
       "stars": "*",
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -97,7 +88,6 @@
       "robust_t": 4.625,
       "robust_p": 0,
       "stars": "***",
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -107,7 +97,6 @@
       "robust_t": 1.144,
       "robust_p": 0.2526,
       "stars": "*",
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -117,7 +106,6 @@
       "robust_t": 0.055,
       "robust_p": 0.9561,
       "stars": null,
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -127,7 +115,6 @@
       "robust_t": -2.462,
       "robust_p": 0.0138,
       "stars": "**",
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -137,7 +124,6 @@
       "robust_t": 0.759,
       "robust_p": 0.4479,
       "stars": null,
-      "type": "attribute",
       "fixed": false
     },
     {
@@ -147,7 +133,6 @@
       "robust_t": 3.51,
       "robust_p": 0.0004,
       "stars": "***",
-      "type": "scale",
       "fixed": false
     },
     {
@@ -157,7 +142,6 @@
       "robust_t": 1.312,
       "robust_p": 0.1895,
       "stars": "**",
-      "type": "scale",
       "fixed": false
     }
   ],
@@ -1301,172 +1285,136 @@
         {
           "variable": "bet_pcost",
           "value": 1.5,
-          "uses_judgment": "partly",
           "sources": [
             "ICCT_TCO",
             "HVIP_eCascadia"
-          ],
-          "rationale": "($420k - $150k drayage voucher) / $185k diesel = 1.46, nearest level 1.5. Small fleets eligible for the enhanced voucher (up to $330k, max 5 per fleet) would be ~0.5."
+          ]
         },
         {
           "variable": "hfcet_pcost",
           "value": 2,
-          "uses_judgment": "yes",
           "sources": [
             "HVIP_eCascadia",
             "HVIP_CCJ"
-          ],
-          "rationale": "No published FCET tractor price found. Judgment: about $600k list less $240k voucher = 1.9-2.0x diesel."
+          ]
         },
         {
           "variable": "cngt_pcost",
           "value": 1.3,
-          "uses_judgment": "yes",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Paper design level for unsubsidized CNG; ~$50k engine/tank premium (judgment). No ZEV voucher for CNG."
+          ]
         },
         {
           "variable": "dt_pcost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference alternative."
+          ]
         },
         {
           "variable": "bet_ocost",
           "value": 0.8,
-          "uses_judgment": "partly",
           "sources": [
             "ICCT_TCO"
-          ],
-          "rationale": "At $0.25/kWh and 1.79 kWh/mi, energy is ~$0.45/mi vs ~$0.77/mi diesel (6.5 mpg, $5/gal; mpg is judgment). Depot/public mix and demand charges push it up, so 0.8 rather than 0.6."
+          ]
         },
         {
           "variable": "hfcet_ocost",
           "value": 2,
-          "uses_judgment": "partly",
           "sources": [
             "H2FCP",
             "KU2025",
             "DANIEL2026"
-          ],
-          "rationale": "Fleet-scale heavy-duty H2 is about $10-16/kg: transit offtake contracts near $10/kg (H2FCP 2026); delivered LH2 $9-12/kg plus station cost (Ku et al. 2025); delivered cost to CA stations up to ~$16/kg before $1-4/kg dispensing (Daniel et al. 2026). At $12-16/kg and 7.5 mi/kg plus ~$0.25/mi maintenance = ~190-245% of diesel (~$0.97/mi). Light-duty retail ($34.55/kg) would give ~520%. mi/kg and maintenance are judgment. Outside tested range."
+          ]
         },
         {
           "variable": "cngt_ocost",
           "value": 0.9,
-          "uses_judgment": "yes",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Paper design level; CNG/RNG cheaper per mile than diesel with LCFS credits (judgment)."
+          ]
         },
         {
           "variable": "dt_ocost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference."
+          ]
         },
         {
           "variable": "bet_range",
           "value": 2,
-          "uses_judgment": "partly",
           "sources": [
             "HVIP_CATALOG"
-          ],
-          "rationale": "HVIP lists 13 Class 8 BET tractor models (31 battery options, 240-705 kWh, median 396 kWh) but states range only for eCascadia (155 mi at 291 kWh, 230 mi at 438 kWh, about 1.9 kWh/mi). Applying 1.9 kWh/mi to all options gives a mean of ~215 mi and median ~210 mi, so 200 mi. Using the largest battery per model gives ~265 mi. Tesla Semi (300/500 mi claimed) has no kWh listed and is excluded."
+          ]
         },
         {
           "variable": "hfcet_range",
           "value": 4,
-          "uses_judgment": "partly",
           "sources": [
             "HVIP_CATALOG"
-          ],
-          "rationale": "Hyundai XCIENT Fuel Cell is the only current HVIP fuel cell tractor with a stated range (450 mi with full load, spec sheet); Nikola TRE FCEV is archived. 450 mi sits between levels; 400 mi chosen as conservative (judgment)."
+          ]
         },
         {
           "variable": "cngt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "dt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "bet_offsite_binary",
           "value": 0,
-          "uses_judgment": "partly",
           "sources": [
             "TI_HUBS",
             "EC_ROADMAP"
-          ],
-          "rationale": "Conservative assumption (Yune, 2026-12-03). About 19 public or semi-public truck charging sites operate in Southern California (EC, Apr 2026), mostly near the ports and in the Inland Empire, but most are charging-as-a-service depots that need reservations or subscriptions, their business outlook is uncertain, and no study measures drive times from drayage yards to these hubs. Setting 1 instead raises the small-fleet BET share under the mandate by about 5 points; large fleets are barely affected."
+          ]
         },
         {
           "variable": "hfcet_offsite_binary",
           "value": 0,
-          "uses_judgment": "yes",
           "sources": [
             "H2FCP"
-          ],
-          "rationale": "Very few heavy-duty hydrogen stations operate; most drayage yards have none within 20 min (judgment)."
+          ]
         },
         {
           "variable": "cngt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed by design."
+          ]
         },
         {
           "variable": "dt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed by design."
+          ]
         },
         {
           "variable": "bet_onsite",
           "value": 0.6,
-          "uses_judgment": "partly",
           "sources": [
             "CARB2019",
             "SCE_CRT",
             "MOYER"
-          ],
-          "rationale": "Make-ready is about half of a depot charging project (CARB 2019: $55k site upgrade vs $50k charger). SCE Charge Ready Transport builds make-ready at low or no cost; Moyer can fund 50-60% of eligible cost but is competitive; EnergIIZE Fast Track closed July 2025; HVIP funds vehicles only. Typical fleet pays ~60% (judgment); a fleet stacking CRT and Moyer could pay ~30-40%."
+          ]
         },
         {
           "variable": "hfcet_onsite",
           "value": 0.8,
-          "uses_judgment": "yes",
           "sources": [
             "MOYER",
             "ENERGIIZE"
-          ],
-          "rationale": "Moyer Ch. 10 funds new hydrogen stations at 50-60% of eligible cost, but awards are competitive and few fleets receive them; the EnergIIZE hydrogen lane (50-75%) is closed. Typical fleet pays ~80% (judgment)."
+          ]
         }
       ]
     },
@@ -1476,162 +1424,126 @@
         {
           "variable": "bet_pcost",
           "value": 1,
-          "uses_judgment": "partly",
           "sources": [
             "PAPER",
             "HVIP_CCJ",
             "ICCT_TCO"
-          ],
-          "rationale": "Purchase price parity with diesel, the low end of the tested range (paper used 1.05 as \"incentive applied\"). Small-fleet HVIP (up to $330k) already brings a $420k truck to ~0.5x for small fleets."
+          ]
         },
         {
           "variable": "hfcet_pcost",
           "value": 1,
-          "uses_judgment": "partly",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Price parity with diesel, same as BET."
+          ]
         },
         {
           "variable": "cngt_pcost",
           "value": 1.3,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "No ZEV incentive for CNG."
+          ]
         },
         {
           "variable": "dt_pcost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference."
+          ]
         },
         {
           "variable": "bet_ocost",
           "value": 0.7,
-          "uses_judgment": "partly",
           "sources": [
             "PAPER",
             "ICCT_TCO"
-          ],
-          "rationale": "Paper level; assumes LCFS credits and EV truck rates lower electricity cost (judgment)."
+          ]
         },
         {
           "variable": "hfcet_ocost",
           "value": 1.5,
-          "uses_judgment": "partly",
           "sources": [
             "H2FCP",
             "KU2025"
-          ],
-          "rationale": "Subsidized long-term contracts near $10/kg (H2FCP 2026) with high station utilization (Ku et al. 2025): $10/kg and 7.5 mi/kg plus maintenance = ~165% of diesel, nearest level 150%. Outside tested range."
+          ]
         },
         {
           "variable": "cngt_ocost",
           "value": 0.9,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Unchanged."
+          ]
         },
         {
           "variable": "dt_ocost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference."
+          ]
         },
         {
           "variable": "bet_range",
           "value": 2,
-          "uses_judgment": "partly",
           "sources": [
             "HVIP_CATALOG"
-          ],
-          "rationale": "Technology held at Today."
+          ]
         },
         {
           "variable": "hfcet_range",
           "value": 4,
-          "uses_judgment": "yes",
-          "sources": [],
-          "rationale": "Technology held at Today."
+          "sources": []
         },
         {
           "variable": "cngt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "dt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "bet_offsite_binary",
           "value": 1,
-          "uses_judgment": "yes",
-          "sources": [],
-          "rationale": "Public funding builds charging hubs near fleets (judgment)."
+          "sources": []
         },
         {
           "variable": "hfcet_offsite_binary",
           "value": 1,
-          "uses_judgment": "yes",
-          "sources": [],
-          "rationale": "Public funding builds HD hydrogen stations near fleets (judgment)."
+          "sources": []
         },
         {
           "variable": "cngt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "dt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "bet_onsite",
           "value": 0.3,
-          "uses_judgment": "partly",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Paper's strongest level is 25% (incentives cover 75%); 0.3 is the nearest in-range level on the slider."
+          ]
         },
         {
           "variable": "hfcet_onsite",
           "value": 0.3,
-          "uses_judgment": "partly",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Same as BET."
+          ]
         }
       ]
     },
@@ -1641,172 +1553,136 @@
         {
           "variable": "bet_pcost",
           "value": 1,
-          "uses_judgment": "yes",
           "sources": [
             "ICCT_HVIP",
             "HVIP_eCascadia"
-          ],
-          "rationale": "Assumes ~$290k unsubsidized BET (Tesla Semi HVIP median shows this price point exists) and a smaller ~$100k voucher as prices fall: ($290k-$100k)/$185k = 1.03. Voucher taper is judgment."
+          ]
         },
         {
           "variable": "hfcet_pcost",
           "value": 1.2,
-          "uses_judgment": "yes",
           "sources": [
             "DOE_H2",
             "PAPER"
-          ],
-          "rationale": "DOE 2030 interim fuel cell target ($80/kW) narrows but does not close the gap; between paper levels 1.15 and 1.5 (judgment)."
+          ]
         },
         {
           "variable": "cngt_pcost",
           "value": 1.3,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Unchanged."
+          ]
         },
         {
           "variable": "dt_pcost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference."
+          ]
         },
         {
           "variable": "bet_ocost",
           "value": 0.5,
-          "uses_judgment": "partly",
           "sources": [
             "CARB2019",
             "BURNHAM2021"
-          ],
-          "rationale": "CARB ACT TCO 2030 regional tractor: electricity $0.17/kWh at 0.59 mi/kWh = $0.29/mi, plus maintenance 25% below diesel ($0.14/mi) = $0.43/mi vs diesel $0.82/mi ($4.60/gal at 7.3 mpg + $0.19/mi) = ~52%, before LCFS credits. Burnham et al. (2021) use 60% of ICE repair cost for BEV/FCEV."
+          ]
         },
         {
           "variable": "hfcet_ocost",
           "value": 0.9,
-          "uses_judgment": "partly",
           "sources": [
             "CARB2019",
             "DOE_H2"
-          ],
-          "rationale": "CARB ACT TCO 2030: hydrogen $5.70/kg at 13.9 mi/kg = $0.41/mi, maintenance equal to diesel ($0.19/mi) = $0.60/mi vs diesel $0.82/mi = ~73%. 90% is a more cautious setting given that 2024 prices far exceeded CARB 2019 projections. Requires roughly $6-7/kg dispensed hydrogen, near DOE targets."
+          ]
         },
         {
           "variable": "cngt_ocost",
           "value": 0.9,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Unchanged."
+          ]
         },
         {
           "variable": "dt_ocost",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Reference."
+          ]
         },
         {
           "variable": "bet_range",
           "value": 5,
-          "uses_judgment": "partly",
           "sources": [
             "ICCT_HVIP"
-          ],
-          "rationale": "500 mi long-range BETs are already offered (Tesla Semi); paper's top BET level."
+          ]
         },
         {
           "variable": "hfcet_range",
           "value": 7,
-          "uses_judgment": "partly",
           "sources": [
             "DOE_H2"
-          ],
-          "rationale": "DOE target basis is 750 mi; top tested level 700 mi."
+          ]
         },
         {
           "variable": "cngt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "dt_range",
           "value": 7,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "bet_offsite_binary",
           "value": 1,
-          "uses_judgment": "partly",
           "sources": [
             "TI_HUBS",
             "EC_ROADMAP"
-          ],
-          "rationale": "As technology advances and adoption scales up, charging-as-a-service business models gain traction (Yune, 2026-12-03). Cheaper chargers and higher truck volumes improve hub utilization and economics; 26+ Southern California truck charging sites were already in development as of Apr 2026 (EC), and station cost per kg/kWh falls as utilization rises (Ku et al. 2025)."
+          ]
         },
         {
           "variable": "hfcet_offsite_binary",
           "value": 1,
-          "uses_judgment": "yes",
           "sources": [
             "KU2025",
             "DANIEL2026"
-          ],
-          "rationale": "As technology advances and adoption scales up, fueling-as-a-service business models gain traction (Yune, 2026-12-03). Higher truck volumes raise station utilization, which lowers dispensing cost (Ku et al. 2025), and larger station networks lower delivered hydrogen cost (Daniel et al. 2026), making public heavy-duty stations near fleet yards viable. Assumes stations follow demand; timing is judgment."
+          ]
         },
         {
           "variable": "cngt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "dt_offsite_binary",
           "value": 1,
-          "uses_judgment": "no",
           "sources": [
             "PAPER"
-          ],
-          "rationale": "Fixed."
+          ]
         },
         {
           "variable": "bet_onsite",
           "value": 0.5,
-          "uses_judgment": "yes",
           "sources": [
             "CARB2019",
             "SCE_CRT",
             "MOYER"
-          ],
-          "rationale": "Advancing truck and charging technologies lower depot charging costs, partly offset by tapering incentives (Yune, 2026-12-03): 10 points below Today's market (60%). No sourced projection of charger cost decline was found, so the size of the drop is judgment."
+          ]
         },
         {
           "variable": "hfcet_onsite",
           "value": 0.7,
-          "uses_judgment": "yes",
           "sources": [
             "MOYER"
-          ],
-          "rationale": "Advancing fuel cell and hydrogen station technologies lower depot station costs, partly offset by tapering incentives (Yune, 2026-12-03): 10 points below Today's market (80%); size of the drop is judgment. Caveat: b_onsite_hfcet is positive and not significant (0.283, robust t 0.76), so in the model this change slightly lowers the HFCET share; treat it as having no reliable effect."
+          ]
         }
       ]
     }
