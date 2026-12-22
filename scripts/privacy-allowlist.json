@@ -16,7 +16,6 @@
       "groups",
       "large",
       "location",
-      "location_by_operation_type",
       "location_by_revenue",
       "n",
       "slots",
@@ -25,19 +24,6 @@
       "time_of_day_offsite",
       "time_of_day_onsite",
       "values"
-    ],
-    "public/data/data_version.json": [
-      "02",
-      "03",
-      "04a",
-      "04b",
-      "04c",
-      "04d",
-      "04e",
-      "04f",
-      "05",
-      "06",
-      "inputs_md5"
     ],
     "public/data/fleet_overview.json": [
       "all",
@@ -89,7 +75,6 @@
       "name",
       "order",
       "parameters",
-      "rationale",
       "robust_p",
       "robust_t",
       "scale",
@@ -98,8 +83,6 @@
       "sources",
       "stars",
       "t",
-      "type",
-      "uses_judgment",
       "utilities",
       "value",
       "variable"

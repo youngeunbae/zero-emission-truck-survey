@@ -140,7 +140,7 @@ zev-survey-data/   (private)
    - Every preset value in 04e exists as a level in 04d.
    - Tidy-tree proportions equal count / denominator (70, 49, 21).
 3. The site loads JSON at runtime with typed loaders in `src/data/`. Total data is well under 200 KB.
-4. If the CSVs change, re-run the R script and commit the new JSON to the public repo. The JSON records the hash of the CSVs it came from, so it's clear which data version is live.
+4. If the CSVs change, re-run the R script and commit the new JSON to the public repo. (Input fingerprints are not published; Yune decided 2026-12-22 that the site doesn't show a data version.)
 
 ### 5.2 Data disclosure (decided 2026-12-14)
 **v1 publishes no datasets.** File 01 (respondent level) is **never** made public, in any version. No CSV, respondent row or free-text answer goes into the public repo or the site. The site ships only the aggregated numbers its charts and tables display, plus the model parameters already published in the Choice Experiment paper (04a) and the simulator levels and presets (04d, 04e, 04f).

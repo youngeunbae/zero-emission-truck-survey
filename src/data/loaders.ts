@@ -9,7 +9,6 @@
 // parse raw JSON themselves (AGENTS.md §4).
 import {
   parseCharging,
-  parseDataVersion,
   parseFleetOverview,
   parsePolicy,
   parseSampleSizes,
@@ -29,7 +28,6 @@ export const DATA_FILES = {
   tidy_zev: (v: Json) => parseTidyTree(v, 'tidy_zev.json'),
   charging: parseCharging,
   simulator: parseSimulator,
-  data_version: parseDataVersion,
 } as const;
 
 export type DataFileName = keyof typeof DATA_FILES;

@@ -136,7 +136,7 @@ describe('charging (design §1 card 7, §5)', () => {
   });
 
   it('never publishes a break-down group under 5 fleets', () => {
-    for (const split of [charging.location_by_revenue, charging.location_by_operation_type]) {
+    for (const split of [charging.location_by_revenue]) {
       for (const group of Object.values(split.groups)) {
         if (group.n < 5) expect(group.counts).toBeNull();
       }
@@ -144,7 +144,7 @@ describe('charging (design §1 card 7, §5)', () => {
   });
 
   it('never leaves exactly one hidden group in a break-down (it could be subtracted out)', () => {
-    for (const split of [charging.location_by_revenue, charging.location_by_operation_type]) {
+    for (const split of [charging.location_by_revenue]) {
       const hidden = Object.values(split.groups).filter((g) => g.counts === null);
       expect(hidden.length).not.toBe(1);
     }

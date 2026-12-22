@@ -145,7 +145,6 @@ export interface TimeOfDay {
 export interface Charging {
   location: Distribution;
   location_by_revenue: Distribution<string>;
-  location_by_operation_type: Distribution<string>;
   access_onsite: Distribution;
   access_offsite: Distribution;
   duration_onsite: Distribution;
@@ -165,7 +164,6 @@ export interface Parameter {
   robust_t: number | null;
   robust_p: number | null;
   stars: string | null;
-  type: string;
   fixed: boolean;
 }
 export interface UtilitySet {
@@ -190,9 +188,7 @@ export interface AttributeLevel {
 export interface PresetLevel {
   variable: string;
   value: number;
-  uses_judgment: string;
   sources: string[];
-  rationale: string | null;
 }
 export interface Scenario {
   id: string;
@@ -209,10 +205,4 @@ export interface Simulator {
   chargers_kw: number[];
   scenarios: Scenario[];
   sources: Source[];
-}
-
-// --- data_version.json ---
-export interface DataVersion {
-  /** MD5 of each input CSV (files 02-06), keyed by file number. */
-  inputs_md5: Record<string, string>;
 }

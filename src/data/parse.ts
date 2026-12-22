@@ -26,7 +26,6 @@ import {
   TRUCK_IDS,
   type AttributeLevel,
   type Charging,
-  type DataVersion,
   type Distribution,
   type FleetOverview,
   type GroupCounts,
@@ -270,7 +269,6 @@ function timeOfDay(value: Json, path: string): TimeOfDay {
 const CHARGING_KEYS = [
   'location',
   'location_by_revenue',
-  'location_by_operation_type',
   'access_onsite',
   'access_offsite',
   'duration_onsite',
@@ -296,7 +294,6 @@ export function parseCharging(value: Json, path = 'charging.json'): Charging {
   return {
     location,
     location_by_revenue: split('location_by_revenue'),
-    location_by_operation_type: split('location_by_operation_type'),
     access_onsite: d('access_onsite'),
     access_offsite: d('access_offsite'),
     duration_onsite: d('duration_onsite'),
@@ -320,7 +317,7 @@ export function parseSimulator(value: Json, path = 'simulator.json'): Simulator 
     `${path} > parameters`,
     (v, p): Parameter => {
       const x = obj(v, p);
-      exactKeys(x, ['name', 'estimate', 't', 'robust_t', 'robust_p', 'stars', 'type', 'fixed'], p);
+      exactKeys(x, ['name', 'estimate', 't', 'robust_t', 'robust_p', 'stars', 'fixed'], p);
       return {
         name: str(field(x, 'name', p), `${p} > name`),
         estimate: num(field(x, 'estimate', p), `${p} > estimate`),
@@ -328,7 +325,6 @@ export function parseSimulator(value: Json, path = 'simulator.json'): Simulator 
         robust_t: nullable(field(x, 'robust_t', p), `${p} > robust_t`, num),
         robust_p: nullable(field(x, 'robust_p', p), `${p} > robust_p`, num),
         stars: nullable(field(x, 'stars', p), `${p} > stars`, str),
-        type: str(field(x, 'type', p), `${p} > type`),
         fixed: bool(field(x, 'fixed', p), `${p} > fixed`),
       };
     },
@@ -385,13 +381,11 @@ export function parseSimulator(value: Json, path = 'simulator.json'): Simulator 
       id: str(field(x, 'id', p), `${p} > id`),
       levels: arr(field(x, 'levels', p), `${p} > levels`, (lv, lp) => {
         const l = obj(lv, lp);
-        exactKeys(l, ['variable', 'value', 'uses_judgment', 'sources', 'rationale'], lp);
+        exactKeys(l, ['variable', 'value', 'sources'], lp);
         return {
           variable: str(field(l, 'variable', lp), `${lp} > variable`),
           value: num(field(l, 'value', lp), `${lp} > value`),
-          uses_judgment: str(field(l, 'uses_judgment', lp), `${lp} > uses_judgment`),
           sources: arr(field(l, 'sources', lp), `${lp} > sources`, str),
-          rationale: nullable(field(l, 'rationale', lp), `${lp} > rationale`, str),
         };
       }),
     };
@@ -445,10 +439,4 @@ export function parseSimulator(value: Json, path = 'simulator.json'): Simulator 
     scenarios,
     sources,
   };
-}
-
-export function parseDataVersion(value: Json, path = 'data_version.json'): DataVersion {
-  const o = obj(value, path);
-  exactKeys(o, ['inputs_md5'], path);
-  return { inputs_md5: dict(field(o, 'inputs_md5', path), `${path} > inputs_md5`, str) };
 }
