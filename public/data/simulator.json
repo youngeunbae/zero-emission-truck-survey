@@ -1,0 +1,1892 @@
+{
+  "parameters": [
+    {
+      "name": "asc_bet",
+      "estimate": 0,
+      "t": null,
+      "robust_t": null,
+      "robust_p": null,
+      "stars": null,
+      "type": "constant",
+      "fixed": true
+    },
+    {
+      "name": "asc_bet_shift_adopter",
+      "estimate": 1.341,
+      "t": 3.462,
+      "robust_t": 3.798,
+      "robust_p": 0.0001,
+      "stars": "***",
+      "type": "constant",
+      "fixed": false
+    },
+    {
+      "name": "asc_hfcet",
+      "estimate": -1.078,
+      "t": -2.215,
+      "robust_t": -2.443,
+      "robust_p": 0.0146,
+      "stars": "**",
+      "type": "constant",
+      "fixed": false
+    },
+    {
+      "name": "asc_hfcet_shift_adopter",
+      "estimate": 2.086,
+      "t": 3.79,
+      "robust_t": 2.276,
+      "robust_p": 0.0228,
+      "stars": "***",
+      "type": "constant",
+      "fixed": false
+    },
+    {
+      "name": "asc_cngt",
+      "estimate": -0.983,
+      "t": -1.568,
+      "robust_t": -0.723,
+      "robust_p": 0.4697,
+      "stars": null,
+      "type": "constant",
+      "fixed": false
+    },
+    {
+      "name": "asc_dt",
+      "estimate": 0.302,
+      "t": 0.693,
+      "robust_t": 0.579,
+      "robust_p": 0.5626,
+      "stars": null,
+      "type": "constant",
+      "fixed": false
+    },
+    {
+      "name": "b_pcost",
+      "estimate": -0.358,
+      "t": -2.29,
+      "robust_t": -2.334,
+      "robust_p": 0.0196,
+      "stars": "**",
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_ocost_small_fleet",
+      "estimate": -0.645,
+      "t": -1.405,
+      "robust_t": -1.122,
+      "robust_p": 0.2619,
+      "stars": null,
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_ocost_large_fleet",
+      "estimate": -0.954,
+      "t": -1.823,
+      "robust_t": -1.481,
+      "robust_p": 0.1386,
+      "stars": "*",
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_range",
+      "estimate": 0.248,
+      "t": 5.627,
+      "robust_t": 4.625,
+      "robust_p": 0,
+      "stars": "***",
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_offsite_small_org",
+      "estimate": 0.267,
+      "t": 1.655,
+      "robust_t": 1.144,
+      "robust_p": 0.2526,
+      "stars": "*",
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_offsite_large_org",
+      "estimate": 0.013,
+      "t": 0.063,
+      "robust_t": 0.055,
+      "robust_p": 0.9561,
+      "stars": null,
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_onsite_bet",
+      "estimate": -1.024,
+      "t": -2.439,
+      "robust_t": -2.462,
+      "robust_p": 0.0138,
+      "stars": "**",
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "b_onsite_hfcet",
+      "estimate": 0.283,
+      "t": 0.687,
+      "robust_t": 0.759,
+      "robust_p": 0.4479,
+      "stars": null,
+      "type": "attribute",
+      "fixed": false
+    },
+    {
+      "name": "mu_unforced_dsl",
+      "estimate": 1.368,
+      "t": 3.701,
+      "robust_t": 3.51,
+      "robust_p": 0.0004,
+      "stars": "***",
+      "type": "scale",
+      "fixed": false
+    },
+    {
+      "name": "mu_unforced_ng",
+      "estimate": 0.594,
+      "t": 2.481,
+      "robust_t": 1.312,
+      "robust_p": 0.1895,
+      "stars": "**",
+      "type": "scale",
+      "fixed": false
+    }
+  ],
+  "utilities": [
+    {
+      "id": "V_forced_bet",
+      "choice_type": "forced",
+      "segment": "all",
+      "alternative": "bet",
+      "scale": null,
+      "formula": "V[[\"bet\"]] = asc_bet_value + b_pcost * bet_pcost + b_ocost_value * bet_ocost + b_range * bet_range + b_offsite_value * bet_offsite_binary + b_onsite_bet * bet_onsite"
+    },
+    {
+      "id": "V_forced_hfcet",
+      "choice_type": "forced",
+      "segment": "all",
+      "alternative": "hfcet",
+      "scale": null,
+      "formula": "V[[\"hfcet\"]] = asc_hfcet_value + b_pcost * hfcet_pcost + b_ocost_value * hfcet_ocost + b_range * hfcet_range + b_offsite_value * hfcet_offsite_binary + b_onsite_hfcet * hfcet_onsite"
+    },
+    {
+      "id": "V_unforced_dsl_bet",
+      "choice_type": "unforced",
+      "segment": "non_ngv",
+      "alternative": "bet",
+      "scale": "mu_unforced_dsl",
+      "formula": "V[[\"bet\"]] = mu_unforced_dsl*(asc_bet_value + b_pcost * bet_pcost + b_ocost_value * bet_ocost + b_range * bet_range + b_offsite_value * bet_offsite_binary + b_onsite_bet * bet_onsite)"
+    },
+    {
+      "id": "V_unforced_dsl_hfcet",
+      "choice_type": "unforced",
+      "segment": "non_ngv",
+      "alternative": "hfcet",
+      "scale": "mu_unforced_dsl",
+      "formula": "V[[\"hfcet\"]] = mu_unforced_dsl*(asc_hfcet_value + b_pcost * hfcet_pcost + b_ocost_value * hfcet_ocost + b_range * hfcet_range + b_offsite_value * hfcet_offsite_binary + b_onsite_hfcet * hfcet_onsite)"
+    },
+    {
+      "id": "V_unforced_dsl_dt",
+      "choice_type": "unforced",
+      "segment": "non_ngv",
+      "alternative": "dt",
+      "scale": "mu_unforced_dsl",
+      "formula": "V[[\"dt\"]] = mu_unforced_dsl*(asc_dt + b_pcost * dt_pcost + b_ocost_value * dt_ocost + b_range * dt_range + b_offsite_value * dt_offsite_binary)"
+    },
+    {
+      "id": "V_unforced_ng_bet",
+      "choice_type": "unforced",
+      "segment": "ngv",
+      "alternative": "bet",
+      "scale": "mu_unforced_ng",
+      "formula": "V[[\"bet\"]] = mu_unforced_ng*(asc_bet_value + b_pcost * bet_pcost + b_ocost_value * bet_ocost + b_range * bet_range + b_offsite_value * bet_offsite_binary + b_onsite_bet * bet_onsite)"
+    },
+    {
+      "id": "V_unforced_ng_hfcet",
+      "choice_type": "unforced",
+      "segment": "ngv",
+      "alternative": "hfcet",
+      "scale": "mu_unforced_ng",
+      "formula": "V[[\"hfcet\"]] = mu_unforced_ng*(asc_hfcet_value + b_pcost * hfcet_pcost + b_ocost_value * hfcet_ocost + b_range * hfcet_range + b_offsite_value * hfcet_offsite_binary + b_onsite_hfcet * hfcet_onsite)"
+    },
+    {
+      "id": "V_unforced_ng_cngt",
+      "choice_type": "unforced",
+      "segment": "ngv",
+      "alternative": "cngt",
+      "scale": "mu_unforced_ng",
+      "formula": "V[[\"cngt\"]] = mu_unforced_ng*(asc_cngt + b_pcost * cngt_pcost + b_ocost_value * cngt_ocost + b_range * cngt_range + b_offsite_value * cngt_offsite_binary)"
+    },
+    {
+      "id": "V_unforced_ng_dt",
+      "choice_type": "unforced",
+      "segment": "ngv",
+      "alternative": "dt",
+      "scale": "mu_unforced_ng",
+      "formula": "V[[\"dt\"]] = mu_unforced_ng*(asc_dt + b_pcost * dt_pcost + b_ocost_value * dt_ocost + b_range * dt_range + b_offsite_value * dt_offsite_binary)"
+    }
+  ],
+  "levels": [
+    {
+      "attribute": "emission",
+      "alternative": "bet",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0,
+      "display": "0% of diesel",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "emission",
+      "alternative": "cngt",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0.25,
+      "display": "25% of diesel",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "emission",
+      "alternative": "dt",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 1,
+      "display": "100% of diesel",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "emission",
+      "alternative": "hfcet",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0,
+      "display": "0% of diesel",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.5,
+      "display": "50%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.6,
+      "display": "60%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "bet",
+      "variable": "bet_ocost",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "cngt",
+      "variable": "cngt_ocost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "cngt",
+      "variable": "cngt_ocost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "cngt",
+      "variable": "cngt_ocost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "cngt",
+      "variable": "cngt_ocost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "dt",
+      "variable": "dt_ocost",
+      "control": "fixed",
+      "order": 1,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 1.1,
+      "display": "110%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 1.2,
+      "display": "120%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 1.3,
+      "display": "130%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 7,
+      "value": 1.5,
+      "display": "150%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 8,
+      "value": 2,
+      "display": "200%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 9,
+      "value": 3,
+      "display": "300%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "ocost",
+      "alternative": "hfcet",
+      "variable": "hfcet_ocost",
+      "control": "stepped_slider",
+      "order": 10,
+      "value": 4,
+      "display": "400%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "bet",
+      "variable": "bet_offsite_binary",
+      "control": "radio",
+      "order": 1,
+      "value": 0,
+      "display": "No",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "bet",
+      "variable": "bet_offsite_binary",
+      "control": "radio",
+      "order": 2,
+      "value": 1,
+      "display": "Yes",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "cngt",
+      "variable": "cngt_offsite_binary",
+      "control": "fixed",
+      "order": 1,
+      "value": 1,
+      "display": "Yes",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "dt",
+      "variable": "dt_offsite_binary",
+      "control": "fixed",
+      "order": 1,
+      "value": 1,
+      "display": "Yes",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "hfcet",
+      "variable": "hfcet_offsite_binary",
+      "control": "radio",
+      "order": 1,
+      "value": 0,
+      "display": "No",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "offsite_binary",
+      "alternative": "hfcet",
+      "variable": "hfcet_offsite_binary",
+      "control": "radio",
+      "order": 2,
+      "value": 1,
+      "display": "Yes",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.2,
+      "display": "20%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.3,
+      "display": "30%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.4,
+      "display": "40%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 0.5,
+      "display": "50%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 0.6,
+      "display": "60%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 7,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 8,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "bet",
+      "variable": "bet_onsite",
+      "control": "stepped_slider",
+      "order": 9,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.2,
+      "display": "20%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.3,
+      "display": "30%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.4,
+      "display": "40%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 0.5,
+      "display": "50%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 0.6,
+      "display": "60%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 7,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 8,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "onsite",
+      "alternative": "hfcet",
+      "variable": "hfcet_onsite",
+      "control": "stepped_slider",
+      "order": 9,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.5,
+      "display": "50%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.6,
+      "display": "60%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 7,
+      "value": 1.1,
+      "display": "110%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 8,
+      "value": 1.2,
+      "display": "120%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 9,
+      "value": 1.3,
+      "display": "130%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 10,
+      "value": 1.4,
+      "display": "140%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 11,
+      "value": 1.5,
+      "display": "150%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "bet",
+      "variable": "bet_pcost",
+      "control": "stepped_slider",
+      "order": 12,
+      "value": 2,
+      "display": "200%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 1.1,
+      "display": "110%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 1.2,
+      "display": "120%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "cngt",
+      "variable": "cngt_pcost",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 1.3,
+      "display": "130%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "dt",
+      "variable": "dt_pcost",
+      "control": "fixed",
+      "order": 1,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 0.5,
+      "display": "50%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 0.6,
+      "display": "60%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 0.7,
+      "display": "70%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 0.8,
+      "display": "80%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 0.9,
+      "display": "90%",
+      "in_tested_range": false,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 1,
+      "display": "100%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 7,
+      "value": 1.1,
+      "display": "110%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 8,
+      "value": 1.2,
+      "display": "120%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 9,
+      "value": 1.3,
+      "display": "130%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 10,
+      "value": 1.4,
+      "display": "140%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 11,
+      "value": 1.5,
+      "display": "150%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "pcost",
+      "alternative": "hfcet",
+      "variable": "hfcet_pcost",
+      "control": "stepped_slider",
+      "order": 12,
+      "value": 2,
+      "display": "200%",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 1.5,
+      "display": "150 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 2,
+      "display": "200 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 2.5,
+      "display": "250 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 3,
+      "display": "300 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 4,
+      "display": "400 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "bet",
+      "variable": "bet_range",
+      "control": "stepped_slider",
+      "order": 6,
+      "value": 5,
+      "display": "500 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "cngt",
+      "variable": "cngt_range",
+      "control": "fixed",
+      "order": 1,
+      "value": 7,
+      "display": "700 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "dt",
+      "variable": "dt_range",
+      "control": "fixed",
+      "order": 1,
+      "value": 7,
+      "display": "700 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "hfcet",
+      "variable": "hfcet_range",
+      "control": "stepped_slider",
+      "order": 1,
+      "value": 3,
+      "display": "300 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "hfcet",
+      "variable": "hfcet_range",
+      "control": "stepped_slider",
+      "order": 2,
+      "value": 4,
+      "display": "400 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "hfcet",
+      "variable": "hfcet_range",
+      "control": "stepped_slider",
+      "order": 3,
+      "value": 5,
+      "display": "500 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "hfcet",
+      "variable": "hfcet_range",
+      "control": "stepped_slider",
+      "order": 4,
+      "value": 6,
+      "display": "600 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "range",
+      "alternative": "hfcet",
+      "variable": "hfcet_range",
+      "control": "stepped_slider",
+      "order": 5,
+      "value": 7,
+      "display": "700 miles",
+      "in_tested_range": true,
+      "enters_utility": true
+    },
+    {
+      "attribute": "refuel_time",
+      "alternative": "cngt",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0.167,
+      "display": "10 min (fast-fill); 5-9 hr (time-fill)",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "refuel_time",
+      "alternative": "dt",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0.083,
+      "display": "5 min",
+      "in_tested_range": null,
+      "enters_utility": false
+    },
+    {
+      "attribute": "refuel_time",
+      "alternative": "hfcet",
+      "variable": null,
+      "control": "fixed",
+      "order": 1,
+      "value": 0.167,
+      "display": "10 min",
+      "in_tested_range": null,
+      "enters_utility": false
+    }
+  ],
+  "chargers_kw": [50, 150, 350, 1000],
+  "scenarios": [
+    {
+      "id": "today",
+      "levels": [
+        {
+          "variable": "bet_pcost",
+          "value": 1.5,
+          "uses_judgment": "partly",
+          "sources": [
+            "ICCT_TCO",
+            "HVIP_eCascadia"
+          ],
+          "rationale": "($420k - $150k drayage voucher) / $185k diesel = 1.46, nearest level 1.5. Small fleets eligible for the enhanced voucher (up to $330k, max 5 per fleet) would be ~0.5."
+        },
+        {
+          "variable": "hfcet_pcost",
+          "value": 2,
+          "uses_judgment": "yes",
+          "sources": [
+            "HVIP_eCascadia",
+            "HVIP_CCJ"
+          ],
+          "rationale": "No published FCET tractor price found. Judgment: about $600k list less $240k voucher = 1.9-2.0x diesel."
+        },
+        {
+          "variable": "cngt_pcost",
+          "value": 1.3,
+          "uses_judgment": "yes",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Paper design level for unsubsidized CNG; ~$50k engine/tank premium (judgment). No ZEV voucher for CNG."
+        },
+        {
+          "variable": "dt_pcost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference alternative."
+        },
+        {
+          "variable": "bet_ocost",
+          "value": 0.8,
+          "uses_judgment": "partly",
+          "sources": [
+            "ICCT_TCO"
+          ],
+          "rationale": "At $0.25/kWh and 1.79 kWh/mi, energy is ~$0.45/mi vs ~$0.77/mi diesel (6.5 mpg, $5/gal; mpg is judgment). Depot/public mix and demand charges push it up, so 0.8 rather than 0.6."
+        },
+        {
+          "variable": "hfcet_ocost",
+          "value": 2,
+          "uses_judgment": "partly",
+          "sources": [
+            "H2FCP",
+            "KU2025",
+            "DANIEL2026"
+          ],
+          "rationale": "Fleet-scale heavy-duty H2 is about $10-16/kg: transit offtake contracts near $10/kg (H2FCP 2026); delivered LH2 $9-12/kg plus station cost (Ku et al. 2025); delivered cost to CA stations up to ~$16/kg before $1-4/kg dispensing (Daniel et al. 2026). At $12-16/kg and 7.5 mi/kg plus ~$0.25/mi maintenance = ~190-245% of diesel (~$0.97/mi). Light-duty retail ($34.55/kg) would give ~520%. mi/kg and maintenance are judgment. Outside tested range."
+        },
+        {
+          "variable": "cngt_ocost",
+          "value": 0.9,
+          "uses_judgment": "yes",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Paper design level; CNG/RNG cheaper per mile than diesel with LCFS credits (judgment)."
+        },
+        {
+          "variable": "dt_ocost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference."
+        },
+        {
+          "variable": "bet_range",
+          "value": 2,
+          "uses_judgment": "partly",
+          "sources": [
+            "HVIP_CATALOG"
+          ],
+          "rationale": "HVIP lists 13 Class 8 BET tractor models (31 battery options, 240-705 kWh, median 396 kWh) but states range only for eCascadia (155 mi at 291 kWh, 230 mi at 438 kWh, about 1.9 kWh/mi). Applying 1.9 kWh/mi to all options gives a mean of ~215 mi and median ~210 mi, so 200 mi. Using the largest battery per model gives ~265 mi. Tesla Semi (300/500 mi claimed) has no kWh listed and is excluded."
+        },
+        {
+          "variable": "hfcet_range",
+          "value": 4,
+          "uses_judgment": "partly",
+          "sources": [
+            "HVIP_CATALOG"
+          ],
+          "rationale": "Hyundai XCIENT Fuel Cell is the only current HVIP fuel cell tractor with a stated range (450 mi with full load, spec sheet); Nikola TRE FCEV is archived. 450 mi sits between levels; 400 mi chosen as conservative (judgment)."
+        },
+        {
+          "variable": "cngt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "dt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "bet_offsite_binary",
+          "value": 0,
+          "uses_judgment": "partly",
+          "sources": [
+            "TI_HUBS",
+            "EC_ROADMAP"
+          ],
+          "rationale": "Conservative assumption (Yune, 2026-12-03). About 19 public or semi-public truck charging sites operate in Southern California (EC, Apr 2026), mostly near the ports and in the Inland Empire, but most are charging-as-a-service depots that need reservations or subscriptions, their business outlook is uncertain, and no study measures drive times from drayage yards to these hubs. Setting 1 instead raises the small-fleet BET share under the mandate by about 5 points; large fleets are barely affected."
+        },
+        {
+          "variable": "hfcet_offsite_binary",
+          "value": 0,
+          "uses_judgment": "yes",
+          "sources": [
+            "H2FCP"
+          ],
+          "rationale": "Very few heavy-duty hydrogen stations operate; most drayage yards have none within 20 min (judgment)."
+        },
+        {
+          "variable": "cngt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed by design."
+        },
+        {
+          "variable": "dt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed by design."
+        },
+        {
+          "variable": "bet_onsite",
+          "value": 0.6,
+          "uses_judgment": "partly",
+          "sources": [
+            "CARB2019",
+            "SCE_CRT",
+            "MOYER"
+          ],
+          "rationale": "Make-ready is about half of a depot charging project (CARB 2019: $55k site upgrade vs $50k charger). SCE Charge Ready Transport builds make-ready at low or no cost; Moyer can fund 50-60% of eligible cost but is competitive; EnergIIZE Fast Track closed July 2025; HVIP funds vehicles only. Typical fleet pays ~60% (judgment); a fleet stacking CRT and Moyer could pay ~30-40%."
+        },
+        {
+          "variable": "hfcet_onsite",
+          "value": 0.8,
+          "uses_judgment": "yes",
+          "sources": [
+            "MOYER",
+            "ENERGIIZE"
+          ],
+          "rationale": "Moyer Ch. 10 funds new hydrogen stations at 50-60% of eligible cost, but awards are competitive and few fleets receive them; the EnergIIZE hydrogen lane (50-75%) is closed. Typical fleet pays ~80% (judgment)."
+        }
+      ]
+    },
+    {
+      "id": "enhanced_policy",
+      "levels": [
+        {
+          "variable": "bet_pcost",
+          "value": 1,
+          "uses_judgment": "partly",
+          "sources": [
+            "PAPER",
+            "HVIP_CCJ",
+            "ICCT_TCO"
+          ],
+          "rationale": "Purchase price parity with diesel, the low end of the tested range (paper used 1.05 as \"incentive applied\"). Small-fleet HVIP (up to $330k) already brings a $420k truck to ~0.5x for small fleets."
+        },
+        {
+          "variable": "hfcet_pcost",
+          "value": 1,
+          "uses_judgment": "partly",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Price parity with diesel, same as BET."
+        },
+        {
+          "variable": "cngt_pcost",
+          "value": 1.3,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "No ZEV incentive for CNG."
+        },
+        {
+          "variable": "dt_pcost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference."
+        },
+        {
+          "variable": "bet_ocost",
+          "value": 0.7,
+          "uses_judgment": "partly",
+          "sources": [
+            "PAPER",
+            "ICCT_TCO"
+          ],
+          "rationale": "Paper level; assumes LCFS credits and EV truck rates lower electricity cost (judgment)."
+        },
+        {
+          "variable": "hfcet_ocost",
+          "value": 1.5,
+          "uses_judgment": "partly",
+          "sources": [
+            "H2FCP",
+            "KU2025"
+          ],
+          "rationale": "Subsidized long-term contracts near $10/kg (H2FCP 2026) with high station utilization (Ku et al. 2025): $10/kg and 7.5 mi/kg plus maintenance = ~165% of diesel, nearest level 150%. Outside tested range."
+        },
+        {
+          "variable": "cngt_ocost",
+          "value": 0.9,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Unchanged."
+        },
+        {
+          "variable": "dt_ocost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference."
+        },
+        {
+          "variable": "bet_range",
+          "value": 2,
+          "uses_judgment": "partly",
+          "sources": [
+            "HVIP_CATALOG"
+          ],
+          "rationale": "Technology held at Today."
+        },
+        {
+          "variable": "hfcet_range",
+          "value": 4,
+          "uses_judgment": "yes",
+          "sources": [],
+          "rationale": "Technology held at Today."
+        },
+        {
+          "variable": "cngt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "dt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "bet_offsite_binary",
+          "value": 1,
+          "uses_judgment": "yes",
+          "sources": [],
+          "rationale": "Public funding builds charging hubs near fleets (judgment)."
+        },
+        {
+          "variable": "hfcet_offsite_binary",
+          "value": 1,
+          "uses_judgment": "yes",
+          "sources": [],
+          "rationale": "Public funding builds HD hydrogen stations near fleets (judgment)."
+        },
+        {
+          "variable": "cngt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "dt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "bet_onsite",
+          "value": 0.3,
+          "uses_judgment": "partly",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Paper's strongest level is 25% (incentives cover 75%); 0.3 is the nearest in-range level on the slider."
+        },
+        {
+          "variable": "hfcet_onsite",
+          "value": 0.3,
+          "uses_judgment": "partly",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Same as BET."
+        }
+      ]
+    },
+    {
+      "id": "next_gen_zev",
+      "levels": [
+        {
+          "variable": "bet_pcost",
+          "value": 1,
+          "uses_judgment": "yes",
+          "sources": [
+            "ICCT_HVIP",
+            "HVIP_eCascadia"
+          ],
+          "rationale": "Assumes ~$290k unsubsidized BET (Tesla Semi HVIP median shows this price point exists) and a smaller ~$100k voucher as prices fall: ($290k-$100k)/$185k = 1.03. Voucher taper is judgment."
+        },
+        {
+          "variable": "hfcet_pcost",
+          "value": 1.2,
+          "uses_judgment": "yes",
+          "sources": [
+            "DOE_H2",
+            "PAPER"
+          ],
+          "rationale": "DOE 2030 interim fuel cell target ($80/kW) narrows but does not close the gap; between paper levels 1.15 and 1.5 (judgment)."
+        },
+        {
+          "variable": "cngt_pcost",
+          "value": 1.3,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Unchanged."
+        },
+        {
+          "variable": "dt_pcost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference."
+        },
+        {
+          "variable": "bet_ocost",
+          "value": 0.5,
+          "uses_judgment": "partly",
+          "sources": [
+            "CARB2019",
+            "BURNHAM2021"
+          ],
+          "rationale": "CARB ACT TCO 2030 regional tractor: electricity $0.17/kWh at 0.59 mi/kWh = $0.29/mi, plus maintenance 25% below diesel ($0.14/mi) = $0.43/mi vs diesel $0.82/mi ($4.60/gal at 7.3 mpg + $0.19/mi) = ~52%, before LCFS credits. Burnham et al. (2021) use 60% of ICE repair cost for BEV/FCEV."
+        },
+        {
+          "variable": "hfcet_ocost",
+          "value": 0.9,
+          "uses_judgment": "partly",
+          "sources": [
+            "CARB2019",
+            "DOE_H2"
+          ],
+          "rationale": "CARB ACT TCO 2030: hydrogen $5.70/kg at 13.9 mi/kg = $0.41/mi, maintenance equal to diesel ($0.19/mi) = $0.60/mi vs diesel $0.82/mi = ~73%. 90% is a more cautious setting given that 2024 prices far exceeded CARB 2019 projections. Requires roughly $6-7/kg dispensed hydrogen, near DOE targets."
+        },
+        {
+          "variable": "cngt_ocost",
+          "value": 0.9,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Unchanged."
+        },
+        {
+          "variable": "dt_ocost",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Reference."
+        },
+        {
+          "variable": "bet_range",
+          "value": 5,
+          "uses_judgment": "partly",
+          "sources": [
+            "ICCT_HVIP"
+          ],
+          "rationale": "500 mi long-range BETs are already offered (Tesla Semi); paper's top BET level."
+        },
+        {
+          "variable": "hfcet_range",
+          "value": 7,
+          "uses_judgment": "partly",
+          "sources": [
+            "DOE_H2"
+          ],
+          "rationale": "DOE target basis is 750 mi; top tested level 700 mi."
+        },
+        {
+          "variable": "cngt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "dt_range",
+          "value": 7,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "bet_offsite_binary",
+          "value": 1,
+          "uses_judgment": "partly",
+          "sources": [
+            "TI_HUBS",
+            "EC_ROADMAP"
+          ],
+          "rationale": "As technology advances and adoption scales up, charging-as-a-service business models gain traction (Yune, 2026-12-03). Cheaper chargers and higher truck volumes improve hub utilization and economics; 26+ Southern California truck charging sites were already in development as of Apr 2026 (EC), and station cost per kg/kWh falls as utilization rises (Ku et al. 2025)."
+        },
+        {
+          "variable": "hfcet_offsite_binary",
+          "value": 1,
+          "uses_judgment": "yes",
+          "sources": [
+            "KU2025",
+            "DANIEL2026"
+          ],
+          "rationale": "As technology advances and adoption scales up, fueling-as-a-service business models gain traction (Yune, 2026-12-03). Higher truck volumes raise station utilization, which lowers dispensing cost (Ku et al. 2025), and larger station networks lower delivered hydrogen cost (Daniel et al. 2026), making public heavy-duty stations near fleet yards viable. Assumes stations follow demand; timing is judgment."
+        },
+        {
+          "variable": "cngt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "dt_offsite_binary",
+          "value": 1,
+          "uses_judgment": "no",
+          "sources": [
+            "PAPER"
+          ],
+          "rationale": "Fixed."
+        },
+        {
+          "variable": "bet_onsite",
+          "value": 0.5,
+          "uses_judgment": "yes",
+          "sources": [
+            "CARB2019",
+            "SCE_CRT",
+            "MOYER"
+          ],
+          "rationale": "Advancing truck and charging technologies lower depot charging costs, partly offset by tapering incentives (Yune, 2026-12-03): 10 points below Today's market (60%). No sourced projection of charger cost decline was found, so the size of the drop is judgment."
+        },
+        {
+          "variable": "hfcet_onsite",
+          "value": 0.7,
+          "uses_judgment": "yes",
+          "sources": [
+            "MOYER"
+          ],
+          "rationale": "Advancing fuel cell and hydrogen station technologies lower depot station costs, partly offset by tapering incentives (Yune, 2026-12-03): 10 points below Today's market (80%); size of the drop is judgment. Caveat: b_onsite_hfcet is positive and not significant (0.283, robust t 0.76), so in the model this change slightly lowers the HFCET share; treat it as having no reliable effect."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ICCT_TCO",
+      "citation": "ICCT (2026), \"California's new incentive program could cause battery electric tractor-truck sales to skyrocket\", Table 1: diesel Class 8 $185,000, BET Class 8 $420,000; diesel $5/gal, electricity $0.25/kWh. https://theicct.org/?p=94554"
+    },
+    {
+      "id": "ICCT_HVIP",
+      "citation": "ICCT (2026), \"Truck electrification at a crossroads\": HVIP median prices 2025-26, Tesla Semi $290,000; eCascadia $460,000; VNR Electric $436,000. https://theicct.org/?p=91535"
+    },
+    {
+      "id": "HVIP_eCascadia",
+      "citation": "California HVIP, Freightliner eCascadia listing (2026): Class 8 base voucher $120,000; drayage $150,000; batteries 291/438 kWh; Hyundai Xcient FCET $240,000. https://californiahvip.org/vehicles/freightliner-ecascadia-battery-electric-tractor"
+    },
+    {
+      "id": "HVIP_CCJ",
+      "citation": "CCJ (2025, upd. 2026), \"HVIP returns\": $120k Class 8, $240k fuel cell; small fleets up to $330k (max 5 enhanced vouchers); 2026 funding uncertain. https://www.ccjdigital.com/alternative-power/article/15754850/hvip-returns-what-california-fleets-need-to-know-in-2025"
+    },
+    {
+      "id": "DOE_H2",
+      "citation": "DOE Hydrogen Program Record 19006 (2019), Class 8 FCET targets: 750-mi range basis, $80/kW (2030) and $60/kW (ultimate) fuel cell system, $4-5/kg dispensed H2, 10-min fill. https://www.hydrogen.energy.gov/pdfs/19006_hydrogen_class8_long_haul_truck_targets.pdf"
+    },
+    {
+      "id": "SP_H2",
+      "citation": "S&P Global Platts (Oct 2024): California light-duty H2 pump average $34.55/kg (record high). https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/100124-california-hydrogen-pump-prices-for-light-duty-vehicles-reach-new-highs"
+    },
+    {
+      "id": "ACF",
+      "citation": "ACF drayage/high-priority fleet rules repealed (CARB board Sept 2025, effective Sept 10, 2026); ACT waiver rescinded by Congress May 2025 (litigation pending). https://www.ccjdigital.com/alternative-power/battery-electric/article/15834761/sdfs"
+    },
+    {
+      "id": "H2FCP",
+      "citation": "California Fuel Cell Partnership (June 2026), Guiding Principles for Hydrogen Truck Market Development, p.5: fleets need $5-12/kg for diesel competitiveness; transit agencies near $10/kg under long-term offtake contracts; LD retail $13-36/kg. https://h2fcp.org/sites/default/files/resources_public_files/06.09.26%20TruckMarketPrinciples-WhitePaper.pdf"
+    },
+    {
+      "id": "KU2025",
+      "citation": "Ku et al. (2025), Driving towards competitive hydrogen dispensing cost for heavy-duty road transport, Int. J. Hydrogen Energy 184:151781 (ANL HDRSAM): dispensing cost rises ~inversely with underutilization; CA delivered LH2 $5-8/kg (2015-19) and $9-12/kg (late 2024), station share ~$7 and ~$15/kg. https://doi.org/10.1016/j.ijhydene.2025.151781"
+    },
+    {
+      "id": "DANIEL2026",
+      "citation": "Daniel et al. (2026), A method to determine optimal hydrogen supply chain infrastructure for heavy-duty trucking in the southwestern US, Int. J. Hydrogen Energy 263:156708: delivered cost to stations $4-16/kg (CA highest); central SMR+CCS generally cheaper than on-site electrolysis; dispensing adds ~$1-4/kg. https://doi.org/10.1016/j.ijhydene.2026.156708"
+    },
+    {
+      "id": "CARB2019",
+      "citation": "CARB (2019), Advanced Clean Trucks Total Cost of Ownership Discussion Document, Appendix H: regional tractor capital cost 2030 diesel $146,442, BEV $195,960, FCEV $227,570 (Table 5); maintenance diesel $0.19/mi, BEV 25% lower, FCEV equal (Table 7); charger $50k + site upgrade $55k (Table 9); 2030 fuel economy and energy prices from Tables 17-19. https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2019/act2019/apph.pdf"
+    },
+    {
+      "id": "BURNHAM2021",
+      "citation": "Burnham et al. (2021), Comprehensive Total Cost of Ownership Quantification for Vehicles with Different Size Classes and Powertrains, ANL/ESD-21/4: MHDV repair cost factors 100% ICE, 60% BEV/FCEV (Table ES-2). https://doi.org/10.2172/1780970"
+    },
+    {
+      "id": "HVIP_CATALOG",
+      "citation": "California HVIP vehicle catalog, Class 8 tractor pages and spec sheets (accessed 2026-12-03): battery options per model; eCascadia spec sheet 155 mi (291 kWh), 230 mi (438 kWh); Hyundai XCIENT Fuel Cell 450 mi with full load. https://californiahvip.org/vehicle-category/heavy-duty/"
+    },
+    {
+      "id": "TI_HUBS",
+      "citation": "Trucking Info (Nov 24, 2026), Where electric trucks can charge now: named California public/shared truck charging sites and status. https://www.truckinginfo.com/articles/where-electric-trucks-can-charge-now"
+    },
+    {
+      "id": "EC_ROADMAP",
+      "citation": "Electrification Coalition (Apr 2026), Electrifying the Future of Freight: ~19 public or semi-public truck charging stations in Southern California, 7 opened since 2025, 26+ in development. https://electrificationcoalition.org/wp-content/uploads/2026/05/Roadmap_Paper2_FINAL.pdf"
+    },
+    {
+      "id": "MOYER",
+      "citation": "CARB Carl Moyer Program Guidelines, Ch. 10 Infrastructure: chargers and hydrogen stations eligible, 50-60% of eligible cost with plus-ups for public access, renewables, communal truck parking. https://ww2.arb.ca.gov/carl-moyer-program-infrastructure-funding"
+    },
+    {
+      "id": "SCE_CRT",
+      "citation": "SCE Charge Ready Transport: SCE builds make-ready for MD/HD fleets at low or no cost; charger rebate up to 50% for some customers. https://crt.sce.com/program-details"
+    },
+    {
+      "id": "ENERGIIZE",
+      "citation": "CEC EnergIIZE Commercial Vehicles: MD/HD charging and hydrogen lanes; Fast Track 2025 ($30M) closed July 15, 2025; 2023 hydrogen lane 50-75% of eligible cost up to $3-4M. https://www.energy.ca.gov/programs-and-topics/programs/clean-transportation-program/energy-infrastructure-incentives-zero"
+    },
+    {
+      "id": "PAPER",
+      "citation": "Bae, Ritchie and Rindt (2025), Choice Experiment paper, Table 1 design levels."
+    }
+  ]
+}
