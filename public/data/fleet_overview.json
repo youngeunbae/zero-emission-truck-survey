@@ -1,0 +1,91 @@
+{
+  "fleet_size_bin": {
+    "values": [1, 2, 3, 4, 5, 6, 7],
+    "groups": {
+      "all": {
+        "n": 71,
+        "counts": [3, 18, 18, 11, 11, 4, 6]
+      },
+      "small": {
+        "n": 50,
+        "counts": [3, 18, 18, 11, 0, 0, 0]
+      },
+      "large": {
+        "n": 21,
+        "counts": [0, 0, 0, 0, 11, 4, 6]
+      }
+    }
+  },
+  "fuels": {
+    "all": {
+      "n": 71,
+      "counts": {
+        "bet": 11,
+        "hfcet": 4,
+        "zev": 11,
+        "cng": 11,
+        "lng": 4,
+        "diesel_only": 42,
+        "biodiesel_or_renewable_diesel": 10
+      }
+    },
+    "small": {
+      "n": 50,
+      "counts": {
+        "bet": 4,
+        "hfcet": 1,
+        "zev": 4,
+        "cng": 4,
+        "lng": 2,
+        "diesel_only": 36,
+        "biodiesel_or_renewable_diesel": 7
+      }
+    },
+    "large": {
+      "n": 21,
+      "counts": {
+        "bet": 7,
+        "hfcet": 3,
+        "zev": 7,
+        "cng": 7,
+        "lng": 2,
+        "diesel_only": 6,
+        "biodiesel_or_renewable_diesel": 3
+      }
+    }
+  },
+  "operation_type": {
+    "values": [1, 2, 3],
+    "groups": {
+      "all": {
+        "n": 71,
+        "counts": [43, 4, 24]
+      },
+      "small": {
+        "n": 50,
+        "counts": [32, 4, 14]
+      },
+      "large": {
+        "n": 21,
+        "counts": [11, 0, 10]
+      }
+    }
+  },
+  "annual_revenue_bin": {
+    "values": [1, 2, 3, 4, 5],
+    "groups": {
+      "all": {
+        "n": 71,
+        "counts": [40, 8, 5, 7, 11]
+      },
+      "small": {
+        "n": 50,
+        "counts": [36, 5, 0, 1, 8]
+      },
+      "large": {
+        "n": 21,
+        "counts": [4, 3, 5, 6, 3]
+      }
+    }
+  }
+}
