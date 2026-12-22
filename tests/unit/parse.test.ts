@@ -48,6 +48,20 @@ describe('parsers reject bad data', () => {
     );
   });
 
+  it('rejects a hidden group that still carries its counts (privacy)', () => {
+    const leaky = { ...ok, large: { n: 1, counts: [0, 1], suppressed: true } };
+    expect(() => parsePolicy({ policy_awareness: dist(leaky), policy_response: dist(ok) })).toThrow(
+      /suppressed but still has counts/,
+    );
+  });
+
+  it('rejects a field nobody approved, even under an approved name', () => {
+    const extra = { ...ok, all: { n: 3, counts: [1, 2], ids: ['x'] } };
+    expect(() => parsePolicy({ policy_awareness: dist(extra), policy_response: dist(ok) })).toThrow(
+      /unexpected keys: ids/,
+    );
+  });
+
   it('rejects an unexpected group', () => {
     const bad = { ...ok, medium: { n: 0, counts: [0, 0] } };
     expect(() => parsePolicy({ policy_awareness: dist(bad), policy_response: dist(ok) })).toThrow(

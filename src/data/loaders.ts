@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+// (The reference above lets the Node-side type check, used for tests, see
+// import.meta.env too; the app's own check gets it from src/vite-env.d.ts.)
 // Typed loaders: fetch a JSON file from public/data/, check it, and return a typed
 // value. Each file is fetched once per page visit and shared by every chart
 // that asks for it (like reading a file once at the top of an R script).
@@ -50,7 +52,11 @@ export function loadData<N extends DataFileName>(name: N): Promise<DataFile<N>> 
       })
       .then((raw) => DATA_FILES[name](raw));
     // A failed load isn't cached, so a retry (e.g. after a network blip) can work.
-    pending.catch(() => cache.delete(name));
+    // Only forget this attempt, not a newer one started after clearDataCache().
+    const attempt = pending;
+    attempt.catch(() => {
+      if (cache.get(name) === attempt) cache.delete(name);
+    });
     cache.set(name, pending);
   }
   return pending as Promise<DataFile<N>>;

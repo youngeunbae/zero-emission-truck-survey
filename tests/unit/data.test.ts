@@ -103,6 +103,11 @@ describe('tidy trees (design §1 card 5)', () => {
   it('top three ZEV themes are 31%, 21% and 14% of 70', () => {
     const top = tidyShares(load('tidy_zev'), 'all').slice(0, 3);
     expect(top.map((t) => t.count)).toEqual([22, 15, 10]);
+    expect(top[0]?.child).toMatch(/infrastructure/i);
+    expect(top[1]?.child).toMatch(/procurement/i);
+    // Two themes tie at 10; card 5 uses limited driving range (Yune, 2026-12-10).
+    const tiedAtTen = tidyShares(load('tidy_zev'), 'all').filter((t) => t.count === 10);
+    expect(tiedAtTen.some((t) => /driving range/i.test(t.child))).toBe(true);
     expect(top.map((t) => formatPercent(t.share))).toEqual(['31%', '21%', '14%']);
   });
 

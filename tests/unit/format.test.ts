@@ -3,6 +3,7 @@ import {
   formatCountOf,
   formatPercent,
   formatScore,
+  formatShares,
   largestRemainder,
 } from '../../src/format/numbers.ts';
 
@@ -25,6 +26,7 @@ describe('largestRemainder', () => {
     }
   });
 
+  // Tie rule chosen in the code (SPEC doesn't specify one): earlier item wins.
   it('gives thirds to the earlier items on a tie, every time', () => {
     expect(largestRemainder([1, 1, 1])).toEqual([34, 33, 33]);
   });
@@ -32,6 +34,23 @@ describe('largestRemainder', () => {
   it('returns zeros when there is nothing to share', () => {
     expect(largestRemainder([0, 0])).toEqual([0, 0]);
     expect(largestRemainder([])).toEqual([]);
+  });
+});
+
+describe('formatShares', () => {
+  it('labels a 100% bar so it adds to 100, with "<1%" for tiny shares (SPEC §6)', () => {
+    expect(formatShares([3.2, 1.3, 95.5])).toEqual(['3%', '1%', '96%']);
+    expect(formatShares([0.4, 99.6])).toEqual(['<1%', '100%']);
+    expect(formatShares([0, 100])).toEqual(['0%', '100%']);
+  });
+});
+
+describe('bad input', () => {
+  it('throws instead of showing NaN or negative numbers', () => {
+    expect(() => formatPercent(Number.NaN)).toThrow();
+    expect(() => largestRemainder([-1, 2])).toThrow();
+    expect(() => formatScore(Number.NaN)).toThrow();
+    expect(() => formatCountOf(5, 3)).toThrow();
   });
 });
 
@@ -54,8 +73,8 @@ describe('formatCountOf', () => {
     expect(formatCountOf(30, 70)).toBe('43% (30 of 70)');
   });
 
-  it('handles an empty group without dividing by zero', () => {
-    expect(formatCountOf(0, 0)).toBe('0% (0 of 0)');
+  it('refuses an empty group rather than showing "0% (0 of 0)"', () => {
+    expect(() => formatCountOf(0, 0)).toThrow();
   });
 });
 

@@ -22,6 +22,13 @@ export function obj(value: Json, path: string): Record<string, Json> {
   return value as Record<string, Json>;
 }
 
+/** Fails on any key not in `allowed`, so an unapproved field can't slip
+ *  through under an approved name (a second guard after the privacy check). */
+export function exactKeys(o: Record<string, Json>, allowed: readonly string[], path: string): void {
+  const extra = Object.keys(o).filter((k) => !allowed.includes(k));
+  if (extra.length > 0) fail(path, `unexpected keys: ${extra.join(', ')}`);
+}
+
 export function field(o: Record<string, Json>, key: string, path: string): Json {
   if (!(key in o)) fail(`${path} > ${key}`, 'missing');
   return o[key];
