@@ -202,7 +202,7 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 
 **Controls** (design §3): stepped sliders that snap to the 04d levels; the clear and shaded zones come from `in_tested_range`. Off-site is a Yes/No toggle. Fixed values are grey text. Preset buttons set every level from 04e (including CNGT levels, even while the natural gas column is hidden); any manual change shows "Custom", and re-clicking a preset restores it. The scenario comparison and "What moves the needle" call the same model functions as the main panels.
 
-**Golden tests (the correctness check).** `r/golden_probabilities.R` computes probabilities in R for a grid of cases and writes `tests/golden/simulator_cases.json`: every preset × every fleet profile, plus edge levels on every slider. Fleet profiles: 3 size/revenue combinations (small fleet under $15M, small fleet $15M+, large fleet) × 2 fleet fuel segments × BET adopter yes/no × HFCET adopter yes/no. The fuel segment decides the choice sets, as in the experiment design:
+**Golden tests (the correctness check).** `r/golden_probabilities.R` computes probabilities in R for a grid of cases and writes `tests/golden/simulator_cases.json`: every preset and every single-control change × every fleet profile (see Coverage below). Fleet profiles: 3 size/revenue combinations (small fleet under $15M, small fleet $15M+, large fleet) × 2 fleet fuel segments × BET adopter yes/no × HFCET adopter yes/no. The fuel segment decides the choice sets, as in the experiment design:
 
   | Fleet fuel segment | Required-ZEV (forced) choice | Free (unforced) choice |
   |---|---|---|
@@ -211,12 +211,12 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 
   Each case checks both the forced and the unforced probabilities. R writes probabilities with at least 10 significant digits, and the Vitest suite asserts the TypeScript output matches R to within 1e-6. If 04a, 04c, 04d or 04e change, the golden file is regenerated in the same pull request as the JSON.
 
-  Golden-file rules (added 2026-12-16):
-  - **Independent source.** Where possible, probabilities come from Apollo's own `apollo_prediction()` on the estimated model object, not from a second hand-written copy of the formulas. At minimum, a handful of cases are cross-checked against Apollo.
-  - **Same parameters as the site.** The site and the golden file use the identical parameter values. Prefer full-precision estimates exported from Apollo into 04a (the current file has 3 decimals) so the dashboard matches the paper's model exactly.
-  - **Deterministic.** No random draws; the file records the 04a/04c/04d/04e hashes it was built from.
-  - **Coverage.** Every preset × every valid fleet profile, both choice types, plus each slider at its lowest, highest and first shaded level with everything else at Today's market. Invalid combinations (large fleet with small company) are not generated.
-  - **Format.** One record per case: case id, plain description, all inputs (profile and levels in model units), and forced and unforced probabilities.
+  Golden-file rules (added 2026-12-16, updated 2026-12-23):
+  - **Independent source.** R evaluates the 04c formula text itself, so the site's TypeScript is checked against Yune's formulas and not a copy of its own code. Optional: cross-check a handful of cases against Apollo's `apollo_prediction()`, which needs the estimation script and model object.
+  - **Same parameters as the site.** The golden file stores the 16 parameter values it used, and a test checks that they equal those in `simulator.json`. 04a holds full-precision estimates, which must round to the paper's published 3 decimals.
+  - **Deterministic.** No random draws. No input-file hashes (Yune, 2026-12-23); the stored parameter values do that job.
+  - **Coverage.** 77 scenarios × all 24 fleet profiles (including fleets that already run ZEVs) = 1,848 cases, both choice types. Scenarios: the 3 presets; Today's market with one control moved, for every level of every control (71); every control at its lowest, middle and highest level together (3). Invalid combinations (large fleet with small company) are not generated.
+  - **Format.** Lists of parameters, scenarios (id, description, all levels in model units) and profiles (id, description, model variables), then one record per case: case id, scenario id, profile id, and forced and unforced probabilities.
   - **Reviewed by Yune** before first use, since it is the reference everything else is tested against. Known anchors from the design file:
 - Today's market, small diesel fleet, no ZEVs: free choice BET 3.2%, HFCET 1.3%, diesel 95.5%; required choice BET 66.7%, HFCET 33.3%.
 - Same for a large fleet: free-choice ZEV share about 6%; required choice 74% / 26%.

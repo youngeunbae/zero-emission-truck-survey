@@ -65,3 +65,14 @@ export function formatScore(score: number): string {
   if (!Number.isFinite(score)) throw new RangeError(`Not a valid score: ${score}`);
   return score.toFixed(1);
 }
+
+/** Durations as "about 2 hr 30 min", "about 18 min" or "about 3 hr" (SPEC §6). */
+export function formatDuration(minutes: number): string {
+  if (!Number.isInteger(minutes) || minutes < 0) {
+    throw new RangeError(`Need whole minutes, got ${minutes}`);
+  }
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `about ${rest} min`;
+  return rest === 0 ? `about ${hours} hr` : `about ${hours} hr ${rest} min`;
+}
