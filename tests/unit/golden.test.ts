@@ -64,6 +64,15 @@ describe('the answer key and the site use the same model', () => {
     );
   });
 
+  it('has the agreed 77 scenarios, 24 different profiles and 1,848 cases (SPEC §6)', () => {
+    const count = (group: string) => golden.scenarios.filter((s) => s.group === group).length;
+    expect([count('preset'), count('one_change'), count('all_changed')]).toEqual([3, 71, 3]);
+    expect(golden.scenarios).toHaveLength(77);
+    const fleets = golden.profiles.map((p) => JSON.stringify(toFleetProfile(p)));
+    expect(new Set(fleets).size).toBe(24);
+    expect(golden.cases).toHaveLength(1848);
+  });
+
   it('covers every level of every control, for every fleet profile', () => {
     const today = golden.scenarios.find((s) => s.id === 'today');
     const seen = new Set(
