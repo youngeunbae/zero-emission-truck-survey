@@ -130,6 +130,33 @@
       "small",
       "statement",
       "values"
+    ],
+    "tests/golden/simulator_cases.json": [
+      "bet",
+      "bet_adopter",
+      "cases",
+      "cngt",
+      "description",
+      "dt",
+      "estimate",
+      "forced",
+      "group",
+      "hfcet",
+      "hfcet_adopter",
+      "id",
+      "levels",
+      "name",
+      "parameters",
+      "profile",
+      "profiles",
+      "scenario",
+      "scenarios",
+      "segment",
+      "small_fleet",
+      "small_org",
+      "unforced",
+      "value",
+      "variable"
     ]
   }
 }
