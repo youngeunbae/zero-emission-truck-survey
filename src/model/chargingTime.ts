@@ -17,8 +17,8 @@ export function chargingHours(range: number, chargerKw: number): number {
 }
 
 /** Charging time in minutes, rounded for display: to the nearest minute under
- *  1 hour, to the nearest 5 minutes from 1 hour up. */
+ *  1 hour, to the nearest 10 minutes from 1 hour up. */
 export function chargingMinutes(range: number, chargerKw: number): number {
   const minutes = chargingHours(range, chargerKw) * 60;
-  return minutes < 60 ? Math.round(minutes) : Math.round(minutes / 5) * 5;
+  return minutes < 60 ? Math.round(minutes) : Math.round(minutes / 10) * 10;
 }

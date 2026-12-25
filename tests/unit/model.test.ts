@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseSimulator } from '../../src/data/parse.ts';
-import { chargingHours, chargingMinutes } from '../../src/model/chargingTime.ts';
+import { chargingMinutes } from '../../src/model/chargingTime.ts';
 import { fleetVariables, type FleetProfile } from '../../src/model/fleetProfile.ts';
 import {
   choiceProbabilities,
@@ -102,14 +102,15 @@ describe('missing inputs stop with an error instead of giving NaN', () => {
 describe('charging time (SPEC §6)', () => {
   it('150 miles: about 18 min at 1,000 kW, about 6 hr at 50 kW', () => {
     expect(formatDuration(chargingMinutes(1.5, 1000))).toBe('about 18 min');
-    expect(Math.round(chargingHours(1.5, 50))).toBe(6);
+    expect(formatDuration(chargingMinutes(1.5, 50))).toBe('about 6 hr');
   });
   it('200 miles at 150 kW reads "about 2 hr 30 min" (design §3)', () => {
     expect(formatDuration(chargingMinutes(2, 150))).toBe('about 2 hr 30 min');
   });
-  it('rounds to the minute under 1 hour and to 5 minutes above', () => {
+  it('rounds to the minute under 1 hour and to 10 minutes above', () => {
     expect(chargingMinutes(1.5, 350)).toBe(51);
-    expect(chargingMinutes(2, 350)).toBe(65);
+    expect(chargingMinutes(2, 350)).toBe(60);
+    expect(chargingMinutes(3, 50)).toBe(620);
   });
   it('rejects a zero range or charger', () => {
     expect(() => chargingMinutes(0, 150)).toThrow(RangeError);

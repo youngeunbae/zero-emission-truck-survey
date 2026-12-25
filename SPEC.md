@@ -184,7 +184,7 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 
 **Parameters** are read from the generated JSON (from 04a), never typed into code.
 
-**Display-only attributes**: emissions and refueling time do not enter utility (`enters_utility = FALSE`). BET charging time = (1.82 × range_miles + 98.97) / charger_kW × 0.8 hours, with range_miles = range × 100, rounded to the nearest minute under 1 hour and the nearest 5 minutes above, and shown as "about X hr Y min". Unit test: 150 mi gives about 18 min at 1,000 kW and about 6 hr at 50 kW (04d and the survey).
+**Display-only attributes**: emissions and refueling time do not enter utility (`enters_utility = FALSE`). BET charging time = (1.82 × range_miles + 98.97) / charger_kW × 0.8 hours, with range_miles = range × 100, rounded to the nearest minute under 1 hour and the nearest 10 minutes above (Yune, 2026-12-24), and shown as "about X hr Y min". Unit test: 150 mi gives about 18 min at 1,000 kW and about 6 hr at 50 kW (04d and the survey).
 
 **Weak-evidence tags** (robust p > 0.05 in 04a). The control-to-parameter map lives in one config file:
 
