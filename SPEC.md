@@ -4,7 +4,7 @@
 
 Draft v0.6 · 2026-12-16 · Owner: Yune · Status: for review
 
-This is the build spec for the dashboard. It says **what** to build, **with what**, and **how we'll know it's done**. Wording, chart choices and on-screen text come from the design file `docs/design.md` (a public-safe copy of `brainstorm/dashboard_chart_brainstorm.md`, currently v5; the full brainstorm stays in the private repo). Where the two disagree, the design file wins on wording and this spec wins on structure and behavior.
+This is the build spec for the dashboard. It says **what** to build, **with what**, and **how we'll know it's done**. Wording, chart choices and on-screen text come from the design file `docs/design.md` (a public-safe copy of the brainstorm, v5, with later decisions added; the full brainstorm stays private). Where the two disagree, the design file wins on wording and this spec wins on structure and behavior.
 
 ---
 
@@ -151,7 +151,7 @@ zev-survey-data/   (private)
 - Releasing data later (v2+) is a separate decision, made by Yune after reviewing every column of files 02–06. Only aggregate datasets are candidates. Check the IRB protocol and consent wording first, then consider a citable archive (e.g. Zenodo or OSF). Making data public later is easy; taking it back is not.
 
 ### 5.3 Small cells
-Any group with n < 5 is listed in the R script's output log for Yune to decide (design §6). This also protects privacy: in a small, known population (port registry fleets), a cross-tab cell of 1–4 fleets can point to a specific company, especially in the two-filter version. Small fleets that run ZEVs (n = 4 in every section, two-filter version): shown in v1, to be revisited by Yune after seeing the full views. Decided so far: HFCET adopters (n = 4) shown; off-site charging, large fleets (n = 4) shows "Too few to show".
+Any group with n < 5 is listed in the R script's output log for Yune to decide (design §6). This also protects privacy: in a small, known population (port registry fleets), a cross-tab cell of 1–4 fleets can point to a specific company, especially in the two-filter version. Small fleets that run ZEVs (n = 4 in every section, two-filter version): shown in v1, to be revisited by Yune after seeing the full views. Decided so far: HFCET adopters (n = 4) shown; off-site charging shows all fleets together, with "Too few to show" for the small and large groups, and so do two revenue groups in the charging-location breakdown (Yune, 2026-12-22).
 
 ## 6. Choice simulator: model behavior
 
@@ -200,7 +200,7 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 
 **Not used in v1**: 04d's `in_alternative_design_range` flag (kept for a possible "expert" view later).
 
-**Controls** (design §3): stepped sliders that snap to the 04d levels; the clear and shaded zones come from `in_tested_range`. Off-site is a Yes/No toggle. Fixed values are grey text. Preset buttons set every level from 04e (including CNGT levels, even while the natural gas column is hidden); any manual change shows "Custom", and re-clicking a preset restores it. The scenario comparison and "What moves the needle" call the same model functions as the main panels.
+**Controls** (design §3): stepped sliders that snap to the 04d levels; the clear and shaded zones come from `in_tested_range`. Off-site is a Yes/No toggle. Fixed values are grey text. Preset buttons set every level from 04e (including CNGT levels, even while the natural gas column is hidden); any manual change shows "Custom", and re-clicking a preset restores it. The scenario comparison calls the same model functions as the main panels. "What moves the needle" (how much each share changes when one setting moves one step) is not part of Milestone 4; Yune decides after using the simulator (2026-12-26).
 
 **Golden tests (the correctness check).** `r/golden_probabilities.R` computes probabilities in R for a grid of cases and writes `tests/golden/simulator_cases.json`: every preset and every single-control change × every fleet profile (see Coverage below). Fleet profiles: 3 size/revenue combinations (small fleet under $15M, small fleet $15M+, large fleet) × 2 fleet fuel segments × BET adopter yes/no × HFCET adopter yes/no. The fuel segment decides the choice sets, as in the experiment design:
 
@@ -247,7 +247,7 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 | Tab | Content | Design ref |
 |---|---|---|
 | Fleet overview | Fleet size, fuels used, operation type and revenue, "Who answered what" funnel; ⓘ definitions | §2 |
-| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars (sticky on mobile); scenario comparison small multiples; optional "What moves the needle"; "How to read" ⓘ; "Show the math" drawer with utilities, parameter table (classical and robust t) and the three Table 5 models | §3, App. A–B |
+| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars (sticky on mobile); scenario comparison small multiples; "Where these values come from" ⓘ; "Limitations and interpretation" ⓘ; "Show the math" drawer with utilities, the joint model's parameter table (classical and robust t) and a link to the paper for the other Table 5 models | §3, App. A–B |
 | Policy & technologies | Repeal banner; awareness (stacked bar / waffle); planned response with bracket; policy themes (grouped bars / tidy tree); knowledge (diverging / stacked); BET vs HFCET ratings (dumbbell / hexagon) with item drill-down; barrier themes | §4, §10, §11 |
 | Charging behavior | Charging location with "Break down by"; station access (with "Too few to show"); acceptable charging time with reference line; time-of-day heatmap | §5 |
 | About | Purpose, how the study was done, who answered, policy note, model description, publications, how to cite, license and disclaimer | §8 |
