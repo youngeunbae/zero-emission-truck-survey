@@ -7,7 +7,7 @@ export const simulatorContent = {
   subtitle:
     'See how truck prices, running costs, driving range and charging or refueling access could change which trucks fleets choose.',
   source: 'Source: Bae et al. (2025), Choice Experiment paper.',
-  sampleBadge: (n: number) => `Based on ${n} fleets that did the truck-choice tasks`,
+  sampleBadge: (n: number) => `Based on ${n} fleets that did the truck-choice tasks.`,
   howTo:
     'Choose a fleet profile and a scenario, or move the sliders. The results update as you go.',
   compareNote: 'Use the fleet profile above to compare fleet types.',
@@ -66,6 +66,32 @@ export const simulatorContent = {
     chargingTime: (range: string, time: string, charger: string) =>
       `${range} · ${time} on a ${charger} charger`,
     notApplicable: 'Not applicable',
+    spokenZone: (inside: boolean) =>
+      inside ? 'inside the tested range' : 'outside the tested range',
+    /** `short` and `unit` are for screen readers, e.g. "Purchase price", "150% of diesel". */
+    rows: {
+      pcost: {
+        label: 'Purchase price (compared with diesel, after incentives)',
+        short: 'Purchase price',
+        unit: 'of diesel',
+      },
+      ocost: {
+        label: 'Fuel and maintenance cost (compared with diesel)',
+        short: 'Fuel and maintenance cost',
+        unit: 'of diesel',
+      },
+      range: { label: 'Driving range on a full charge or tank', short: 'Driving range' },
+      offsite_binary: {
+        label: 'Off-site charging or fueling station within 20 minutes',
+        short: 'Off-site station within 20 minutes',
+      },
+      onsite: {
+        label: 'Share of on-site station cost the fleet pays (after incentives)',
+        short: 'Share of on-site station cost the fleet pays',
+      },
+      emission: { label: 'Emissions (compared with diesel)', short: 'Emissions' },
+      refuel_time: { label: 'Charging or refueling time', short: 'Charging or refueling time' },
+    },
   },
 
   weakEvidence: {
@@ -96,7 +122,8 @@ export const simulatorContent = {
     title: 'Limitations and interpretation',
     items: [
       "Stated choices involve no monetary or other real-world consequences, and the model's constants are not calibrated to actual purchases. Predicted choice probabilities should therefore not be interpreted as vehicle sales, market shares or other real-world outcomes.",
-      'The model is estimated from 648 choices made by 54 drayage trucking companies surveyed in 2023–2024. Results may differ for a different sample, or for a survey period with different market and policy conditions.',
+      (n: number) =>
+        `The model is estimated from 648 choices made by ${n} drayage trucking companies surveyed in 2023–2024. Results may differ for a different sample, or for a survey period with different market and policy conditions.`,
       'The overall zero-emission vehicle transition in the truck sector depends not only on truck choices but also on fleet size and replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.',
       'The multinomial logit model presented in this dashboard assumes linear effects and no taste differences between fleets beyond the fleet-size and company-size effects it includes.',
       'Predictions in shaded slider zones extrapolate beyond the tested attribute levels, and some estimated coefficients are not statistically significant (marked "Weak evidence").',

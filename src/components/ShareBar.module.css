@@ -8,6 +8,8 @@
 
 /* Widths come from each item's share (flex-grow). */
 .segment {
+  /* Outline: the lighter truck colors alone are under 3:1 against white. */
+  box-shadow: inset 0 0 0 1px var(--color-control-border);
   flex: 0 1 0;
   min-width: 2px;
   transition: flex-grow 150ms ease-out;
@@ -30,6 +32,7 @@
 }
 
 .swatch {
+  box-shadow: inset 0 0 0 1px var(--color-control-border);
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 3px;

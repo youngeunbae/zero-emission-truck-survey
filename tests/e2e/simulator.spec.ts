@@ -94,6 +94,40 @@ test('sliders work without dragging: − and + buttons, and a tap on the track',
   await expect(slider).toHaveAttribute('aria-valuetext', '50% of diesel, outside the tested range');
 });
 
+test('scrolling the page with a finger on a slider does not change it', async ({ page }) => {
+  await open(page);
+  const slider = page.getByRole('slider', { name: 'Battery-electric: Purchase price' });
+  // When a touch turns into scrolling, browsers send "pointercancel". Sent by hand
+  // here, because real touches can't be made the same way in all three engines.
+  const send = (type: string) =>
+    slider.evaluate((thumb, eventType) => {
+      const root = thumb.parentElement?.parentElement;
+      const track = root?.firstElementChild;
+      if (!root || !track) throw new Error('Slider parts not found');
+      track.setPointerCapture = () => undefined;
+      const { left, top } = root.getBoundingClientRect();
+      track.dispatchEvent(
+        new PointerEvent(eventType, { bubbles: true, clientX: left + 1, clientY: top + 20 }),
+      );
+    }, type);
+  await send('pointerdown');
+  await expect(slider).toHaveAttribute('aria-valuetext', /^50% of diesel/);
+  await send('pointercancel');
+  await expect(slider).toHaveAttribute('aria-valuetext', /^150% of diesel/);
+});
+
+test('a data file that fails to load shows a message, and is asked for once', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/data/simulator.json', (route) => {
+    requests += 1;
+    return route.fulfill({ status: 500 });
+  });
+  await page.goto('./#/simulator');
+  await expect(page.getByRole('alert')).toContainText('could not be loaded');
+  await expect(page.getByRole('button', { name: 'Reload the page' })).toBeVisible();
+  expect(requests).toBe(1);
+});
+
 test('hydrogen on-site cost carries a Weak evidence note', async ({ page }) => {
   await open(page);
   await openTruck(page, 'Hydrogen');

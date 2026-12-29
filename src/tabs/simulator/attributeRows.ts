@@ -1,10 +1,12 @@
 // The rows of the attribute grid, in screen order (design §3).
+import { simulatorContent } from '../../content/simulator.ts';
 import type { AttributeLevel, TruckId } from '../../data/types.ts';
 import { formatPercent } from '../../format/numbers.ts';
 import type { EvidenceId } from './simulatorState.ts';
 
-export type AttributeId =
-  'pcost' | 'ocost' | 'range' | 'offsite_binary' | 'onsite' | 'emission' | 'refuel_time';
+const text = simulatorContent.grid;
+
+export type AttributeId = keyof typeof text.rows;
 
 export interface AttributeRow {
   id: AttributeId;
@@ -16,47 +18,19 @@ export interface AttributeRow {
   evidence?: EvidenceId;
 }
 
+function row(id: AttributeId, evidence?: EvidenceId): AttributeRow {
+  const words: { label: string; short: string; unit?: string } = text.rows[id];
+  return { id, label: words.label, shortLabel: words.short, unit: words.unit, evidence };
+}
+
 export const ATTRIBUTE_ROWS: readonly AttributeRow[] = [
-  {
-    id: 'pcost',
-    label: 'Purchase price (compared with diesel, after incentives)',
-    shortLabel: 'Purchase price',
-    unit: 'of diesel',
-  },
-  {
-    id: 'ocost',
-    label: 'Fuel and maintenance cost (compared with diesel)',
-    shortLabel: 'Fuel and maintenance cost',
-    unit: 'of diesel',
-    evidence: 'ocost',
-  },
-  {
-    id: 'range',
-    label: 'Driving range on a full charge or tank',
-    shortLabel: 'Driving range',
-  },
-  {
-    id: 'offsite_binary',
-    label: 'Off-site charging or fueling station within 20 minutes',
-    shortLabel: 'Off-site station within 20 minutes',
-    evidence: 'offsite',
-  },
-  {
-    id: 'onsite',
-    label: 'Share of on-site station cost the fleet pays (after incentives)',
-    shortLabel: 'Share of on-site station cost the fleet pays',
-    evidence: 'onsiteHfcet',
-  },
-  {
-    id: 'emission',
-    label: 'Emissions (compared with diesel)',
-    shortLabel: 'Emissions',
-  },
-  {
-    id: 'refuel_time',
-    label: 'Charging or refueling time',
-    shortLabel: 'Charging or refueling time',
-  },
+  row('pcost'),
+  row('ocost', 'ocost'),
+  row('range'),
+  row('offsite_binary', 'offsite'),
+  row('onsite', 'onsiteHfcet'),
+  row('emission'),
+  row('refuel_time'),
 ];
 
 /** Text for a value the visitor can't change. The number comes from the data;
@@ -78,7 +52,7 @@ export function controlLabel(row: AttributeRow, truckLabel: string): string {
 /** What a screen reader says for a slider step (design §9). */
 export function spokenLevel(row: AttributeRow, level: AttributeLevel): string {
   const value = row.unit ? `${level.display} ${row.unit}` : level.display;
-  return `${value}, ${level.in_tested_range === false ? 'outside' : 'inside'} the tested range`;
+  return `${value}, ${text.spokenZone(level.in_tested_range !== false)}`;
 }
 
 export const truckColor = (truck: TruckId): string => `var(--color-truck-${truck})`;

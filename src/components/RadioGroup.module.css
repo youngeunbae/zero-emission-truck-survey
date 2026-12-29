@@ -1,7 +1,8 @@
 .header {
   display: flex;
   align-items: center;
-  min-height: 1.75rem;
+  /* Room for a full-size ⓘ, so a tap on it can't land on the options below. */
+  min-height: var(--target-min);
 }
 
 .label {

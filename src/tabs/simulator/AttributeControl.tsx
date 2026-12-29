@@ -51,19 +51,21 @@ export function AttributeControl(props: Props) {
 
   const label = controlLabel(row, truckLabels[truck]);
   const value = valueOf(settings.levels, variable);
-  const change = (next: number) => {
-    trackOnce('slider_change', { attribute: variable });
-    onLevelChange(variable, next);
-  };
+  const change = (next: number) => onLevelChange(variable, next);
+  const report = () => trackOnce('slider_change', { attribute: variable });
 
   if (first.control === 'radio') {
     return (
       <RadioGroup
         label={label}
         hideLabel
-        options={levels.map((l) => ({ value: String(l.value), label: l.display }))}
+        // Yes first, as in the fleet profile.
+        options={levels.map((l) => ({ value: String(l.value), label: l.display })).reverse()}
         value={String(value)}
-        onChange={(v) => change(Number(v))}
+        onChange={(v) => {
+          change(Number(v));
+          report();
+        }}
       />
     );
   }
@@ -79,6 +81,7 @@ export function AttributeControl(props: Props) {
       }))}
       value={value}
       onChange={change}
+      onSettled={report}
     />
   );
 }

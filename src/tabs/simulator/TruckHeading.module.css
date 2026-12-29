@@ -5,6 +5,7 @@
 }
 
 .swatch {
+  box-shadow: inset 0 0 0 1px var(--color-control-border);
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 3px;

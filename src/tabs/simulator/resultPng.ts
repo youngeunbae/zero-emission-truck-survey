@@ -23,7 +23,12 @@ export function wrapText(text: string, maxWidth: number, measure: (s: string) =>
   return line ? [...lines, line] : lines;
 }
 
-export function downloadResultPng(view: ResultView, setup: string, fileName: string): void {
+export function downloadResultPng(
+  view: ResultView,
+  n: number,
+  setup: string,
+  fileName: string,
+): void {
   const style = getComputedStyle(document.documentElement);
   // Turns "var(--color-truck-bet)" or "--color-text" into the current theme's color.
   const color = (name: string) => style.getPropertyValue(name.replace(/^var\(|\)$/g, '')).trim();
@@ -39,7 +44,7 @@ export function downloadResultPng(view: ResultView, setup: string, fileName: str
   const measure = (s: string) => ctx.measureText(s).width;
   const setupLines = wrapText(setup, inner, measure);
   const noteLines = wrapText(
-    `${simulatorContent.results.caption} ${simulatorContent.source}`,
+    `${simulatorContent.results.caption} ${simulatorContent.source} ${simulatorContent.sampleBadge(n)}`,
     inner,
     measure,
   );
@@ -75,6 +80,8 @@ export function downloadResultPng(view: ResultView, setup: string, fileName: str
     const width = item.share * inner;
     ctx.fillStyle = color(item.color);
     ctx.fillRect(x, barTop, Math.max(width - 2, 1), 50);
+    ctx.strokeStyle = color('--color-control-border');
+    ctx.strokeRect(x + 0.5, barTop + 0.5, Math.max(width - 3, 1), 49);
     x += width;
 
     const labelX = MARGIN + (i * inner) / view.items.length;

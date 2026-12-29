@@ -6,8 +6,8 @@ import styles from './FleetProfileControls.module.css';
 
 const text = simulatorContent.profile;
 const yesNo = [
-  { value: 'no', label: text.no },
   { value: 'yes', label: text.yes },
+  { value: 'no', label: text.no },
 ] as const;
 
 interface FleetProfileControlsProps {

@@ -19,6 +19,8 @@ interface SteppedSliderProps {
   steps: readonly SliderStep[];
   value: number;
   onChange: (value: number) => void;
+  /** Called once per finished change, not while dragging. */
+  onSettled?: () => void;
 }
 
 /** Where a step sits on the track, 0 to 100. Steps are evenly spaced. */
@@ -40,8 +42,9 @@ function shadedZones(steps: readonly SliderStep[]): { left: number; width: numbe
 // A slider that stops only at the levels in the data. It works by dragging, by
 // tapping a step, with the arrow keys, and with the − and + buttons.
 export function SteppedSlider(props: SteppedSliderProps) {
-  const { label, outsideText, steps, value, onChange } = props;
+  const { label, outsideText, steps, value, onChange, onSettled } = props;
   const valueAtTouch = useRef(value);
+  const cancelled = useRef(false);
   const index = steps.findIndex((s) => s.value === value);
   const current = steps[index];
   if (!current) throw new Error(`${label}: ${value} is not one of the slider's levels`);
@@ -49,6 +52,11 @@ export function SteppedSlider(props: SteppedSliderProps) {
   const moveTo = (i: number) => {
     const step = steps[i];
     if (step && step.value !== value) onChange(step.value);
+  };
+  const pressTo = (i: number) => {
+    if (!steps[i]) return;
+    moveTo(i);
+    onSettled?.();
   };
 
   return (
@@ -59,7 +67,7 @@ export function SteppedSlider(props: SteppedSliderProps) {
           className={styles.step}
           aria-label={chartContent.lower(label)}
           aria-disabled={index === 0}
-          onClick={() => moveTo(index - 1)}
+          onClick={() => pressTo(index - 1)}
         >
           −
         </button>
@@ -69,7 +77,7 @@ export function SteppedSlider(props: SteppedSliderProps) {
           className={styles.step}
           aria-label={chartContent.raise(label)}
           aria-disabled={index === steps.length - 1}
-          onClick={() => moveTo(index + 1)}
+          onClick={() => pressTo(index + 1)}
         >
           +
         </button>
@@ -86,8 +94,18 @@ export function SteppedSlider(props: SteppedSliderProps) {
         // browser cancel the touch. Undo the change, so scrolling never moves a slider.
         onPointerDownCapture={() => {
           valueAtTouch.current = value;
+          cancelled.current = false;
         }}
-        onPointerCancel={() => onChange(valueAtTouch.current)}
+        onPointerCancel={() => {
+          cancelled.current = true;
+          onChange(valueAtTouch.current);
+        }}
+        onValueCommit={() => {
+          if (!cancelled.current) onSettled?.();
+        }}
+        onKeyDownCapture={() => {
+          cancelled.current = false;
+        }}
       >
         <Slider.Track className={styles.track}>
           <span className={styles.marks} aria-hidden="true">

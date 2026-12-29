@@ -11,11 +11,13 @@ import styles from './ResultsPanels.module.css';
 interface ResultsPanelsProps {
   free: ResultView;
   required: ResultView;
+  /** Fleets behind the model. */
+  n: number;
   /** Fleet and scenario in one line, printed on the downloaded image. */
   setup: string;
 }
 
-export function ResultsPanels({ free, required, setup }: ResultsPanelsProps) {
+export function ResultsPanels({ free, required, n, setup }: ResultsPanelsProps) {
   const text = simulatorContent.results;
   const panel = (view: ResultView, id: string, extra: object) => (
     <ChartFrame
@@ -25,7 +27,9 @@ export function ResultsPanels({ free, required, setup }: ResultsPanelsProps) {
         columns: [text.truckColumn, text.shareColumn],
         rows: view.items.map((i) => [i.label, i.percent]),
       }}
-      onDownload={() => downloadResultPng(view, setup, `truck-choice-${id.replace('_', '-')}.png`)}
+      onDownload={() =>
+        downloadResultPng(view, n, setup, `truck-choice-${id.replace('_', '-')}.png`)
+      }
       {...extra}
     >
       <ShareBar items={view.items} size="large" />
@@ -47,22 +51,22 @@ export function ResultsPanels({ free, required, setup }: ResultsPanelsProps) {
       </div>
       <div className={styles.caption}>
         <p>{text.caption}</p>
-        <LimitationsTip />
+        <LimitationsTip n={n} />
       </div>
       <p className={styles.compare}>{simulatorContent.compareNote}</p>
     </div>
   );
 }
 
-function LimitationsTip() {
+function LimitationsTip({ n }: { n: number }) {
   const { title, items, more } = simulatorContent.limitations;
   const { paper } = simulatorContent;
   return (
     <InfoTip label={title} tag={title}>
       <h4>{title}</h4>
       <ol>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
+        {items.map((item, i) => (
+          <li key={i}>{typeof item === 'function' ? item(n) : item}</li>
         ))}
       </ol>
       <p>

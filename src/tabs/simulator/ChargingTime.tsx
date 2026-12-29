@@ -38,9 +38,9 @@ export function ChargingTime({ simulator, settings, onChargerChange }: ChargingT
           ))}
         </select>
       </div>
-      <output htmlFor={id} className={styles.time}>
+      <div className={styles.time}>
         {simulatorContent.grid.chargingTime(rangeText, time, formatKw(settings.chargerKw))}
-      </output>
+      </div>
     </div>
   );
 }

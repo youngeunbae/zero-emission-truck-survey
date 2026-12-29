@@ -1,9 +1,9 @@
-import { use, useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { track } from '../../analytics/track.ts';
 import { simulatorContent } from '../../content/simulator.ts';
-import { loadData } from '../../data/loaders.ts';
 import { sectionSize } from '../../data/selectors.ts';
 import type { Scenario } from '../../data/types.ts';
+import { useData } from '../../hooks/useData.ts';
 import { useMediaQuery } from '../../hooks/useMediaQuery.ts';
 import type { FleetProfile } from '../../model/fleetProfile.ts';
 import { choiceProbabilities, scenarioLevels } from '../../model/probabilities.ts';
@@ -26,9 +26,8 @@ let lastSettings: SimulatorSettings | null = null;
 // Works like a Shiny app: `settings` is the input, everything below is recalculated
 // from it on each change.
 export function SimulatorTab() {
-  // use() waits for the file; DashboardTabs shows "Loading…" or an error meanwhile.
-  const simulator = use(loadData('simulator'));
-  const sampleSizes = use(loadData('sample_sizes'));
+  const simulator = useData('simulator');
+  const { n } = sectionSize(useData('sample_sizes'), 'choice_model');
   const [settings, setSettings] = useState(() => lastSettings ?? defaultSettings(simulator));
   useEffect(() => {
     lastSettings = settings;
@@ -58,9 +57,8 @@ export function SimulatorTab() {
       <header>
         <h2 className={styles.title}>{text.title}</h2>
         <p className={styles.subtitle}>{text.subtitle}</p>
-        <p className={styles.source}>
-          {text.source} {text.sampleBadge(sectionSize(sampleSizes, 'choice_model').n)}.
-        </p>
+        <p className={styles.source}>{text.source}</p>
+        <p className={styles.source}>{text.sampleBadge(n)}</p>
         <p>{text.howTo}</p>
       </header>
 
@@ -95,7 +93,7 @@ export function SimulatorTab() {
         </section>
       </div>
 
-      <ResultsPanels {...views} setup={describeSetup(settings.profile, active)} />
+      <ResultsPanels {...views} n={n} setup={describeSetup(settings.profile, active)} />
       <SpokenResults text={`${spokenResult(views.free)} ${spokenResult(views.required)}`} />
     </div>
   );
