@@ -1,0 +1,57 @@
+.simulator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.simulator header p {
+  max-width: 48rem;
+  margin: var(--space-2) 0 0;
+}
+
+.simulator header .source {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.gridHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+  margin-bottom: var(--space-2);
+}
+
+.gridHeader .heading {
+  margin: 0;
+}
+
+/* Keeps a control clear of the tab strip and the result bars when the keyboard
+   moves focus to it (WCAG 2.2, "focus not obscured"). */
+.grid :is(button, input, select, [role='slider']) {
+  scroll-margin-top: 11rem;
+}

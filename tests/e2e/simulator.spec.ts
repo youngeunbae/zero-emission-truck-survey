@@ -1,0 +1,209 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+// The Choice simulator, used the way a visitor would. Expected percentages come from
+// the R golden file (cases for each fleet and scenario), rounded to whole percents.
+
+const free = (page: Page) => page.getByRole('region', { name: /^Free choice/ });
+const required = (page: Page) =>
+  page.getByRole('region', { name: 'If a zero-emission truck were required' });
+
+async function open(page: Page) {
+  await page.goto('./#/simulator');
+  await expect(page.getByRole('heading', { name: 'Truck choice simulator' })).toBeVisible();
+}
+
+/** On phones each truck is a section that may be closed. */
+async function openTruck(page: Page, name: string) {
+  const toggle = page.getByRole('button', { name, exact: true });
+  if ((await toggle.count()) > 0 && (await toggle.getAttribute('aria-expanded')) === 'false') {
+    await toggle.click();
+  }
+}
+
+async function expectShares(page: Page, freeShares: string[], requiredShares: string[]) {
+  await expect(free(page).getByRole('listitem')).toHaveText(freeShares);
+  await expect(required(page).getByRole('listitem')).toHaveText(requiredShares);
+}
+
+const cases = [
+  ['small diesel', "Today's market", [3, 1, 96], [67, 33]],
+  ['small diesel', 'Enhanced policy support', [9, 3, 88], [67, 33]],
+  ['small diesel', 'Next-generation ZEVs', [18, 13, 69], [55, 45]],
+  ['large diesel', "Today's market", [5, 1, 94], [74, 26]],
+  ['small natural gas', "Today's market", [13, 8, 54, 25], [67, 33]],
+] as const;
+const names = ['Battery-electric', 'Hydrogen', 'Diesel', 'CNG'];
+
+for (const [fleet, scenario, freeShares, requiredShares] of cases) {
+  test(`${fleet} fleet, ${scenario}`, async ({ page }) => {
+    await open(page);
+    if (fleet.startsWith('large')) await page.getByRole('radio', { name: /^Large/ }).check();
+    if (fleet.endsWith('natural gas')) {
+      await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+    }
+    await page.getByRole('button', { name: scenario }).click();
+    await expect(page.getByRole('button', { name: scenario })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const label = (shares: readonly number[]) => shares.map((s, i) => `${names[i]} ${s}%`);
+    await expectShares(page, label(freeShares), label(requiredShares));
+  });
+}
+
+test('sliders work with the keyboard, show Custom, and a scenario restores them', async ({
+  page,
+}) => {
+  await open(page);
+  const range = page.getByRole('slider', { name: 'Battery-electric: Driving range' });
+  await range.focus();
+  await page.keyboard.press('End');
+  await expect(range).toHaveAttribute('aria-valuetext', '500 miles, inside the tested range');
+  await expect(page.getByText('Custom', { exact: true })).toBeVisible();
+  await expect(page.getByText('500 miles · about 5 hr 20 min on a 150 kW charger')).toBeVisible();
+  await expectShares(
+    page,
+    ['Battery-electric 9%', 'Hydrogen 1%', 'Diesel 90%'],
+    ['Battery-electric 81%', 'Hydrogen 19%'],
+  );
+  // Announced once, politely, after the slider rests.
+  await expect(page.getByTestId('spoken-results')).toContainText('Battery-electric 81%');
+
+  await page.getByRole('button', { name: "Today's market" }).click();
+  await expect(page.getByText('Custom', { exact: true })).toBeHidden();
+  await expect(range).toHaveAttribute('aria-valuetext', '200 miles, inside the tested range');
+});
+
+test('sliders work without dragging: − and + buttons, and a tap on the track', async ({ page }) => {
+  await open(page);
+  const name = 'Battery-electric: Purchase price';
+  const slider = page.getByRole('slider', { name });
+  await page.getByRole('button', { name: `Raise: ${name}` }).click();
+  await expect(slider).toHaveAttribute('aria-valuetext', /^200% of diesel/);
+  // Already at the top: pressing again changes nothing. (force: Playwright would wait
+  // for the button to be enabled.)
+  await page.getByRole('button', { name: `Raise: ${name}` }).click({ force: true });
+  await expect(slider).toHaveAttribute('aria-valuetext', /^200% of diesel/);
+  await page.getByRole('button', { name: `Lower: ${name}` }).click();
+  await expect(slider).toHaveAttribute('aria-valuetext', /^150% of diesel/);
+
+  // The slider's grandparent element runs from the first step to the last.
+  const track = slider.locator('xpath=../..');
+  await track.click({ position: { x: 2, y: 22 } });
+  await expect(slider).toHaveAttribute('aria-valuetext', '50% of diesel, outside the tested range');
+});
+
+test('hydrogen on-site cost carries a Weak evidence note', async ({ page }) => {
+  await open(page);
+  await openTruck(page, 'Hydrogen');
+  const slider = page.getByRole('slider', { name: 'Hydrogen: Share of on-site station cost' });
+  await slider.focus();
+  await page.keyboard.press('Home');
+  await expect(required(page).getByRole('listitem').last()).toHaveText('Hydrogen 30%');
+  await page.keyboard.press('End');
+  await expect(required(page).getByRole('listitem').last()).toHaveText('Hydrogen 35%');
+
+  await page.getByRole('button', { name: /^Weak evidence ?: Share of on-site/ }).click();
+  const note = page.getByRole('dialog');
+  await expect(note).toHaveText('In the survey data, this setting has no clear effect on choices.');
+  await page.keyboard.press('Escape');
+  await expect(note).toBeHidden();
+});
+
+test('fuel cost note shows the robust p-values', async ({ page }) => {
+  await open(page);
+  await page
+    .getByRole('button', { name: /^Weak evidence ?: Fuel and maintenance/ })
+    .first()
+    .click();
+  await expect(page.getByRole('dialog')).toContainText('(p = 0.26 and 0.14)');
+});
+
+test('annual revenue is asked only for small fleets, and CNG only for natural gas fleets', async ({
+  page,
+}) => {
+  await open(page);
+  const revenue = page.getByRole('radiogroup', { name: 'Annual revenue' });
+  await expect(revenue).toBeVisible();
+  await page.getByRole('radio', { name: /^Large/ }).check();
+  await expect(revenue).toBeHidden();
+
+  const cng = page.getByRole('button', { name: 'More about: CNG' });
+  await expect(cng).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+  await openTruck(page, 'CNG');
+  await expect(cng).toBeVisible();
+});
+
+test('settings are kept when the visitor looks at another tab', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Next-generation ZEVs' }).click();
+  await required(page).getByRole('link', { name: 'Policy & technologies tab' }).click();
+  await expect(page).toHaveURL(/#\/policy$/);
+  await page.goBack();
+  await expect(page.getByRole('button', { name: 'Next-generation ZEVs' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
+test('data table and image download', async ({ page }) => {
+  await open(page);
+  await free(page).getByText('View data table').click();
+  await expect(free(page).getByRole('row', { name: 'Diesel 96%' })).toBeVisible();
+  const download = page.waitForEvent('download');
+  await free(page)
+    .getByRole('button', { name: /^Download PNG/ })
+    .click();
+  expect((await download).suggestedFilename()).toBe('truck-choice-free-choice.png');
+});
+
+test('result bars stay in view, and never cover the control in use', async ({ page }) => {
+  await open(page);
+  const sticky = page.getByTestId('sticky-results');
+  const sliders = page.getByRole('slider');
+  for (let i = 0; i < (await sliders.count()); i++) {
+    // Come from below, the direction in which a sticky bar could cover the slider.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await sliders.nth(i).focus();
+    await expect(sticky).toBeInViewport();
+    const [bar, thumb] = await Promise.all([sticky.boundingBox(), sliders.nth(i).boundingBox()]);
+    expect(thumb?.y).toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0));
+  }
+});
+
+test('no sideways scrolling at 320 px, with every section open', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+  for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`no serious accessibility issues with everything open (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await open(page);
+    await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+    for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
+    await free(page).getByText('View data table').click();
+    const scan = async () => {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      return results.violations
+        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`);
+    };
+    expect(await scan()).toEqual([]);
+    await page.getByRole('button', { name: /^Limitations/ }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    expect(await scan()).toEqual([]);
+  });
+}

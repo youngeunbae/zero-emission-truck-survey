@@ -1,0 +1,25 @@
+.panels {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.caption {
+  margin-top: var(--space-4);
+}
+
+.caption p {
+  max-width: 48rem;
+  margin: 0;
+}
+
+.compare {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

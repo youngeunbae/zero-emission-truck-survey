@@ -1,0 +1,44 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.button,
+.custom {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.button {
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-surface);
+}
+
+.button[aria-pressed='true'],
+.custom {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+/* Not a button: it only says that the sliders no longer match a scenario. */
+.custom {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.status {
+  min-height: var(--target-min);
+}

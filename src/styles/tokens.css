@@ -17,6 +17,10 @@
   --color-accent: #1a5fb4;
   --color-focus: #1a5fb4;
 
+  /* Shaded slider zone (outside the tested range) */
+  --color-zone: #d9dcdf;
+  --color-zone-stripe: #767c83;
+
   /* Truck types (never used in the same chart as fleet-size colors) */
   --color-truck-bet: #257de0;
   --color-truck-hfcet: #00b894;
@@ -67,6 +71,8 @@
     --color-link: #8cc2ff;
     --color-accent: #8cc2ff;
     --color-focus: #8cc2ff;
+    --color-zone: #34393f;
+    --color-zone-stripe: #8a9199;
     --color-truck-bet: #338ced;
     --color-truck-hfcet: #00a888;
     --color-truck-cngt: #d28e05;
@@ -87,6 +93,8 @@
   --color-link: #8cc2ff;
   --color-accent: #8cc2ff;
   --color-focus: #8cc2ff;
+  --color-zone: #34393f;
+  --color-zone-stripe: #8a9199;
   --color-truck-bet: #338ced;
   --color-truck-hfcet: #00a888;
   --color-truck-cngt: #d28e05;

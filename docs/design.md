@@ -89,6 +89,8 @@ Notes:
 
 **Scenario sources.** An ⓘ next to the scenario buttons, titled "Where these values come from", lists each scenario value with its source (from `simulator.json`). Values without a source show "Scenario assumption".
 
+**Small labels.** Section headings: "Fleet profile", "Scenario", "Truck settings". First column of the grid: "Setting". Under the source line: "Based on 54 fleets that did the truck-choice tasks." (n from `sample_sizes.json`).
+
 **Fleet profile** (labels as shown on screen)
 
 - "Fleet size": Small (20 trucks or fewer) / Large (more than 20)
@@ -117,7 +119,7 @@ Notes:
   >
   > - For BETs: 1) $80,000 per 50 kW charger; 2) $160,000 per 150 kW charger; 3) $250,000 per 350 kW charger; and 4) $480,000 per 1 MW charger.
   > - For HFCETs: $2M for a fast-fill station."
-- **Two slider zones.** Clear = levels tested in the survey; shaded = "Outside tested range". A small legend above the grid shows both zones, with an ⓘ next to it: "Clear parts of each slider show the levels fleets saw in the survey. Results in the shaded parts are less certain."
+- **Two slider zones.** Clear = "Tested in the survey"; shaded = "Outside tested range". A small legend above the grid shows both zones, with an ⓘ next to it: "Clear parts of each slider show the levels fleets saw in the survey. Results in the shaded parts are less certain."
 - **Battery-electric charging time** recalculates from range, with a charger selector: "Charger: 50 / 150 / 350 / 1,000 kW". Example readout: "200 miles · about 2 hr 30 min on a 150 kW charger".
 - **Significance markers.** Controls tied to terms with robust p > 0.05 get a small "Weak evidence" tag and ⓘ (Appendix B). For example:
   - Hydrogen on-site station cost: "In the survey data, this setting has no clear effect on choices."
@@ -129,7 +131,8 @@ Notes:
 1. **Free choice.** Title for diesel-only fleets: "Free choice: zero-emission or diesel". Title for fleets that run diesel and natural gas: "Free choice: zero-emission, diesel or CNG". One 100% bar (battery-electric / hydrogen / diesel / CNG), with large % labels. Percentages are whole numbers that add up to exactly 100%; shares under 1% show as "<1%".
 2. **"If a zero-emission truck were required"**: one 100% bar (battery-electric / hydrogen), the same size as the first. Note under it:
    > "This shows which zero-emission truck fleets would pick if they had to buy one. In reality, if zero-emission trucks were not yet competitive on price or technology, many fleets might respond in other ways, such as delaying truck purchases as long as possible. See the Policy & technologies tab for how fleets planned to respond to the 2024 mandate."
-3. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
+3. **Small result bars that stay in view:** a compact copy of both bars, titled "Free choice" and "If required", sits above the grid and stays under the tab strip while the visitor moves the sliders. Not on very short screens (a phone on its side).
+4. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
 
 **Caption under the results:** "Shows how likely fleets like those in the survey would be to choose each truck under the conditions you set. Useful for comparing scenarios, not for predicting future sales."
 

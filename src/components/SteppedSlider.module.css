@@ -1,0 +1,131 @@
+.slider {
+  --thumb: 24px;
+
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In narrow table cells the value gets a line of its own above the buttons. */
+@container (max-width: 11rem) {
+  .readout {
+    flex-wrap: wrap;
+  }
+
+  .value {
+    order: -1;
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+.step {
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step:hover {
+  background: var(--color-surface);
+}
+
+.step[aria-disabled='true'] {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* 44 px tall, so any point along the track is easy to tap. Vertical swipes still
+   scroll the page. */
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--target-min);
+  /* First and last step sit half a thumb in from the edges, so the thumb never
+     sticks out and a tap lands on the step under the finger. */
+  margin-inline: calc(var(--thumb) / 2);
+  /* Radix sets "none" on the element itself, which would block scrolling here. */
+  touch-action: pan-y !important;
+  user-select: none;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  margin-inline: calc(var(--thumb) / -2);
+  border: 1px solid var(--color-control-border);
+  border-radius: 7px;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* The stretch between the first and last step (minus the track's 1px border). */
+.marks {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2 - 1px);
+}
+
+/* Striped as well as grey, so the zone doesn't depend on color. */
+.shaded {
+  position: absolute;
+  inset-block: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-zone-stripe) 0 2px,
+    var(--color-zone) 2px 6px
+  );
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transform: translate(-50%, -50%);
+}
+
+.thumb {
+  display: block;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.outside {
+  color: var(--color-text);
+  text-align: center;
+}

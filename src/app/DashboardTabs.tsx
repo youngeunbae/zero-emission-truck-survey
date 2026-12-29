@@ -56,7 +56,7 @@ export function DashboardTabs() {
         return (
           <Tabs.Content key={id} value={id} className={styles.panel}>
             <TabErrorBoundary>
-              <Suspense fallback={<p>{site.loading}</p>}>
+              <Suspense fallback={<p className={styles.loading}>{site.loading}</p>}>
                 <Panel />
               </Suspense>
             </TabErrorBoundary>

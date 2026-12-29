@@ -1,0 +1,51 @@
+// Turns the model's probabilities into what the result bars, tables, image and
+// screen reader text show, so they always agree.
+import type { ShareBarItem } from '../../components/shareBarItem.ts';
+import { simulatorContent, truckLabels } from '../../content/simulator.ts';
+import type { TruckId } from '../../data/types.ts';
+import { formatShares } from '../../format/numbers.ts';
+import type { ChoiceResult, ChoiceShare } from '../../model/probabilities.ts';
+import { truckColor } from './attributeRows.ts';
+
+/** Left to right in every result bar (design §3). */
+const BAR_ORDER: readonly TruckId[] = ['bet', 'hfcet', 'dt', 'cngt'];
+
+export interface ResultView {
+  title: string;
+  shortTitle: string;
+  items: ShareBarItem[];
+}
+
+export function barItems(shares: readonly ChoiceShare[]): ShareBarItem[] {
+  const ordered = BAR_ORDER.flatMap((truck) => shares.filter((s) => s.truck === truck));
+  const percents = formatShares(ordered.map((s) => s.probability));
+  return ordered.map((s, i) => ({
+    id: s.truck,
+    label: truckLabels[s.truck],
+    share: s.probability,
+    percent: percents[i] ?? '',
+    color: truckColor(s.truck),
+  }));
+}
+
+export function resultViews(result: ChoiceResult): { free: ResultView; required: ResultView } {
+  const text = simulatorContent.results;
+  const hasCng = result.unforced.some((s) => s.truck === 'cngt');
+  return {
+    free: {
+      title: hasCng ? text.freeTitleGas : text.freeTitleDiesel,
+      shortTitle: text.freeShort,
+      items: barItems(result.unforced),
+    },
+    required: {
+      title: text.requiredTitle,
+      shortTitle: text.requiredShort,
+      items: barItems(result.forced),
+    },
+  };
+}
+
+/** One sentence per bar for screen readers, e.g. "Free choice: ... Diesel 96%." */
+export function spokenResult({ title, items }: ResultView): string {
+  return `${title}: ${items.map((i) => `${i.label} ${i.percent}`).join(', ')}.`;
+}

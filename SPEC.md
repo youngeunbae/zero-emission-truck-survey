@@ -57,7 +57,7 @@ The version is a setting read from the route, not a separate app. All three shar
 | Build | **Vite** | Fast dev server, simple static build |
 | Language | **TypeScript** (strict mode) | Catches errors before the page loads; agents work well with it |
 | UI | **React** | Most widely known; best agent support |
-| Accessible controls | **Radix UI primitives** (Tabs, Slider, Dialog, Toggle Group, Tooltip) | Keyboard and screen-reader support built in; unstyled, so the look is ours |
+| Accessible controls | **Radix UI primitives** (Tabs, Slider, Popover, Dialog) | Keyboard and screen-reader support built in; unstyled, so the look is ours |
 | Charts | **Observable Plot** | Concise, good defaults for bars, dot plots, heatmaps |
 | Tidy trees, waffle, custom marks | **D3** (d3-hierarchy, d3-shape, d3-scale) | Full control where Plot doesn't reach |
 | Styling | **CSS Modules + CSS custom properties** (design tokens) | Light/dark theming from one token file; no heavy UI kit |
@@ -247,7 +247,7 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 | Tab | Content | Design ref |
 |---|---|---|
 | Fleet overview | Fleet size, fuels used, operation type and revenue, "Who answered what" funnel; ⓘ definitions | §2 |
-| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars (sticky on mobile); scenario comparison small multiples; "Where these values come from" ⓘ; "Limitations and interpretation" ⓘ; "Show the math" drawer with utilities, the joint model's parameter table (classical and robust t) and a link to the paper for the other Table 5 models | §3, App. A–B |
+| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars, with a small copy that stays in view while the sliders move; scenario comparison small multiples; "Where these values come from" ⓘ; "Limitations and interpretation" ⓘ; "Show the math" drawer with utilities, the joint model's parameter table (classical and robust t) and a link to the paper for the other Table 5 models | §3, App. A–B |
 | Policy & technologies | Repeal banner; awareness (stacked bar / waffle); planned response with bracket; policy themes (grouped bars / tidy tree); knowledge (diverging / stacked); BET vs HFCET ratings (dumbbell / hexagon) with item drill-down; barrier themes | §4, §10, §11 |
 | Charging behavior | Charging location with "Break down by"; station access (with "Too few to show"); acceptable charging time with reference line; time-of-day heatmap | §5 |
 | About | Purpose, how the study was done, who answered, policy note, model description, publications, how to cite, license and disclaimer | §8 |

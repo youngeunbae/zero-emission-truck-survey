@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // Labels and paths from SPEC §7.
 const tabs = [
   { path: 'fleet', label: 'Fleet overview' },
-  { path: 'simulator', label: 'Choice simulator' },
+  { path: 'simulator', label: 'Choice simulator', heading: 'Truck choice simulator' },
   { path: 'policy', label: 'Policy & technologies' },
   { path: 'charging', label: 'Charging behavior' },
 ] as const;
@@ -28,7 +28,9 @@ for (const tab of tabs) {
       'aria-selected',
       'true',
     );
-    await expect(page.getByRole('tabpanel')).toContainText(tab.label);
+    // Tabs that aren't built yet show the tab name as their heading.
+    const heading = 'heading' in tab ? tab.heading : tab.label;
+    await expect(page.getByRole('tabpanel').getByRole('heading', { level: 2 })).toHaveText(heading);
   });
 }
 

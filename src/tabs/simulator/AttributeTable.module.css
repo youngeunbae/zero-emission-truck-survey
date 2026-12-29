@@ -1,0 +1,33 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table :is(th, td) {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  vertical-align: bottom;
+}
+
+.table tbody th {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.table td {
+  padding-inline: var(--space-3);
+}
+
+.settingColumn {
+  width: 22%;
+}
+
+.narrow {
+  width: 13%;
+}
