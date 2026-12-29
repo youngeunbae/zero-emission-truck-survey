@@ -162,7 +162,7 @@ The simulator reproduces the joint MNL from 04a–04c exactly. All math lives in
 - **Company size is derived, not chosen.** The visitor picks fleet size and annual revenue; the simulator sets `small_org = 1` only when the fleet is small (20 trucks or fewer) **and** revenue is under $15M, otherwise `small_org = 0`, and `large_org = 1 − small_org`. The revenue control appears only for small fleets, since a large fleet is always a large company. Its ⓘ: "Company size is set from your answers. A small company runs 20 trucks or fewer and earns under $15 million a year. Every other fleet counts as a large company. Company size changes how much a nearby off-site station matters." 
 - Attribute levels per truck (from 04d, in model units): `pcost`, `ocost` (ratios to diesel), `range` (in 100 miles; 2.0 = 200 mi), `offsite_binary` (0/1), `onsite` (ratio; BET and HFCET only). Variable names follow 04d's `model_variable` column (e.g. `bet_offsite_binary`). CNGT and DT off-site are fixed at 1 and still enter their utilities.
 - Fleet fuel segment (non-NGV / NGV) is not a model variable; it selects which unforced utility set and scale parameter apply (table under Golden tests).
-- Adopter flags: in the data, all 4 HFCET adopters also run BETs. The profile still allows "hydrogen yes, battery-electric no"; its ⓘ notes that no surveyed fleet had that combination.
+- Adopter flags: in the data, all 4 HFCET adopters also run BETs. The profile still allows "hydrogen yes, battery-electric no".
 
 A quick Python check on 2026-12-11 reproduced both anchors below from 04a and 04e with these formulas.
 
@@ -193,7 +193,7 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 | Fuel and maintenance cost | `b_ocost_small_fleet` (p 0.26), `b_ocost_large_fleet` (p 0.14) | Weak evidence |
 | Off-site station | `b_offsite_small_org` (p 0.25), `b_offsite_large_org` (p 0.96) | Weak evidence |
 | Hydrogen on-site station cost | `b_onsite_hfcet` (p 0.45, positive sign) | Weak evidence, "no clear effect" text |
-| Free choice panel, natural gas fleets | `mu_unforced_ng` (p 0.19) | Note in ⓘ only |
+| Free choice panel, natural gas fleets | `mu_unforced_ng` (p 0.19) | No tag; shown in the "Show the math" table |
 | Purchase price, driving range, BET on-site cost | significant | none |
 
 **Displayed numbers**: whole percentages, rounded with the largest-remainder method so each bar adds up to exactly 100%. Shares under 1% show as "<1%".
