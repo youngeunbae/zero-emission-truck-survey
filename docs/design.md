@@ -110,8 +110,10 @@ Notes:
 | "Charging or refueling time"                                        | calculated from range and charger | 10 min (fixed)    | 10 min fast-fill, 5–9 hr slow-fill (fixed) | 5 min (fixed)  |
 
 - Fixed values show as grey text.
-- **On-site station cost ⓘ** (the note fleets saw in the survey):
-  > "The total costs for constructing the infrastructure include both the purchase and installation of fueling/charging equipment. Such construction costs vary depending on a scale of the facilities (e.g., the number of chargers or filling hoses). Approximate average costs are as follows:
+- **On-site station cost ⓘ:**
+  > "Fleets saw this note in the survey:
+  >
+  > The total costs for constructing the infrastructure include both the purchase and installation of fueling/charging equipment. Such construction costs vary depending on a scale of the facilities (e.g., the number of chargers or filling hoses). Approximate average costs are as follows:
   >
   > - For BETs: 1) $80,000 per 50 kW charger; 2) $160,000 per 150 kW charger; 3) $250,000 per 350 kW charger; and 4) $480,000 per 1 MW charger.
   > - For HFCETs: $2M for a fast-fill station."
