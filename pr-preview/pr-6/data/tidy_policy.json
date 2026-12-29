@@ -1,0 +1,240 @@
+{
+  "n": {
+    "all": 70,
+    "small": 49,
+    "large": 21
+  },
+  "nodes": [
+    {
+      "parent_id": 1,
+      "parent": "Prepare for ZEV adoption",
+      "child_id": 1,
+      "child": "Prepare for ZEV procurement",
+      "counts": {
+        "all": 11,
+        "small": 4,
+        "large": 7
+      }
+    },
+    {
+      "parent_id": 1,
+      "parent": "Prepare for ZEV adoption",
+      "child_id": 2,
+      "child": "Prepare for installing charging stations",
+      "counts": {
+        "all": 2,
+        "small": 0,
+        "large": 2
+      }
+    },
+    {
+      "parent_id": 1,
+      "parent": "Prepare for ZEV adoption",
+      "child_id": 3,
+      "child": "Procure ZEVs with minimized operations",
+      "counts": {
+        "all": 2,
+        "small": 2,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 2,
+      "parent": "Delaying ZEV adoption",
+      "child_id": 1,
+      "child": "Delay ZEV adoption as long as possible",
+      "counts": {
+        "all": 31,
+        "small": 26,
+        "large": 5
+      }
+    },
+    {
+      "parent_id": 2,
+      "parent": "Delaying ZEV adoption",
+      "child_id": 2,
+      "child": "Replace existing diesel trucks with newer models",
+      "counts": {
+        "all": 7,
+        "small": 5,
+        "large": 2
+      }
+    },
+    {
+      "parent_id": 2,
+      "parent": "Delaying ZEV adoption",
+      "child_id": 3,
+      "child": "Extend non-ZEV truck operation as long as possible",
+      "counts": {
+        "all": 10,
+        "small": 7,
+        "large": 3
+      }
+    },
+    {
+      "parent_id": 2,
+      "parent": "Delaying ZEV adoption",
+      "child_id": 4,
+      "child": "Increase the number of diesel trucks",
+      "counts": {
+        "all": 5,
+        "small": 4,
+        "large": 1
+      }
+    },
+    {
+      "parent_id": 2,
+      "parent": "Delaying ZEV adoption",
+      "child_id": 5,
+      "child": "Outsource compliant drayage operators",
+      "counts": {
+        "all": 4,
+        "small": 4,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 3,
+      "parent": "Avoid ZEV adoption",
+      "child_id": 1,
+      "child": "Operate only non-ZEVs",
+      "counts": {
+        "all": 5,
+        "small": 5,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 3,
+      "parent": "Avoid ZEV adoption",
+      "child_id": 2,
+      "child": "Relocate the business to another state",
+      "counts": {
+        "all": 4,
+        "small": 4,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 3,
+      "parent": "Avoid ZEV adoption",
+      "child_id": 3,
+      "child": "Discontinue the drayage business",
+      "counts": {
+        "all": 8,
+        "small": 5,
+        "large": 3
+      }
+    },
+    {
+      "parent_id": 4,
+      "parent": "Scale down the business",
+      "child_id": 1,
+      "child": "Decrease fleet size",
+      "counts": {
+        "all": 6,
+        "small": 6,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 4,
+      "parent": "Scale down the business",
+      "child_id": 2,
+      "child": "Downsize staff",
+      "counts": {
+        "all": 1,
+        "small": 1,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 5,
+      "parent": "Pending decisions",
+      "child_id": 1,
+      "child": "No decision has been made yet",
+      "counts": {
+        "all": 5,
+        "small": 1,
+        "large": 4
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 1,
+      "child": "Understand CA's environmental goals",
+      "counts": {
+        "all": 7,
+        "small": 5,
+        "large": 2
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 2,
+      "child": "Much more active support is needed (e.g., information dissemination, financial support)",
+      "counts": {
+        "all": 11,
+        "small": 8,
+        "large": 3
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 3,
+      "child": "Hasty policy implementation and excessive trucker restrictions only in California",
+      "counts": {
+        "all": 12,
+        "small": 8,
+        "large": 4
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 4,
+      "child": "Doubt regarding continuation of ZEV mandate",
+      "counts": {
+        "all": 3,
+        "small": 3,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 5,
+      "child": "Skepticism on emission benefits of ZEV mandate",
+      "counts": {
+        "all": 2,
+        "small": 2,
+        "large": 0
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 6,
+      "child": "Disproportionate impact on owner-operators and small fleets",
+      "counts": {
+        "all": 10,
+        "small": 6,
+        "large": 4
+      }
+    },
+    {
+      "parent_id": 6,
+      "parent": "Other remarks on ZEV policy",
+      "child_id": 7,
+      "child": "ZEV policy leads to unintended consequences, affecting the supply chain",
+      "counts": {
+        "all": 9,
+        "small": 5,
+        "large": 4
+      }
+    }
+  ]
+}
