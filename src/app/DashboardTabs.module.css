@@ -45,17 +45,13 @@
   outline-offset: -3px;
 }
 
+/* The minimum height keeps the footer off screen while a tab loads and after, so
+   nothing jumps (SPEC §10, layout shift). */
 .panel {
+  min-height: 100vh;
   padding-block: var(--space-6);
 }
 
 .panel:focus-visible {
   outline-offset: 2px;
-}
-
-/* Keeps the footer off screen until the tab's content arrives, so nothing jumps
-   (SPEC §10, layout shift). */
-.loading {
-  min-height: 100vh;
-  margin: 0;
 }
