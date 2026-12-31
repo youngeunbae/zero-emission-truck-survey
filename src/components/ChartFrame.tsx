@@ -8,6 +8,8 @@ interface ChartFrameProps {
   /** Short name for analytics, e.g. "simulator_free_choice". */
   id: string;
   title: string;
+  /** 4 when the chart sits in a section with its own heading. */
+  headingLevel?: 3 | 4;
   /** ⓘ next to the title. */
   info?: ReactNode;
   table: TableData;
@@ -20,14 +22,15 @@ interface ChartFrameProps {
 // Every chart sits in this frame (SPEC §7): title, notes, "View data table" and
 // "Download PNG".
 export function ChartFrame(props: ChartFrameProps) {
-  const { id, title, info, table, onDownload, footnote, children } = props;
+  const { id, title, headingLevel = 3, info, table, onDownload, footnote, children } = props;
+  const Heading = `h${headingLevel}` as const;
   const headingId = useId();
   return (
     <section className={styles.frame} aria-labelledby={headingId}>
       <div className={styles.header}>
-        <h3 id={headingId} className={styles.title}>
+        <Heading id={headingId} className={styles.title}>
           {title}
-        </h3>
+        </Heading>
         {info}
       </div>
       {children}

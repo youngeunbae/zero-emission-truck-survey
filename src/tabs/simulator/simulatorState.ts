@@ -11,6 +11,9 @@ export interface SimulatorSettings {
   levels: NamedValues;
   /** Display only: sets the charging time, not the choice. */
   chargerKw: number;
+  /** The visitor pressed "Custom". Changing a level away from a preset also counts
+   *  as custom, without setting this. */
+  custom: boolean;
 }
 
 const DEFAULT_SCENARIO = 'today';
@@ -30,6 +33,7 @@ export function defaultSettings(simulator: Pick<Simulator, 'scenarios'>): Simula
     },
     levels: scenarioLevels(scenario),
     chargerKw: DEFAULT_CHARGER_KW,
+    custom: false,
   };
 }
 
@@ -42,8 +46,9 @@ export function visibleTrucks(profile: FleetProfile): TruckId[] {
  *  truck that isn't on screen don't count: the visitor couldn't see why. */
 export function activeScenario(
   scenarios: readonly Scenario[],
-  { levels, profile }: SimulatorSettings,
+  { levels, profile, custom }: SimulatorSettings,
 ): string | null {
+  if (custom) return null;
   const trucks = visibleTrucks(profile);
   const match = scenarios.find((scenario) =>
     scenario.levels.every(

@@ -1,14 +1,21 @@
+import { useId, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { tabPath } from '../../app/tabs.ts';
 import { ChartFrame } from '../../components/ChartFrame.tsx';
 import { InfoTip } from '../../components/InfoTip.tsx';
 import { ShareBar } from '../../components/ShareBar.tsx';
 import { simulatorContent } from '../../content/simulator.ts';
+import type { Simulator } from '../../data/types.ts';
+import { PaperLink } from './PaperLink.tsx';
 import { downloadResultPng } from './resultPng.ts';
 import type { ResultView } from './results.ts';
 import styles from './ResultsPanels.module.css';
+import { ScenarioSources } from './ScenarioSources.tsx';
 
 interface ResultsPanelsProps {
+  simulator: Simulator;
+  /** "View full results" jumps here. */
+  headingRef: RefObject<HTMLHeadingElement | null>;
   free: ResultView;
   required: ResultView;
   /** Fleets behind the model. */
@@ -17,50 +24,55 @@ interface ResultsPanelsProps {
   setup: string;
 }
 
-export function ResultsPanels({ free, required, n, setup }: ResultsPanelsProps) {
+export function ResultsPanels(props: ResultsPanelsProps) {
+  const { simulator, headingRef, free, required, n, setup } = props;
+  const headingId = useId();
   const text = simulatorContent.results;
-  const panel = (view: ResultView, id: string, extra: object) => (
+  const panel = (view: ResultView, id: 'free' | 'required', footnote?: ReactNode) => (
     <ChartFrame
-      id={`simulator_${id}`}
+      id={`simulator_${id}_choice`}
+      headingLevel={4}
+      footnote={footnote}
       title={view.title}
       table={{
         columns: [text.truckColumn, text.shareColumn],
         rows: view.items.map((i) => [i.label, i.percent]),
       }}
-      onDownload={() =>
-        downloadResultPng(view, n, setup, `truck-choice-${id.replace('_', '-')}.png`)
-      }
-      {...extra}
+      onDownload={() => downloadResultPng(view, n, setup, `${text.fileNames[id]}.png`)}
     >
       <ShareBar items={view.items} size="large" />
     </ChartFrame>
   );
   return (
-    <div>
+    <section className={styles.section} aria-labelledby={headingId}>
+      <h3 ref={headingRef} id={headingId} className={styles.heading} tabIndex={-1}>
+        {text.heading}
+      </h3>
       <div className={styles.panels}>
-        {panel(free, 'free_choice', {})}
-        {panel(required, 'required_choice', {
-          footnote: (
-            <>
-              {text.requiredNote}
-              <Link to={tabPath('policy')}>{text.requiredNoteLink}</Link>
-              {text.requiredNoteEnd}
-            </>
-          ),
-        })}
+        {panel(free, 'free')}
+        {panel(
+          required,
+          'required',
+          <>
+            {text.requiredNote}
+            <Link to={tabPath('policy')}>{text.requiredNoteLink}</Link>
+            {text.requiredNoteEnd}
+          </>,
+        )}
       </div>
-      <div className={styles.caption}>
-        <p>{text.caption}</p>
+      <p className={styles.caption}>{text.caption}</p>
+      <div>
         <LimitationsTip n={n} />
       </div>
-      <p className={styles.compare}>{simulatorContent.compareNote}</p>
-    </div>
+      <div>
+        <ScenarioSources simulator={simulator} />
+      </div>
+    </section>
   );
 }
 
 function LimitationsTip({ n }: { n: number }) {
   const { title, items, more } = simulatorContent.limitations;
-  const { paper } = simulatorContent;
   return (
     <InfoTip label={title} tag={title}>
       <h4>{title}</h4>
@@ -71,7 +83,7 @@ function LimitationsTip({ n }: { n: number }) {
       </ol>
       <p>
         {more}
-        <a href={paper.url}>{paper.name}</a>.
+        <PaperLink />.
       </p>
     </InfoTip>
   );

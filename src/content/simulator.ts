@@ -3,53 +3,85 @@
 import type { TruckId } from '../data/types.ts';
 
 export const simulatorContent = {
-  title: 'Truck choice simulator',
-  subtitle:
-    'See how truck prices, running costs, driving range and charging or refueling access could change which trucks fleets choose.',
+  title: 'Truck Choice Simulator',
+  intro: {
+    about: (n: number) =>
+      `This choice simulator is based on a 2023–2024 survey in which ${n} drayage fleet operators of Class 8 heavy-duty trucks participated in the choice experiment, generating 648 choice observations.`,
+    // Pieces, because some words are in italics.
+    explore:
+      "Explore how truck prices, operating costs, driving ranges, and infrastructure availability may influence fleet operators' truck choices. You can compare results across different scenarios under two conditions: ",
+    free: 'free choice',
+    and: ' and ',
+    required: 'zero-emission truck requirement',
+    start:
+      'To get started, select a fleet profile and configure your scenario. The results will update automatically as you make changes.',
+    sourceAuthors: 'Source: Bae et al. (2025). ',
+    sourceTitle:
+      'Choice Experiment Survey of Drayage Fleet Operator Preferences for Zero-Emission Trucks.',
+    sourceVenue: ' 104th Annual Meeting of the Transportation Research Board. ',
+  },
+  /** Printed under the downloaded images. */
   source: 'Source: Bae et al. (2025), Choice Experiment paper.',
   sampleBadge: (n: number) => `Based on ${n} fleets that did the truck-choice tasks.`,
-  howTo:
-    'Choose a fleet profile and a scenario, or move the sliders. The results update as you go.',
-  compareNote: 'Use the fleet profile above to compare fleet types.',
   paper: {
     name: 'Choice Experiment paper',
+    nameInSource: 'Choice Experiment Paper',
     url: 'https://escholarship.org/uc/item/2sf928j3',
   },
 
   profile: {
-    heading: 'Fleet profile',
+    heading: 'Fleet Profile',
     fleetSize: 'Fleet size',
     small: 'Small (20 trucks or fewer)',
     large: 'Large (more than 20)',
+    fleetSizeInfo:
+      'In this study, small fleets are defined as those operating 20 or fewer trucks, while large fleets operate more than 20 trucks. This classification follows the definition used by the California Air Resources Board.',
+    fleetSizeSource: 'Source: California Air Resources Board. (2022). ',
+    fleetSizeSourceTitle:
+      'Innovative Small E-Fleet Set-Aside, Appendix F to the FY 2021–22 Implementation Manual.',
     revenue: 'Annual revenue',
     under15m: 'Under $15M',
     over15m: '$15M or more',
     revenueInfo:
-      'Company size is set from your answers. A small company runs 20 trucks or fewer and earns under $15 million a year. Every other fleet counts as a large company. Company size changes how much a nearby off-site station matters.',
-    fuels: 'Fuels the fleet uses now',
-    dieselOnly: 'Diesel only',
-    dieselAndGas: 'Diesel and natural gas',
-    betAdopter: 'Already runs battery-electric trucks?',
-    hfcetAdopter: 'Already runs hydrogen trucks?',
+      "Annual revenue is used to classify the company's organizational size, an important factor in this choice simulator. A company is classified as a small organization if its fleet operates 20 or fewer trucks and its annual revenue is under $15 million. All other companies are classified as large organizations.",
+    naturalGas: 'Currently operating natural gas trucks?',
+    naturalGasInfo:
+      'Select "Yes" if your fleet currently operates one or more Class 8 natural gas trucks, including compressed natural gas or liquefied natural gas trucks.',
+    betAdopter: 'Currently operating battery-electric trucks?',
+    betAdopterInfo:
+      'Select "Yes" if your fleet currently operates one or more Class 8 battery-electric trucks.',
+    hfcetAdopter: 'Currently operating hydrogen fuel cell electric trucks?',
+    hfcetAdopterInfo:
+      'Select "Yes" if your fleet currently operates one or more Class 8 hydrogen fuel cell electric trucks.',
     yes: 'Yes',
     no: 'No',
   },
 
   scenarios: {
-    heading: 'Scenario',
+    heading: 'Scenario Settings',
+    buttonsLabel: 'Preset scenarios',
     custom: 'Custom',
+    customHint: 'Adjust the attribute levels below.',
     labels: {
-      today: "Today's market",
-      enhanced_policy: 'Enhanced policy support',
-      next_gen_zev: 'Next-generation ZEVs',
+      today: "Today's Market",
+      enhanced_policy: 'Enhanced Policy Support',
+      next_gen_zev: 'Next-Generation ZEVs',
     } as Record<string, string>,
+    infoLead: 'Each preset scenario represents a different set of market and policy conditions:',
+    info: {
+      today: 'Reflects California market conditions as of late 2026.',
+      enhanced_policy:
+        'Assumes stronger financial incentives for trucks, fuels, and supporting infrastructure.',
+      next_gen_zev:
+        'Assumes advances in zero-emission vehicle (ZEV) technologies by the 2030s, including lower truck prices, longer driving ranges, and lower fuel costs. It also assumes expanded fueling infrastructure, the growth of fueling-as-a-service networks, and gradually reduced financial incentives.',
+    } as Record<string, string>,
+    infoEnd:
+      'Each scenario is based on relevant references and assumptions. For more details, see the additional explanations at the bottom of this webpage or refer to the ',
   },
 
   grid: {
-    heading: 'Truck settings',
-    settingColumn: 'Setting',
-    cngInfo:
-      'In the survey, fleets that already ran natural gas trucks (compressed or liquefied) were offered a compressed natural gas (CNG) truck.',
+    tableLabel: 'Attribute levels by truck',
+    attributeColumn: 'Attribute',
     onsiteInfo: {
       lead: 'Fleets saw this note in the survey:',
       text: 'The total costs for constructing the infrastructure include both the purchase and installation of fueling/charging equipment. Such construction costs vary depending on a scale of the facilities (e.g., the number of chargers or filling hoses). Approximate average costs are as follows:',
@@ -58,16 +90,17 @@ export const simulatorContent = {
         'For HFCETs: $2M for a fast-fill station.',
       ],
     },
-    testedZone: 'Tested in the survey',
-    shadedZone: 'Outside tested range',
+    testedZone: 'Included in survey',
+    shadedZone: 'Not included in survey',
     zoneInfo:
-      'Clear parts of each slider show the levels fleets saw in the survey. Results in the shaded parts are less certain.',
+      'The shaded area represents attribute levels that were not included in the original survey experiment. Results for these levels are exploratory and may be less reliable than those evaluated in the survey.',
     charger: 'Charger',
-    chargingTime: (range: string, time: string, charger: string) =>
-      `${range} · ${time} on a ${charger} charger`,
+    estimated: 'Estimated',
+    estimatedInfo:
+      'Larger batteries generally require more time to charge, while higher charging rates can reduce charging time. Based on the selected driving range and charger rate, using assumptions about battery capacity, charging time is estimated. See the ',
+    estimatedInfoEnd: ' for further details.',
     notApplicable: 'Not applicable',
-    spokenZone: (inside: boolean) =>
-      inside ? 'inside the tested range' : 'outside the tested range',
+    spokenZone: (inside: boolean) => (inside ? 'included in survey' : 'not included in survey'),
     /** `short` and `unit` are for screen readers, e.g. "Purchase price", "150% of diesel". */
     rows: {
       pcost: {
@@ -97,25 +130,37 @@ export const simulatorContent = {
   weakEvidence: {
     tag: 'Weak evidence',
     ocost: (pSmall: string, pLarge: string) =>
-      `In the survey data, the effect of this setting is not statistically clear for either small or large fleets (p = ${pSmall} and ${pLarge}), though the evidence is somewhat stronger for large fleets.`,
-    offsite: 'This mattered mainly for small companies, and even there the evidence is weak.',
-    onsiteHfcet: 'In the survey data, this setting has no clear effect on choices.',
+      `The survey results do not provide strong statistical evidence that this attribute influences truck choices for either small or large fleets (p = ${pSmall} and ${pLarge}, respectively) though the evidence is somewhat stronger for large fleets.`,
+    offsite:
+      'The survey results suggest that access to an off-site charging or fueling station within 20 minutes may influence truck choices mainly among small fleets. However, the statistical evidence for this effect is weak.',
+    onsiteHfcet:
+      'The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks.',
+  },
+
+  quickResults: {
+    title: 'Quick Results',
+    link: 'View full results',
   },
 
   results: {
+    heading: 'Estimated Choice Probabilities',
+    fileNames: {
+      free: 'truck-choice-probability-free',
+      required: 'truck-choice-probability-required',
+    },
     freeTitleDiesel: 'Free choice: zero-emission or diesel',
     freeTitleGas: 'Free choice: zero-emission, diesel or CNG',
     requiredTitle: 'If a zero-emission truck were required',
     freeShort: 'Free choice',
-    requiredShort: 'If required',
+    requiredShort: 'If a zero-emission truck were required',
     requiredNote:
       'This shows which zero-emission truck fleets would pick if they had to buy one. In reality, if zero-emission trucks were not yet competitive on price or technology, many fleets might respond in other ways, such as delaying truck purchases as long as possible. See the ',
     requiredNoteLink: 'Policy & technologies tab',
     requiredNoteEnd: ' for how fleets planned to respond to the 2024 mandate.',
     caption:
-      'Shows how likely fleets like those in the survey would be to choose each truck under the conditions you set. Useful for comparing scenarios, not for predicting future sales.',
+      'The results show the estimated likelihood that fleet operators similar to those surveyed would choose each truck under the specified conditions. They are useful for comparing scenarios and understanding how different factors may influence truck choices, but should not be interpreted as predictions of actual future sales or market shares.',
     truckColumn: 'Truck',
-    shareColumn: 'Share',
+    shareColumn: 'Choice Probability',
   },
 
   limitations: {
@@ -129,6 +174,13 @@ export const simulatorContent = {
       'Predictions in shaded slider zones extrapolate beyond the tested attribute levels, and some estimated coefficients are not statistically significant (marked "Weak evidence").',
     ],
     more: 'For more on how to interpret these results, see the ',
+  },
+
+  sources: {
+    title: 'Scenario Settings and Sources',
+    note: 'Numbers in brackets refer to the sources below the table.',
+    assumption: 'Scenario assumption',
+    listHeading: 'Sources',
   },
 } as const;
 

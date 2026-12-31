@@ -1,13 +1,16 @@
 .buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--space-2);
 }
 
-.button,
 .custom {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+}
+
+.button {
   min-height: var(--target-min);
   padding: var(--space-1) var(--space-4);
   border: 1px solid var(--color-control-border);
@@ -15,30 +18,24 @@
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
-}
-
-.button {
   cursor: pointer;
 }
 
 .button:hover {
-  background: var(--color-surface);
+  background: var(--color-hover);
 }
 
-.button[aria-pressed='true'],
-.custom {
-  border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 2px var(--color-accent);
-  background: var(--color-surface);
+.button[aria-pressed='true'] {
+  border-color: var(--color-selected-border);
+  box-shadow: inset 0 0 0 1px var(--color-selected-border);
+  background: var(--color-selected);
   font-weight: 600;
 }
 
-/* Not a button: it only says that the sliders no longer match a scenario. */
-.custom {
-  border-style: dashed;
-  box-shadow: none;
-}
-
-.status {
-  min-height: var(--target-min);
+.hint {
+  min-height: 1.5rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-style: italic;
 }

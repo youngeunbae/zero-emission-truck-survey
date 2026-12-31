@@ -7,14 +7,14 @@ export interface SliderStep {
   value: number;
   /** Shown above the slider, e.g. "150%". */
   display: string;
-  /** Read out by screen readers, e.g. "150% of diesel, inside the tested range". */
+  /** Read out by screen readers, e.g. "150% of diesel, included in survey". */
   spoken: string;
   inTestedRange: boolean;
 }
 
 interface SteppedSliderProps {
   label: string;
-  /** Shown under the slider while the value is outside the tested range. */
+  /** Shown under the slider while the value wasn't one of the survey's. */
   outsideText: string;
   steps: readonly SliderStep[];
   value: number;
@@ -62,25 +62,13 @@ export function SteppedSlider(props: SteppedSliderProps) {
   return (
     <div className={styles.slider}>
       <div className={styles.readout}>
-        <button
-          type="button"
-          className={styles.step}
-          aria-label={chartContent.lower(label)}
-          aria-disabled={index === 0}
-          onClick={() => pressTo(index - 1)}
-        >
-          −
-        </button>
+        <span className={styles.end} aria-hidden="true">
+          {steps[0]?.display}
+        </span>
         <span className={styles.value}>{current.display}</span>
-        <button
-          type="button"
-          className={styles.step}
-          aria-label={chartContent.raise(label)}
-          aria-disabled={index === steps.length - 1}
-          onClick={() => pressTo(index + 1)}
-        >
-          +
-        </button>
+        <span className={styles.end} aria-hidden="true">
+          {steps.at(-1)?.display}
+        </span>
       </div>
       <Slider.Root
         className={styles.root}
@@ -127,10 +115,28 @@ export function SteppedSlider(props: SteppedSliderProps) {
         </Slider.Track>
         <Slider.Thumb className={styles.thumb} aria-label={label} aria-valuetext={current.spoken} />
       </Slider.Root>
-      <div className={styles.ends} aria-hidden="true">
-        <span>{steps[0]?.display}</span>
-        <span className={styles.outside}>{current.inTestedRange ? '' : outsideText}</span>
-        <span>{steps.at(-1)?.display}</span>
+      <div className={styles.buttons}>
+        <button
+          type="button"
+          className={styles.step}
+          aria-label={chartContent.lower(label)}
+          aria-disabled={index === 0}
+          onClick={() => pressTo(index - 1)}
+        >
+          <span>−</span>
+        </button>
+        <span className={styles.outside} aria-hidden="true">
+          {current.inTestedRange ? '' : outsideText}
+        </span>
+        <button
+          type="button"
+          className={styles.step}
+          aria-label={chartContent.raise(label)}
+          aria-disabled={index === steps.length - 1}
+          onClick={() => pressTo(index + 1)}
+        >
+          <span>+</span>
+        </button>
       </div>
     </div>
   );

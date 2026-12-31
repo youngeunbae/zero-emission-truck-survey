@@ -1,6 +1,4 @@
 import { useId, useState } from 'react';
-import { InfoTip } from '../../components/InfoTip.tsx';
-import { simulatorContent, truckLabels } from '../../content/simulator.ts';
 import { attributeLevels } from '../../data/selectors.ts';
 import type { TruckId } from '../../data/types.ts';
 import styles from './AttributeAccordion.module.css';
@@ -57,14 +55,6 @@ function TruckSection({ truck, open, onToggle, ...props }: TruckSectionProps) {
         </button>
       </h4>
       <div id={panelId} hidden={!open} className={styles.panel}>
-        {truck === 'cngt' && (
-          <p className={styles.note}>
-            {truckLabels.cngt}
-            <InfoTip label={truckLabels.cngt}>
-              <p>{simulatorContent.grid.cngInfo}</p>
-            </InfoTip>
-          </p>
-        )}
         {ATTRIBUTE_ROWS.map((row) => {
           const levels = attributeLevels(simulator, row.id, truck);
           const applies = levels.length > 0 || (row.id === 'refuel_time' && truck === 'bet');

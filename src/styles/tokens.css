@@ -17,9 +17,15 @@
   --color-accent: #1a5fb4;
   --color-focus: #1a5fb4;
 
-  /* Shaded slider zone (outside the tested range) */
-  --color-zone: #d9dcdf;
-  --color-zone-stripe: #767c83;
+  /* Shaded slider zone (levels that were not in the survey) */
+  --color-zone: #aeb4bb;
+
+  /* Simulator: input areas are grey, results are white. Navy tints for buttons. */
+  --color-input-area: #eff1f3;
+  --color-text-soft: #3f454b;
+  --color-selected: #cbd8ec;
+  --color-selected-border: #1f3f73;
+  --color-hover: #e4ebf6;
 
   /* Truck types (never used in the same chart as fleet-size colors) */
   --color-truck-bet: #257de0;
@@ -38,6 +44,7 @@
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
+  --text-results-heading: 1.5rem;
   --text-2xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
   --line-height: 1.5;
 
@@ -71,8 +78,12 @@
     --color-link: #8cc2ff;
     --color-accent: #8cc2ff;
     --color-focus: #8cc2ff;
-    --color-zone: #34393f;
-    --color-zone-stripe: #8a9199;
+    --color-zone: #555c64;
+    --color-input-area: #1d2024;
+    --color-text-soft: #c9ced4;
+    --color-selected: #2b4263;
+    --color-selected-border: #a9c4ec;
+    --color-hover: #252f3e;
     --color-truck-bet: #338ced;
     --color-truck-hfcet: #00a888;
     --color-truck-cngt: #d28e05;
@@ -93,8 +104,12 @@
   --color-link: #8cc2ff;
   --color-accent: #8cc2ff;
   --color-focus: #8cc2ff;
-  --color-zone: #34393f;
-  --color-zone-stripe: #8a9199;
+  --color-zone: #555c64;
+  --color-input-area: #1d2024;
+  --color-text-soft: #c9ced4;
+  --color-selected: #2b4263;
+  --color-selected-border: #a9c4ec;
+  --color-hover: #252f3e;
   --color-truck-bet: #338ced;
   --color-truck-hfcet: #00a888;
   --color-truck-cngt: #d28e05;

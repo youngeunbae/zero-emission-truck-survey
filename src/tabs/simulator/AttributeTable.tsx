@@ -1,5 +1,4 @@
-import { InfoTip } from '../../components/InfoTip.tsx';
-import { simulatorContent, truckLabels } from '../../content/simulator.ts';
+import { simulatorContent } from '../../content/simulator.ts';
 import { AttributeControl, type AttributeControlProps } from './AttributeControl.tsx';
 import { AttributeLabel } from './AttributeLabel.tsx';
 import { ATTRIBUTE_ROWS } from './attributeRows.ts';
@@ -15,20 +14,15 @@ export function AttributeTable(props: AttributeControlProps) {
   const trucks = visibleTrucks(props.settings.profile);
   return (
     <table className={styles.table}>
-      <caption className="visually-hidden">{text.heading}</caption>
+      <caption className="visually-hidden">{text.tableLabel}</caption>
       <thead>
         <tr>
-          <th scope="col" className={styles.settingColumn}>
-            {text.settingColumn}
+          <th scope="col" className={styles.attributeColumn}>
+            {text.attributeColumn}
           </th>
           {trucks.map((truck) => (
             <th key={truck} scope="col" className={truck === 'dt' ? styles.narrow : undefined}>
               <TruckHeading truck={truck} />
-              {truck === 'cngt' && (
-                <InfoTip label={truckLabels.cngt}>
-                  <p>{text.cngInfo}</p>
-                </InfoTip>
-              )}
             </th>
           ))}
         </tr>

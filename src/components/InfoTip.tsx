@@ -8,12 +8,14 @@ interface InfoTipProps {
   label: string;
   /** Shown on the button instead of the plain ⓘ, e.g. "Weak evidence". */
   tag?: string;
+  /** For notes with a table. */
+  wide?: boolean;
   children: ReactNode;
 }
 
 // The ⓘ button. A click, tap, Enter or Space opens the note; Esc or a click
 // elsewhere closes it. It never depends on hovering, so it works on phones.
-export function InfoTip({ label, tag, children }: InfoTipProps) {
+export function InfoTip({ label, tag, wide = false, children }: InfoTipProps) {
   return (
     <Popover.Root>
       <Popover.Trigger className={tag ? styles.tag : styles.icon}>
@@ -25,7 +27,7 @@ export function InfoTip({ label, tag, children }: InfoTipProps) {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
-          className={styles.content}
+          className={wide ? `${styles.content} ${styles.wide}` : styles.content}
           aria-label={label}
           collisionPadding={12}
           sideOffset={4}

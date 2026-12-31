@@ -8,7 +8,7 @@ import type { ChoiceResult, ChoiceShare } from '../../model/probabilities.ts';
 import { truckColor } from './attributeRows.ts';
 
 /** Left to right in every result bar (design §3). */
-const BAR_ORDER: readonly TruckId[] = ['bet', 'hfcet', 'dt', 'cngt'];
+const BAR_ORDER: readonly TruckId[] = ['bet', 'hfcet', 'cngt', 'dt'];
 
 export interface ResultView {
   title: string;

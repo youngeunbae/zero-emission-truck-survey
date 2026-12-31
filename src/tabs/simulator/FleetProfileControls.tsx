@@ -25,6 +25,15 @@ export function FleetProfileControls({ profile, onChange }: FleetProfileControls
           { value: 'small', label: text.small },
           { value: 'large', label: text.large },
         ]}
+        info={
+          <InfoTip label={text.fleetSize}>
+            <p>{text.fleetSizeInfo}</p>
+            <p>
+              {text.fleetSizeSource}
+              <i>{text.fleetSizeSourceTitle}</i>
+            </p>
+          </InfoTip>
+        }
         value={profile.fleetSize}
         onChange={(fleetSize) => set({ fleetSize })}
       />
@@ -45,27 +54,48 @@ export function FleetProfileControls({ profile, onChange }: FleetProfileControls
           onChange={(revenue) => set({ revenue })}
         />
       )}
-      <RadioGroup
-        label={text.fuels}
-        options={[
-          { value: 'non_ngv', label: text.dieselOnly },
-          { value: 'ngv', label: text.dieselAndGas },
-        ]}
-        value={profile.segment}
-        onChange={(segment) => set({ segment })}
+      {/* "Yes" makes it a natural gas fleet in the model, which adds CNG to the choices. */}
+      <YesNo
+        label={text.naturalGas}
+        note={text.naturalGasInfo}
+        value={profile.segment === 'ngv'}
+        onChange={(yes) => set({ segment: yes ? 'ngv' : 'non_ngv' })}
       />
-      <RadioGroup
+      <YesNo
         label={text.betAdopter}
-        options={yesNo}
-        value={profile.betAdopter ? 'yes' : 'no'}
-        onChange={(v) => set({ betAdopter: v === 'yes' })}
+        note={text.betAdopterInfo}
+        value={profile.betAdopter}
+        onChange={(betAdopter) => set({ betAdopter })}
       />
-      <RadioGroup
+      <YesNo
         label={text.hfcetAdopter}
-        options={yesNo}
-        value={profile.hfcetAdopter ? 'yes' : 'no'}
-        onChange={(v) => set({ hfcetAdopter: v === 'yes' })}
+        note={text.hfcetAdopterInfo}
+        value={profile.hfcetAdopter}
+        onChange={(hfcetAdopter) => set({ hfcetAdopter })}
       />
     </div>
+  );
+}
+
+interface YesNoProps {
+  label: string;
+  note: string;
+  value: boolean;
+  onChange: (yes: boolean) => void;
+}
+
+function YesNo({ label, note, value, onChange }: YesNoProps) {
+  return (
+    <RadioGroup
+      label={label}
+      info={
+        <InfoTip label={label}>
+          <p>{note}</p>
+        </InfoTip>
+      }
+      options={yesNo}
+      value={value ? 'yes' : 'no'}
+      onChange={(v) => onChange(v === 'yes')}
+    />
   );
 }

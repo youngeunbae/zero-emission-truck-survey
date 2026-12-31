@@ -6,9 +6,10 @@
 }
 
 .readout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: var(--space-1);
 }
 
 .value {
@@ -16,40 +17,77 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* In narrow table cells the value gets a line of its own above the buttons. */
-@container (max-width: 11rem) {
+.end {
+  color: var(--color-text-soft);
+  font-size: 0.84375rem;
+}
+
+.end:last-child {
+  text-align: right;
+}
+
+/* In narrow table cells the value gets a line of its own above the two ends. */
+@container (max-width: 13rem) {
   .readout {
-    flex-wrap: wrap;
+    grid-template-columns: 1fr 1fr;
   }
 
   .value {
-    order: -1;
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+    grid-row: 1;
     text-align: center;
   }
 }
 
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Lines the drawn buttons up with the ends of the slider. */
+  margin-inline: -5px;
+}
+
+/* Drawn at 34 px because the slider is the main control, but the area that reacts
+   to a tap stays 44 px (WCAG target size, SPEC §9). */
 .step {
+  display: grid;
+  flex: none;
+  place-items: center;
   width: var(--target-min);
   height: var(--target-min);
-  border: 1px solid var(--color-control-border);
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: var(--color-bg);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
-  font-size: var(--text-xl);
-  line-height: 1;
   cursor: pointer;
 }
 
-.step:hover {
-  background: var(--color-surface);
+.step span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.step:hover span {
+  background: var(--color-hover);
 }
 
 .step[aria-disabled='true'] {
-  border-color: var(--color-border);
   color: var(--color-text-muted);
   cursor: default;
+}
+
+.step[aria-disabled='true'] span {
+  border-color: var(--color-border);
+  background: transparent;
 }
 
 /* 44 px tall, so any point along the track is easy to tap. Vertical swipes still
@@ -85,15 +123,12 @@
   inset: 0 calc(var(--thumb) / 2 - 1px);
 }
 
-/* Striped as well as grey, so the zone doesn't depend on color. */
+/* Not marked by color alone: the text under the slider and the screen reader text say
+   when a value wasn't in the survey. */
 .shaded {
   position: absolute;
   inset-block: 0;
-  background: repeating-linear-gradient(
-    135deg,
-    var(--color-zone-stripe) 0 2px,
-    var(--color-zone) 2px 6px
-  );
+  background: var(--color-zone);
 }
 
 .tick {
@@ -116,16 +151,9 @@
   box-shadow: 0 0 0 1px var(--color-accent);
 }
 
-.ends {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-1);
-  min-height: 1.25rem;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-}
-
 .outside {
   color: var(--color-text);
+  font-size: 0.75rem;
+  line-height: 1.2;
   text-align: center;
 }

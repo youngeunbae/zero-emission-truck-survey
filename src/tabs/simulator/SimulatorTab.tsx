@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '../../analytics/track.ts';
 import { simulatorContent } from '../../content/simulator.ts';
 import { sectionSize } from '../../data/selectors.ts';
@@ -10,13 +10,14 @@ import { choiceProbabilities, scenarioLevels } from '../../model/probabilities.t
 import { AttributeAccordion } from './AttributeAccordion.tsx';
 import { AttributeTable } from './AttributeTable.tsx';
 import { FleetProfileControls } from './FleetProfileControls.tsx';
+import { PaperLink } from './PaperLink.tsx';
+import { QuickResults } from './QuickResults.tsx';
 import { ResultsPanels } from './ResultsPanels.tsx';
 import { resultViews, spokenResult } from './results.ts';
 import { ScenarioButtons } from './ScenarioButtons.tsx';
 import styles from './SimulatorTab.module.css';
 import { activeScenario, defaultSettings, type SimulatorSettings } from './simulatorState.ts';
 import { SpokenResults } from './SpokenResults.tsx';
-import { StickyResults } from './StickyResults.tsx';
 import { ZoneLegend } from './ZoneLegend.tsx';
 
 // Closing a tab removes it from the page. The last settings are kept here (in memory
@@ -33,7 +34,8 @@ export function SimulatorTab() {
     lastSettings = settings;
   }, [settings]);
   const isWide = useMediaQuery('(min-width: 48rem)');
-  const scenarioHeading = useId();
+  const inputs = useRef<HTMLDivElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   const active = activeScenario(simulator.scenarios, settings);
   const views = resultViews(choiceProbabilities(simulator, settings.levels, settings.profile));
@@ -41,7 +43,7 @@ export function SimulatorTab() {
   const change = (part: Partial<SimulatorSettings>) => setSettings((s) => ({ ...s, ...part }));
   const selectScenario = (scenario: Scenario) => {
     track('preset_select', { scenario: scenario.id });
-    change({ levels: scenarioLevels(scenario) });
+    change({ levels: scenarioLevels(scenario), custom: false });
   };
   const grid = {
     simulator,
@@ -56,15 +58,27 @@ export function SimulatorTab() {
     <div className={styles.simulator}>
       <header>
         <h2 className={styles.title}>{text.title}</h2>
-        <p className={styles.subtitle}>{text.subtitle}</p>
-        <p className={styles.source}>{text.source}</p>
-        <p className={styles.source}>{text.sampleBadge(n)}</p>
-        <p>{text.howTo}</p>
+        <p>{text.intro.about(n)}</p>
+        <p>
+          {text.intro.explore}
+          <i>{text.intro.free}</i>
+          {text.intro.and}
+          <i>{text.intro.required}</i>.
+        </p>
+        <p>{text.intro.start}</p>
+        <p className={styles.source}>
+          {text.intro.sourceAuthors}
+          <i>{text.intro.sourceTitle}</i>
+          {text.intro.sourceVenue}(
+          <i>
+            <PaperLink name={text.paper.nameInSource} />
+          </i>
+          )
+        </p>
       </header>
 
-      {/* The small result bars stay in view until this block ends, where the full
-          results begin. */}
-      <div className={styles.controls}>
+      {/* Grey areas are what the visitor sets; the white area below is what comes out. */}
+      <div ref={inputs} className={styles.inputs}>
         <section className={styles.card}>
           <h3 className={styles.heading}>{text.profile.heading}</h3>
           <FleetProfileControls
@@ -72,28 +86,31 @@ export function SimulatorTab() {
             onChange={(profile) => change({ profile })}
           />
         </section>
-        <section>
-          <h3 id={scenarioHeading} className={styles.heading}>
-            {text.scenarios.heading}
-          </h3>
+        <section className={styles.card}>
+          <h3 className={styles.heading}>{text.scenarios.heading}</h3>
           <ScenarioButtons
             scenarios={simulator.scenarios}
             active={active}
             onSelect={selectScenario}
-            labelledBy={scenarioHeading}
+            onCustom={() => change({ custom: true })}
           />
-        </section>
-        <StickyResults views={[views.free, views.required]} />
-        <section className={styles.grid}>
-          <div className={styles.gridHeader}>
-            <h3 className={styles.heading}>{text.grid.heading}</h3>
-            <ZoneLegend />
-          </div>
           {isWide ? <AttributeTable {...grid} /> : <AttributeAccordion {...grid} />}
+          <ZoneLegend />
         </section>
+        <QuickResults
+          views={[views.free, views.required]}
+          inputs={inputs}
+          resultsHeading={resultsHeading}
+        />
       </div>
 
-      <ResultsPanels {...views} n={n} setup={describeSetup(settings.profile, active)} />
+      <ResultsPanels
+        {...views}
+        simulator={simulator}
+        headingRef={resultsHeading}
+        n={n}
+        setup={describeSetup(settings.profile, active)}
+      />
       <SpokenResults text={`${spokenResult(views.free)} ${spokenResult(views.required)}`} />
     </div>
   );
@@ -109,7 +126,7 @@ function describeSetup(profile: FleetProfile, active: string | null): string {
     ...(profile.fleetSize === 'small'
       ? [`${p.revenue}: ${profile.revenue === 'under_15m' ? p.under15m : p.over15m}`]
       : []),
-    `${p.fuels}: ${profile.segment === 'ngv' ? p.dieselAndGas : p.dieselOnly}`,
+    `${p.naturalGas} ${answer(profile.segment === 'ngv')}`,
     `${p.betAdopter} ${answer(profile.betAdopter)}`,
     `${p.hfcetAdopter} ${answer(profile.hfcetAdopter)}`,
   ].join(' · ');

@@ -44,14 +44,14 @@
 }
 
 .option input:hover + span {
-  background: var(--color-surface);
+  background: var(--color-hover);
 }
 
 /* Picked: heavier border and text, not color alone. */
 .option input:checked + span {
-  border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 2px var(--color-accent);
-  background: var(--color-surface);
+  border-color: var(--color-selected-border);
+  box-shadow: inset 0 0 0 1px var(--color-selected-border);
+  background: var(--color-selected);
   font-weight: 600;
 }
 

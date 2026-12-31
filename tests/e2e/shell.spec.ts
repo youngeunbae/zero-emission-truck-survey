@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // Labels and paths from SPEC §7.
 const tabs = [
   { path: 'fleet', label: 'Fleet overview' },
-  { path: 'simulator', label: 'Choice simulator', heading: 'Truck choice simulator' },
+  { path: 'simulator', label: 'Choice simulator', heading: 'Truck Choice Simulator' },
   { path: 'policy', label: 'Policy & technologies' },
   { path: 'charging', label: 'Charging behavior' },
 ] as const;

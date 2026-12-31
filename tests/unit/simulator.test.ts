@@ -12,6 +12,7 @@ import {
 } from '../../src/tabs/simulator/attributeRows.ts';
 import { wrapText } from '../../src/tabs/simulator/resultPng.ts';
 import { resultViews, spokenResult } from '../../src/tabs/simulator/results.ts';
+import { scenarioSourceTable } from '../../src/tabs/simulator/scenarioSources.ts';
 import {
   activeScenario,
   defaultSettings,
@@ -50,6 +51,10 @@ describe('default view and scenarios', () => {
   it('is Custom after a change', () => {
     const levels = { ...start.levels, bet_range: 5 };
     expect(activeScenario(simulator.scenarios, { ...start, levels })).toBeNull();
+  });
+
+  it('is Custom when the visitor picks it, whatever the levels', () => {
+    expect(activeScenario(simulator.scenarios, { ...start, custom: true })).toBeNull();
   });
 
   it('ignores a CNG change while the CNG column is hidden', () => {
@@ -118,10 +123,10 @@ describe('text for attribute values', () => {
 
   it('screen readers hear the value and its zone', () => {
     expect(spokenLevel(row('pcost'), level('pcost', 'bet', 1.5))).toBe(
-      '150% of diesel, inside the tested range',
+      '150% of diesel, included in survey',
     );
     expect(spokenLevel(row('pcost'), level('pcost', 'bet', 0.5))).toBe(
-      '50% of diesel, outside the tested range',
+      '50% of diesel, not included in survey',
     );
   });
 
@@ -145,7 +150,7 @@ describe('result bars', () => {
     expect(required.items.map((i) => i.percent)).toEqual(['67%', '33%']);
   });
 
-  it('natural gas fleet: CNG in the title and last in the bar', () => {
+  it('natural gas fleet: CNG in the title and before diesel in the bar', () => {
     const { free } = resultViews(
       choiceProbabilities(simulator, start.levels, { ...start.profile, segment: 'ngv' }),
     );
@@ -153,9 +158,30 @@ describe('result bars', () => {
     expect(free.items.map((i) => i.label)).toEqual([
       'Battery-electric',
       'Hydrogen',
-      'Diesel',
       'CNG',
+      'Diesel',
     ]);
+  });
+});
+
+describe('scenario sources table', () => {
+  const { trucks, sources } = scenarioSourceTable(simulator);
+  const values = trucks.flatMap((t) => t.rows.flatMap((r) => r.values));
+
+  it('covers every preset value', () => {
+    expect(values).toHaveLength(simulator.scenarios.flatMap((s) => s.levels).length);
+  });
+
+  it('has three values without a source, all in Enhanced Policy Support', () => {
+    const assumed = values.filter((v) => v.sources.length === 0);
+    expect(assumed.map((v) => v.scenario)).toEqual(Array(3).fill('enhanced_policy'));
+  });
+
+  it('numbers only the sources in use, and separates their web address', () => {
+    const cited = new Set(values.flatMap((v) => v.sources));
+    expect(sources.map((s) => s.number)).toEqual([...cited].sort((a, b) => a - b));
+    expect(sources.filter((s) => s.url === null).map((s) => s.id)).toEqual(['PAPER']);
+    for (const s of sources) expect(s.text).not.toContain('http');
   });
 });
 

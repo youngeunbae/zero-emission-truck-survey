@@ -10,7 +10,16 @@ const required = (page: Page) =>
 
 async function open(page: Page) {
   await page.goto('./#/simulator');
-  await expect(page.getByRole('heading', { name: 'Truck choice simulator' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Truck Choice Simulator' })).toBeVisible();
+}
+
+const custom = (page: Page) => page.getByRole('button', { name: 'Custom', exact: true });
+
+async function runsNaturalGas(page: Page) {
+  await page
+    .getByRole('radiogroup', { name: 'Currently operating natural gas trucks?' })
+    .getByRole('radio', { name: 'Yes' })
+    .check();
 }
 
 /** On phones each truck is a section that may be closed. */
@@ -27,27 +36,29 @@ async function expectShares(page: Page, freeShares: string[], requiredShares: st
 }
 
 const cases = [
-  ['small diesel', "Today's market", [3, 1, 96], [67, 33]],
-  ['small diesel', 'Enhanced policy support', [9, 3, 88], [67, 33]],
-  ['small diesel', 'Next-generation ZEVs', [18, 13, 69], [55, 45]],
-  ['large diesel', "Today's market", [5, 1, 94], [74, 26]],
-  ['small natural gas', "Today's market", [13, 8, 54, 25], [67, 33]],
+  ['small diesel', "Today's Market", [3, 1, 96], [67, 33]],
+  ['small diesel', 'Enhanced Policy Support', [9, 3, 88], [67, 33]],
+  ['small diesel', 'Next-Generation ZEVs', [18, 13, 69], [55, 45]],
+  ['large diesel', "Today's Market", [5, 1, 94], [74, 26]],
+  ['small natural gas', "Today's Market", [13, 8, 25, 54], [67, 33]],
 ] as const;
-const names = ['Battery-electric', 'Hydrogen', 'Diesel', 'CNG'];
+const names = ['Battery-electric', 'Hydrogen', 'Diesel'];
+const namesWithCng = ['Battery-electric', 'Hydrogen', 'CNG', 'Diesel'];
 
 for (const [fleet, scenario, freeShares, requiredShares] of cases) {
   test(`${fleet} fleet, ${scenario}`, async ({ page }) => {
     await open(page);
     if (fleet.startsWith('large')) await page.getByRole('radio', { name: /^Large/ }).check();
     if (fleet.endsWith('natural gas')) {
-      await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+      await runsNaturalGas(page);
     }
     await page.getByRole('button', { name: scenario }).click();
     await expect(page.getByRole('button', { name: scenario })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    const label = (shares: readonly number[]) => shares.map((s, i) => `${names[i]} ${s}%`);
+    const trucks = fleet.endsWith('natural gas') ? namesWithCng : names;
+    const label = (shares: readonly number[]) => shares.map((s, i) => `${trucks[i]} ${s}%`);
     await expectShares(page, label(freeShares), label(requiredShares));
   });
 }
@@ -59,9 +70,9 @@ test('sliders work with the keyboard, show Custom, and a scenario restores them'
   const range = page.getByRole('slider', { name: 'Battery-electric: Driving range' });
   await range.focus();
   await page.keyboard.press('End');
-  await expect(range).toHaveAttribute('aria-valuetext', '500 miles, inside the tested range');
-  await expect(page.getByText('Custom', { exact: true })).toBeVisible();
-  await expect(page.getByText('500 miles · about 5 hr 20 min on a 150 kW charger')).toBeVisible();
+  await expect(range).toHaveAttribute('aria-valuetext', '500 miles, included in survey');
+  await expect(custom(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('about 5 hr 20 min')).toBeVisible();
   await expectShares(
     page,
     ['Battery-electric 9%', 'Hydrogen 1%', 'Diesel 90%'],
@@ -70,9 +81,9 @@ test('sliders work with the keyboard, show Custom, and a scenario restores them'
   // Announced once, politely, after the slider rests.
   await expect(page.getByTestId('spoken-results')).toContainText('Battery-electric 81%');
 
-  await page.getByRole('button', { name: "Today's market" }).click();
-  await expect(page.getByText('Custom', { exact: true })).toBeHidden();
-  await expect(range).toHaveAttribute('aria-valuetext', '200 miles, inside the tested range');
+  await page.getByRole('button', { name: "Today's Market" }).click();
+  await expect(custom(page)).toHaveAttribute('aria-pressed', 'false');
+  await expect(range).toHaveAttribute('aria-valuetext', '200 miles, included in survey');
 });
 
 test('sliders work without dragging: − and + buttons, and a tap on the track', async ({ page }) => {
@@ -91,7 +102,7 @@ test('sliders work without dragging: − and + buttons, and a tap on the track',
   // The slider's grandparent element runs from the first step to the last.
   const track = slider.locator('xpath=../..');
   await track.click({ position: { x: 2, y: 22 } });
-  await expect(slider).toHaveAttribute('aria-valuetext', '50% of diesel, outside the tested range');
+  await expect(slider).toHaveAttribute('aria-valuetext', '50% of diesel, not included in survey');
 });
 
 test('scrolling the page with a finger on a slider does not change it', async ({ page }) => {
@@ -140,7 +151,9 @@ test('hydrogen on-site cost carries a Weak evidence note', async ({ page }) => {
 
   await page.getByRole('button', { name: /^Weak evidence ?: Share of on-site/ }).click();
   const note = page.getByRole('dialog');
-  await expect(note).toHaveText('In the survey data, this setting has no clear effect on choices.');
+  await expect(note).toHaveText(
+    'The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks.',
+  );
   await page.keyboard.press('Escape');
   await expect(note).toBeHidden();
 });
@@ -151,7 +164,7 @@ test('fuel cost note shows the robust p-values', async ({ page }) => {
     .getByRole('button', { name: /^Weak evidence ?: Fuel and maintenance/ })
     .first()
     .click();
-  await expect(page.getByRole('dialog')).toContainText('(p = 0.26 and 0.14)');
+  await expect(page.getByRole('dialog')).toContainText('(p = 0.26 and 0.14, respectively)');
 });
 
 test('annual revenue is asked only for small fleets, and CNG only for natural gas fleets', async ({
@@ -163,20 +176,20 @@ test('annual revenue is asked only for small fleets, and CNG only for natural ga
   await page.getByRole('radio', { name: /^Large/ }).check();
   await expect(revenue).toBeHidden();
 
-  const cng = page.getByRole('button', { name: 'More about: CNG' });
+  const cng = page.getByRole('slider', { name: /^CNG: Purchase price/ });
   await expect(cng).toHaveCount(0);
-  await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+  await runsNaturalGas(page);
   await openTruck(page, 'CNG');
   await expect(cng).toBeVisible();
 });
 
 test('settings are kept when the visitor looks at another tab', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'Next-generation ZEVs' }).click();
+  await page.getByRole('button', { name: 'Next-Generation ZEVs' }).click();
   await required(page).getByRole('link', { name: 'Policy & technologies tab' }).click();
   await expect(page).toHaveURL(/#\/policy$/);
   await page.goBack();
-  await expect(page.getByRole('button', { name: 'Next-generation ZEVs' })).toHaveAttribute(
+  await expect(page.getByRole('button', { name: 'Next-Generation ZEVs' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -185,32 +198,74 @@ test('settings are kept when the visitor looks at another tab', async ({ page })
 test('data table and image download', async ({ page }) => {
   await open(page);
   await free(page).getByText('View data table').click();
-  await expect(free(page).getByRole('row', { name: 'Diesel 96%' })).toBeVisible();
+  await expect(free(page).getByRole('row', { name: 'Diesel 96%', exact: true })).toBeVisible();
   const download = page.waitForEvent('download');
   await free(page)
     .getByRole('button', { name: /^Download PNG/ })
     .click();
-  expect((await download).suggestedFilename()).toBe('truck-choice-free-choice.png');
+  expect((await download).suggestedFilename()).toBe('truck-choice-probability-free.png');
 });
 
-test('result bars stay in view, and never cover the control in use', async ({ page }) => {
+test('Custom keeps every level and shows what to do next', async ({ page }) => {
   await open(page);
-  const sticky = page.getByTestId('sticky-results');
+  const hint = page.getByText('Adjust the attribute levels below.');
+  await expect(hint).toBeHidden();
+  await page.getByRole('button', { name: 'Next-Generation ZEVs' }).click();
+  await custom(page).click();
+  await expect(custom(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect(hint).toBeVisible();
+  await expectShares(
+    page,
+    ['Battery-electric 18%', 'Hydrogen 13%', 'Diesel 69%'],
+    ['Battery-electric 55%', 'Hydrogen 45%'],
+  );
+});
+
+test('scenario sources: every preset value with its references', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: /^Scenario Settings and Sources/ }).click();
+  const note = page.getByRole('dialog');
+  await expect(note.getByRole('columnheader').nth(1)).toHaveText("Today's Market");
+  await expect(note.getByRole('row', { name: /^Purchase price 150%/ })).toBeVisible();
+  await expect(note.getByText('(Scenario assumption)')).toHaveCount(3);
+  await expect(note.getByRole('link', { name: 'Choice Experiment paper' })).toBeVisible();
+});
+
+test('Quick Results shows over the settings and gives way to the full results', async ({
+  page,
+}) => {
+  await open(page);
+  const quick = page.getByTestId('quick-results');
+  await custom(page).scrollIntoViewIfNeeded();
+  await custom(page).click();
+  await expect(quick).toBeVisible();
+  await expect(quick).toBeInViewport({ ratio: 1 });
+  await quick.getByRole('button', { name: 'View full results' }).click();
+  const heading = page.getByRole('heading', { name: 'Estimated Choice Probabilities' });
+  await expect(heading).toBeInViewport();
+  await expect(heading).toBeFocused();
+  await expect(quick).toBeHidden();
+});
+
+test('Quick Results never covers the control in use', async ({ page }) => {
+  await open(page);
+  const quick = page.getByTestId('quick-results');
   const sliders = page.getByRole('slider');
   for (let i = 0; i < (await sliders.count()); i++) {
-    // Come from below, the direction in which a sticky bar could cover the slider.
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // Come from above, the direction in which a panel at the bottom could cover it.
+    await page.evaluate(() => window.scrollTo(0, 0));
     await sliders.nth(i).focus();
-    await expect(sticky).toBeInViewport();
-    const [bar, thumb] = await Promise.all([sticky.boundingBox(), sliders.nth(i).boundingBox()]);
-    expect(thumb?.y).toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0));
+    await expect(sliders.nth(i)).toBeInViewport();
+    if (!(await quick.isVisible())) continue;
+    const [panel, thumb] = await Promise.all([quick.boundingBox(), sliders.nth(i).boundingBox()]);
+    expect((thumb?.y ?? 0) + (thumb?.height ?? 0)).toBeLessThanOrEqual(panel?.y ?? 0);
   }
 });
 
 test('no sideways scrolling at 320 px, with every section open', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page);
-  await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+  await runsNaturalGas(page);
   for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -224,7 +279,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     await page.emulateMedia({ colorScheme });
     await open(page);
-    await page.getByRole('radio', { name: 'Diesel and natural gas' }).check();
+    await runsNaturalGas(page);
     for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
     await free(page).getByText('View data table').click();
     const scan = async () => {
@@ -236,8 +291,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
         .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`);
     };
     expect(await scan()).toEqual([]);
-    await page.getByRole('button', { name: /^Limitations/ }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    expect(await scan()).toEqual([]);
+    for (const name of [/^Limitations/, /^Scenario Settings and Sources/]) {
+      await page.getByRole('button', { name }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      expect(await scan()).toEqual([]);
+      await page.keyboard.press('Escape');
+    }
   });
 }

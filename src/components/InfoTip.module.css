@@ -35,7 +35,7 @@
 
 .icon:hover .mark,
 .tag:hover .mark {
-  background: var(--color-surface);
+  background: var(--color-hover);
 }
 
 .tagText {
@@ -59,6 +59,11 @@
   background: var(--color-bg);
   color: var(--color-text);
   font-size: var(--text-sm);
+}
+
+.wide {
+  width: min(60rem, calc(100vw - 1.5rem));
+  max-height: min(40rem, var(--radix-popover-content-available-height));
 }
 
 .content :is(p, ul, ol, h4) {

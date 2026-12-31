@@ -38,7 +38,7 @@ export function AttributeControl(props: Props) {
   const first = levels[0];
   if (!first) {
     return (
-      <span className={styles.fixed}>
+      <span className={styles.none}>
         <span aria-hidden="true">—</span>
         <span className="visually-hidden">{text.notApplicable}</span>
       </span>

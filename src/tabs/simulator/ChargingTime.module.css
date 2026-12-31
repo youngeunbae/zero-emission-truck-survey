@@ -16,7 +16,21 @@
 }
 
 .time {
-  display: block;
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.duration {
+  /* ::first-letter needs a block. */
+  display: inline-block;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+/* "about 2 hr" starts a line here. */
+.duration::first-letter {
+  text-transform: uppercase;
 }

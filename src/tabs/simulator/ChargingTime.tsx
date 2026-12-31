@@ -1,11 +1,12 @@
 import { useId } from 'react';
+import { InfoTip } from '../../components/InfoTip.tsx';
 import { simulatorContent } from '../../content/simulator.ts';
-import { attributeLevels } from '../../data/selectors.ts';
 import type { Simulator } from '../../data/types.ts';
 import { formatDuration, formatKw } from '../../format/numbers.ts';
 import { chargingMinutes } from '../../model/chargingTime.ts';
 import { valueOf } from '../../model/utilities.ts';
 import styles from './ChargingTime.module.css';
+import { PaperLink } from './PaperLink.tsx';
 import type { SimulatorSettings } from './simulatorState.ts';
 
 interface ChargingTimeProps {
@@ -18,13 +19,12 @@ interface ChargingTimeProps {
 export function ChargingTime({ simulator, settings, onChargerChange }: ChargingTimeProps) {
   const id = useId();
   const range = valueOf(settings.levels, 'bet_range');
-  const rangeText =
-    attributeLevels(simulator, 'range', 'bet').find((l) => l.value === range)?.display ?? '';
+  const text = simulatorContent.grid;
   const time = formatDuration(chargingMinutes(range, settings.chargerKw));
   return (
     <div>
       <div className={styles.charger}>
-        <label htmlFor={id}>{simulatorContent.grid.charger}</label>
+        <label htmlFor={id}>{text.charger}</label>
         <select
           id={id}
           className={styles.select}
@@ -39,7 +39,14 @@ export function ChargingTime({ simulator, settings, onChargerChange }: ChargingT
         </select>
       </div>
       <div className={styles.time}>
-        {simulatorContent.grid.chargingTime(rangeText, time, formatKw(settings.chargerKw))}
+        <span className={styles.duration}>{time}</span>
+        <InfoTip label={text.rows.refuel_time.short} tag={text.estimated}>
+          <p>
+            {text.estimatedInfo}
+            <PaperLink />
+            {text.estimatedInfoEnd}
+          </p>
+        </InfoTip>
       </div>
     </div>
   );
