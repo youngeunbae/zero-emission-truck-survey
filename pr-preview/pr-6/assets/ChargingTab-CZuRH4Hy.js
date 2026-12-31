@@ -1,1 +1,0 @@
-import{t as e}from"./Placeholder-BizFbDD0.js";import{a as t,o as n}from"./index-DGPI44k8.js";var r={placeholder:`TODO(Yune): content for this tab arrives in a later milestone.`},i=t();function a(){return i.jsx(e,{heading:n.charging,text:r.placeholder})}export{a as ChargingTab};
