@@ -1,1 +1,0 @@
-import{t as e}from"./Placeholder-q_-8AiHt.js";import{a as t,o as n}from"./index-ycWv8HUP.js";var r={placeholder:`TODO(Yune): content for this tab arrives in a later milestone.`},i=t();function a(){return i.jsx(e,{heading:n.fleet,text:r.placeholder})}export{a as FleetTab};
