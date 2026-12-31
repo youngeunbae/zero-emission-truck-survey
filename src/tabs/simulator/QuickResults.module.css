@@ -17,13 +17,12 @@
   border-radius: var(--radius-md);
   background: var(--color-bg);
   box-shadow: 0 2px 12px rgb(0 0 0 / 15%);
-  transition: opacity 150ms;
 }
 
-/* "visibility" also takes the link out of the keyboard order. */
+/* No fade: half-transparent text has too little contrast. "visibility" also takes the
+   link out of the keyboard order. */
 .panel[data-shown='false'] {
   visibility: hidden;
-  opacity: 0;
 }
 
 /* Very short screens (a phone on its side): no room left for the sliders. */
