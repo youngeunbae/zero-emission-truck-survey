@@ -132,7 +132,7 @@ export const simulatorContent = {
     ocost: (pSmall: string, pLarge: string) =>
       `The survey results do not provide strong statistical evidence that this attribute influences truck choices for either small or large fleets (p = ${pSmall} and ${pLarge}, respectively) though the evidence is somewhat stronger for large fleets.`,
     offsite:
-      'The survey results suggest that access to an off-site charging or fueling station within 20 minutes may influence truck choices mainly among small fleets. However, the statistical evidence for this effect is weak.',
+      'The survey results suggest that access to an off-site charging or fueling station within 20 minutes may influence truck choices mainly among small organizations. However, the statistical evidence for this effect is weak.',
     onsiteHfcet:
       'The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks.',
   },
