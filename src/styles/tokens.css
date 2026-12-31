@@ -18,7 +18,7 @@
   --color-focus: #1a5fb4;
 
   /* Shaded slider zone (levels that were not in the survey) */
-  --color-zone: #aeb4bb;
+  --color-zone: #8d939a;
 
   /* Simulator: input areas are grey, results are white. Navy tints for buttons. */
   --color-input-area: #eff1f3;
@@ -78,7 +78,7 @@
     --color-link: #8cc2ff;
     --color-accent: #8cc2ff;
     --color-focus: #8cc2ff;
-    --color-zone: #555c64;
+    --color-zone: #646c75;
     --color-input-area: #1d2024;
     --color-text-soft: #c9ced4;
     --color-selected: #2b4263;
@@ -104,7 +104,7 @@
   --color-link: #8cc2ff;
   --color-accent: #8cc2ff;
   --color-focus: #8cc2ff;
-  --color-zone: #555c64;
+  --color-zone: #646c75;
   --color-input-area: #1d2024;
   --color-text-soft: #c9ced4;
   --color-selected: #2b4263;

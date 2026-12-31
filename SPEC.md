@@ -272,7 +272,7 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 
 ## 9. Accessibility (target: WCAG 2.2 AA)
 
-- All controls work with keyboard only, with a visible focus ring. Slider readouts are text ("Purchase price: 150% of diesel, inside the tested range") and announced by screen readers.
+- All controls work with keyboard only, with a visible focus ring. Slider readouts are text ("Purchase price: 150% of diesel, included in survey") and announced by screen readers.
 - Tidy-tree nodes are focusable and navigable with arrow keys; each tree has a data-table alternative.
 - Every chart has a text title, a summary, and the "View data table" alternative.
 - Respects `prefers-reduced-motion` and `prefers-color-scheme`.

@@ -39,6 +39,6 @@
 
 /* Keeps a control clear of the tab strip (top) and the Quick Results panel (bottom)
    when the keyboard moves focus to it (WCAG 2.2, "focus not obscured"). */
-.inputs :is(button, input, select, [role='slider']) {
+.stage :is(a, button, input, select, summary, [role='slider']) {
   scroll-margin-block: 4rem 13rem;
 }

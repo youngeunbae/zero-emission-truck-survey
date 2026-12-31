@@ -247,19 +247,59 @@ test('Quick Results shows over the settings and gives way to the full results', 
   await expect(quick).toBeHidden();
 });
 
-test('Quick Results never covers the control in use', async ({ page }) => {
+test('there is always a result on screen while settings are', async ({ page }) => {
   await open(page);
   const quick = page.getByTestId('quick-results');
-  const sliders = page.getByRole('slider');
-  for (let i = 0; i < (await sliders.count()); i++) {
-    // Come from above, the direction in which a panel at the bottom could cover it.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await sliders.nth(i).focus();
-    await expect(sliders.nth(i)).toBeInViewport();
-    if (!(await quick.isVisible())) continue;
-    const [panel, thumb] = await Promise.all([quick.boundingBox(), sliders.nth(i).boundingBox()]);
-    expect((thumb?.y ?? 0) + (thumb?.height ?? 0)).toBeLessThanOrEqual(panel?.y ?? 0);
+  const fullBar = free(page).getByRole('list');
+  await page.getByRole('radiogroup', { name: 'Fleet size' }).scrollIntoViewIfNeeded();
+  await page.mouse.move(150, 300);
+  for (let i = 0; i < 60; i++) {
+    await expect
+      .poll(async () => {
+        const height = page.viewportSize()?.height ?? 0;
+        const box = await fullBar.boundingBox();
+        const full = box !== null && box.y + box.height <= height + 1;
+        return (await quick.isVisible()) !== full;
+      })
+      .toBe(true);
+    if (!(await quick.isVisible())) return; // Reached the full results.
+    await page.evaluate(() => window.scrollBy(0, 150));
   }
+  throw new Error('Never reached the full results');
+});
+
+test('Quick Results never covers the control in use, in either direction', async ({ page }) => {
+  await open(page);
+  // Focused one by one, as the Tab key does. (Not with the key itself: Safari's Tab
+  // skips buttons and links unless the visitor changes a setting.)
+  const { covered, clear } = await page.getByRole('tabpanel').evaluate(async (tab) => {
+    const panel = tab.querySelector<HTMLElement>('[data-testid=quick-results]');
+    if (!panel) throw new Error('No Quick Results panel');
+    const controls = [
+      ...tab.querySelectorAll<HTMLElement>('a, button, input, select, summary, [role=slider]'),
+    ].filter((c) => c.offsetParent !== null && !panel.contains(c));
+    const covered: string[] = [];
+    let clear = 0;
+    for (const control of [...controls, ...controls.toReversed()]) {
+      control.focus();
+      // Two frames: the panel comes and goes just after the page scrolls.
+      for (let f = 0; f < 2; f++) await new Promise(requestAnimationFrame);
+      if (panel.dataset.shown !== 'true') continue;
+      const [a, b] = [panel.getBoundingClientRect(), control.getBoundingClientRect()];
+      if (b.bottom > a.top + 1 && b.top < a.bottom) covered.push(control.outerHTML.slice(0, 150));
+      else clear += 1;
+    }
+    return { covered, clear };
+  });
+  expect(covered).toEqual([]);
+  expect(clear).toBeGreaterThan(10);
+});
+
+test('Quick Results stays away on very short screens', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await open(page);
+  await custom(page).scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('quick-results')).toBeHidden();
 });
 
 test('no sideways scrolling at 320 px, with every section open', async ({ page }) => {

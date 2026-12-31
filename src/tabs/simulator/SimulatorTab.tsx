@@ -35,6 +35,7 @@ export function SimulatorTab() {
   }, [settings]);
   const isWide = useMediaQuery('(min-width: 48rem)');
   const inputs = useRef<HTMLDivElement>(null);
+  const fullBar = useRef<HTMLDivElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   const active = activeScenario(simulator.scenarios, settings);
@@ -78,39 +79,43 @@ export function SimulatorTab() {
       </header>
 
       {/* Grey areas are what the visitor sets; the white area below is what comes out. */}
-      <div ref={inputs} className={styles.inputs}>
-        <section className={styles.card}>
-          <h3 className={styles.heading}>{text.profile.heading}</h3>
-          <FleetProfileControls
-            profile={settings.profile}
-            onChange={(profile) => change({ profile })}
-          />
-        </section>
-        <section className={styles.card}>
-          <h3 className={styles.heading}>{text.scenarios.heading}</h3>
-          <ScenarioButtons
-            scenarios={simulator.scenarios}
-            active={active}
-            onSelect={selectScenario}
-            onCustom={() => change({ custom: true })}
-          />
-          {isWide ? <AttributeTable {...grid} /> : <AttributeAccordion {...grid} />}
-          <ZoneLegend />
-        </section>
+      <div className={styles.stage}>
+        <div ref={inputs}>
+          <section className={styles.card}>
+            <h3 className={styles.heading}>{text.profile.heading}</h3>
+            <FleetProfileControls
+              profile={settings.profile}
+              onChange={(profile) => change({ profile })}
+            />
+          </section>
+          <section className={styles.card}>
+            <h3 className={styles.heading}>{text.scenarios.heading}</h3>
+            <ScenarioButtons
+              scenarios={simulator.scenarios}
+              active={active}
+              onSelect={selectScenario}
+              onCustom={() => change({ custom: true })}
+            />
+            {isWide ? <AttributeTable {...grid} /> : <AttributeAccordion {...grid} />}
+            <ZoneLegend />
+          </section>
+        </div>
+
+        <ResultsPanels
+          {...views}
+          simulator={simulator}
+          headingRef={resultsHeading}
+          barRef={fullBar}
+          n={n}
+          setup={describeSetup(settings.profile, active)}
+        />
         <QuickResults
           views={[views.free, views.required]}
           inputs={inputs}
+          fullBar={fullBar}
           resultsHeading={resultsHeading}
         />
       </div>
-
-      <ResultsPanels
-        {...views}
-        simulator={simulator}
-        headingRef={resultsHeading}
-        n={n}
-        setup={describeSetup(settings.profile, active)}
-      />
       <SpokenResults text={`${spokenResult(views.free)} ${spokenResult(views.required)}`} />
     </div>
   );

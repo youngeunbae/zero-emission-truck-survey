@@ -149,14 +149,16 @@ Selected buttons are light navy with a navy border and bold text; hovered button
 1. **Free choice.** Title for diesel-only fleets: "Free choice: zero-emission or diesel". Title for fleets that run diesel and natural gas: "Free choice: zero-emission, diesel or CNG". One 100% bar (battery-electric / hydrogen / CNG / diesel), with large % labels. Percentages are whole numbers that add up to exactly 100%; shares under 1% show as "<1%".
 2. **"If a zero-emission truck were required"**: one 100% bar (battery-electric / hydrogen), the same size as the first. Note under it:
    > "This shows which zero-emission truck fleets would pick if they had to buy one. In reality, if zero-emission trucks were not yet competitive on price or technology, many fleets might respond in other ways, such as delaying truck purchases as long as possible. See the Policy & technologies tab for how fleets planned to respond to the 2024 mandate."
-3. **Quick Results:** a small white panel with rounded corners and a compact copy of both bars, titled "Free choice" and "If a zero-emission truck were required". It floats at the bottom of the screen over the two input sections, and goes away when the full results come into view. "View full results ↓" jumps to them. Not on very short screens (a phone on its side).
+3. **Quick Results:** a small white panel with rounded corners and a compact copy of both bars, titled "Free choice" and "If a zero-emission truck were required". It floats at the bottom of the screen while the visitor changes settings, and goes away when the first full result bar is on screen. "View full results ↓" jumps to them. Not on very short screens (a phone on its side).
 4. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
 
 **Text under the results** (slightly smaller than body text): "The results show the estimated likelihood that fleet operators similar to those surveyed would choose each truck under the specified conditions. They are useful for comparing scenarios and understanding how different factors may influence truck choices, but should not be interpreted as predictions of actual future sales or market shares."
 
 **ⓘ "Limitations and interpretation"** (below that text; full text in Appendix A, ending with a link to the Choice Experiment paper).
 
-**ⓘ "Scenario Settings and Sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption".
+**ⓘ "Scenario Settings and Sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption". Line above the table: "Numbers in brackets refer to the sources below the table."
+
+**Text on downloaded images** (under the bar): the text under the results, then "Source: Bae et al. (2025), Choice Experiment paper. Based on 54 fleets that did the truck-choice tasks."
 
 **"Show the math" drawer**
 

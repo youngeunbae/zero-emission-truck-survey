@@ -16,6 +16,8 @@ interface ResultsPanelsProps {
   simulator: Simulator;
   /** "View full results" jumps here. */
   headingRef: RefObject<HTMLHeadingElement | null>;
+  /** Tells Quick Results when the first bar is on screen. */
+  barRef: RefObject<HTMLDivElement | null>;
   free: ResultView;
   required: ResultView;
   /** Fleets behind the model. */
@@ -25,7 +27,7 @@ interface ResultsPanelsProps {
 }
 
 export function ResultsPanels(props: ResultsPanelsProps) {
-  const { simulator, headingRef, free, required, n, setup } = props;
+  const { simulator, headingRef, barRef, free, required, n, setup } = props;
   const headingId = useId();
   const text = simulatorContent.results;
   const panel = (view: ResultView, id: 'free' | 'required', footnote?: ReactNode) => (
@@ -40,7 +42,9 @@ export function ResultsPanels(props: ResultsPanelsProps) {
       }}
       onDownload={() => downloadResultPng(view, n, setup, `${text.fileNames[id]}.png`)}
     >
-      <ShareBar items={view.items} size="large" />
+      <div ref={id === 'free' ? barRef : undefined}>
+        <ShareBar items={view.items} size="large" />
+      </div>
     </ChartFrame>
   );
   return (

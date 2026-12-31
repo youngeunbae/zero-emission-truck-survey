@@ -6,17 +6,19 @@ import type { ResultView } from './results.ts';
 
 interface QuickResultsProps {
   views: readonly ResultView[];
-  /** The fleet profile and scenario settings: the panel floats only over these. */
+  /** The fleet profile and scenario settings. */
   inputs: RefObject<HTMLElement | null>;
+  /** The first of the full result bars. */
+  fullBar: RefObject<HTMLElement | null>;
   /** Heading of the full results. */
   resultsHeading: RefObject<HTMLElement | null>;
 }
 
 /** Small copy of both result bars at the bottom of the screen while the visitor
  *  changes settings. It goes away when the full results come into view. */
-export function QuickResults({ views, inputs, resultsHeading }: QuickResultsProps) {
+export function QuickResults({ views, inputs, fullBar, resultsHeading }: QuickResultsProps) {
   const panel = useRef<HTMLElement>(null);
-  const shown = useOverInputs(inputs, panel);
+  const shown = useIsNeeded(inputs, fullBar, panel);
   const text = simulatorContent.quickResults;
 
   const goToResults = () => {
@@ -57,10 +59,11 @@ export function QuickResults({ views, inputs, resultsHeading }: QuickResultsProp
   );
 }
 
-/** True while the inputs cover the place where the panel goes. The results come right
- *  after the inputs, so this turns false as soon as they reach that place. */
-function useOverInputs(
+/** True from the moment the inputs reach the panel's place until the first full
+ *  result bar, with its percentages, is on screen. */
+function useIsNeeded(
   inputs: RefObject<HTMLElement | null>,
+  fullBar: RefObject<HTMLElement | null>,
   panel: RefObject<HTMLElement | null>,
 ) {
   const [shown, setShown] = useState(false);
@@ -68,8 +71,9 @@ function useOverInputs(
     let frame = 0;
     const check = () => {
       frame = 0;
-      if (!inputs.current || !panel.current) return;
-      const { top, bottom } = inputs.current.getBoundingClientRect();
+      if (!inputs.current || !fullBar.current || !panel.current) return;
+      const { top } = inputs.current.getBoundingClientRect();
+      const { bottom } = fullBar.current.getBoundingClientRect();
       const height = panel.current.offsetHeight;
       const screen = document.documentElement.clientHeight;
       setShown(bottom > screen && top < screen - height);
@@ -88,6 +92,6 @@ function useOverInputs(
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [inputs, panel]);
+  }, [inputs, fullBar, panel]);
   return shown;
 }
