@@ -10,6 +10,8 @@ interface ChartFrameProps {
   title: string;
   /** 4 when the chart sits in a section with its own heading. */
   headingLevel?: 3 | 4;
+  /** One plain line under the title. */
+  subtitle?: string;
   /** ⓘ next to the title. */
   info?: ReactNode;
   table: TableData;
@@ -22,7 +24,17 @@ interface ChartFrameProps {
 // Every chart sits in this frame (SPEC §7): title, notes, "View data table" and
 // "Download PNG".
 export function ChartFrame(props: ChartFrameProps) {
-  const { id, title, headingLevel = 3, info, table, onDownload, footnote, children } = props;
+  const {
+    id,
+    title,
+    headingLevel = 3,
+    subtitle,
+    info,
+    table,
+    onDownload,
+    footnote,
+    children,
+  } = props;
   const Heading = `h${headingLevel}` as const;
   const headingId = useId();
   return (
@@ -33,6 +45,7 @@ export function ChartFrame(props: ChartFrameProps) {
         </Heading>
         {info}
       </div>
+      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       {children}
       {footnote && <p className={styles.footnote}>{footnote}</p>}
       <div className={styles.actions}>

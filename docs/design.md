@@ -155,7 +155,7 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 2. **"If a zero-emission truck were required"**: one 100% bar (battery-electric / hydrogen), the same size as the first. Note under it:
    > "This shows which zero-emission truck fleets would pick if they had to buy one. In reality, if zero-emission trucks were not yet competitive on price or technology, many fleets might respond in other ways, such as delaying truck purchases as long as possible. See the Policy & technologies tab for how fleets planned to respond to the 2024 mandate."
 3. **Quick Results:** a small white panel with rounded corners and a compact copy of both bars, titled "Free choice" and "If a zero-emission truck were required". It floats at the bottom of the screen while the visitor changes settings, and goes away when the first full result bar is on screen. "View full results ↓" jumps to them. Not on very short screens (a phone on its side).
-4. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
+4. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance. Title "Scenario comparison"; line under it: "The three preset scenarios, for the fleet profile selected above." Bars are grouped by choice ("Free choice", "If a zero-emission truck were required"), one bar per scenario. The sliders don't change it. Its image, `truck-choice-probability-scenarios.png`, has the bars, the "Fleet Profile" box and the closing notes.
 
 **Text under the results** (slightly smaller than body text): "The results show the estimated likelihood that fleet operators similar to those surveyed would choose each truck under the specified conditions. They are useful for comparing scenarios and understanding how different factors may influence truck choices, but should not be interpreted as predictions of actual future sales or market shares."
 
@@ -167,6 +167,22 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 
 **"Show the math" drawer**
 
+- Opens from a "Show the math" button at the end of the results. Title inside: "Show the Math". Sections: "Utility Functions", "Choice Probabilities" (the logit formula) and "Joint Model Parameters".
+- Utility functions are grouped as "If a zero-emission truck were required", "Free choice: fleets without natural gas trucks" and "Free choice: fleets with natural gas trucks". Below them: "Terms That Depend on the Fleet Profile" (the 04b formulas) and "Variables and Symbols":
+  - V, P: "Utility and choice probability of a truck"
+  - i, j: "The truck in question, and every truck in the choice"
+  - `asc_`, `b_`, `mu_`: "Truck constants, coefficients, and scale of the free choice"
+  - `bet_`, `hfcet_`, `cngt_`, `dt_`: "Battery-electric, hydrogen, CNG and diesel trucks"
+  - pcost: "Purchase price (1 = same as diesel)"
+  - ocost: "Fuel and maintenance costs (1 = same as diesel)"
+  - range: "Driving range (in 100 miles)"
+  - offsite_binary: "Off-site station within 20 minutes (1 = yes, 0 = no)"
+  - onsite: "Share of on-site station costs paid by the fleet (1 = all)"
+  - small_fleet, large_fleet: "Fleet size (1 = yes, 0 = no)"
+  - small_org, large_org: "Organization size (1 = yes, 0 = no)"
+  - bet_adopter, hfcet_adopter: "Currently operating that truck type (1 = yes, 0 = no)"
+- Table columns: "Parameter", "Estimate", "Classical t", "Robust t". The constant that is set to 0 shows "(fixed)".
+- Markers: "*** p < 0.01, ** p < 0.05, * p < 0.10", from robust p.
 - Utility functions and the joint model's parameter table, with both classical and robust t columns, and this sentence: "Robust standard errors account for each fleet answering 12 choices; significance markers use robust t." Markers in the table are therefore worked out from `robust_p`; the `stars` field holds the paper's stars, which follow classical t, and is not shown.
 - Only the joint model is shown, because it is the model the simulator uses. Under the table: "The Choice Experiment paper (Table 5) also reports separate models for the required choice and the free choice.", with a link to the paper.
 - The compare-by selector doesn't apply to this tab, because the fleet profile does that job.

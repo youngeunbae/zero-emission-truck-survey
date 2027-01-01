@@ -1,7 +1,8 @@
 // The one place that sends analytics events (SPEC §10a). Umami is added in
 // Milestone 8; until its script is on the page (and whenever an ad blocker
 // removes it), these calls do nothing.
-export type AnalyticsEvent = 'preset_select' | 'slider_change' | 'data_table_open' | 'png_download';
+export type AnalyticsEvent =
+  'preset_select' | 'slider_change' | 'data_table_open' | 'png_download' | 'show_math_open';
 
 interface Umami {
   track: (event: string, data?: Record<string, string>) => void;

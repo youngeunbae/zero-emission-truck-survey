@@ -4,7 +4,7 @@ import type { ShareBarItem } from './shareBarItem.ts';
 
 interface ShareBarProps {
   items: readonly ShareBarItem[];
-  size: 'large' | 'compact';
+  size: 'large' | 'medium' | 'compact';
 }
 
 // One 100% bar with its labels. Every value is written out next to the bar, so

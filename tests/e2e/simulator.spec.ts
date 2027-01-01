@@ -252,6 +252,54 @@ test('data table and image download', async ({ page }) => {
   expect(bytes.readUInt32BE(20)).toBeGreaterThan(2000);
 });
 
+test('scenario comparison follows the fleet profile, not the sliders', async ({ page }) => {
+  await open(page);
+  const chart = page.getByRole('region', { name: 'Scenario comparison' });
+  const freeBars = chart.getByRole('group', { name: 'Free choice' }).getByRole('listitem');
+  const small = [
+    ...['Battery-electric 3%', 'Hydrogen 1%', 'Diesel 96%'],
+    ...['Battery-electric 9%', 'Hydrogen 3%', 'Diesel 88%'],
+    ...['Battery-electric 18%', 'Hydrogen 13%', 'Diesel 69%'],
+  ];
+  await expect(freeBars).toHaveText(small);
+  const range = page.getByRole('slider', { name: 'Battery-electric: Driving range' });
+  await range.focus();
+  await page.keyboard.press('End');
+  await expect(free(page).getByRole('listitem').first()).toHaveText('Battery-electric 9%');
+  await expect(freeBars).toHaveText(small);
+
+  await page.getByRole('radio', { name: /^Large/ }).check();
+  await expect(freeBars.first()).toHaveText('Battery-electric 5%');
+
+  const download = page.waitForEvent('download');
+  await chart.getByRole('button', { name: /^Download PNG/ }).click();
+  const image = await download;
+  expect(image.suggestedFilename()).toBe('truck-choice-probability-scenarios.png');
+  const bytes = await readFile(await image.path());
+  expect(bytes.readUInt32BE(16)).toBe(2200);
+  expect(bytes.readUInt32BE(20)).toBeGreaterThan(1500);
+});
+
+test('Show the math opens over the page and gives focus back', async ({ page }) => {
+  await open(page);
+  const button = page.getByRole('button', { name: 'Show the math' });
+  await button.focus();
+  await page.keyboard.press('Enter');
+  const drawer = page.getByRole('dialog', { name: 'Show the Math' });
+  await expect(drawer.getByText(/^V_bet = asc_bet_value \+ b_pcost × bet_pcost/)).toBeVisible();
+  // Weak with robust t, although the paper's classical t gives it two stars.
+  await expect(drawer.getByRole('row', { name: /^mu_unforced_ng/ })).toHaveText(
+    'mu_unforced_ng0.5942.4811.312',
+  );
+  await expect(drawer.getByRole('row', { name: /^b_pcost/ })).toHaveText(
+    'b_pcost−0.358−2.290−2.334**',
+  );
+  await expect(drawer.getByRole('link', { name: 'Choice Experiment paper' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
 test('Custom keeps every level and shows what to do next', async ({ page }) => {
   await open(page);
   const hint = page.getByText('Adjust the attribute levels below.');
@@ -354,10 +402,22 @@ test('no sideways scrolling at 320 px, with every section open', async ({ page }
   await open(page);
   await runsNaturalGas(page);
   for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
+  for (const link of await page.getByText('View data table').all()) await link.click();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+
+  // A cut-off table would hide significance markers.
+  await page.getByRole('button', { name: 'Show the math' }).click();
+  const hidden = await page
+    .getByRole('region', { name: 'Joint Model Parameters' })
+    .evaluate((table) =>
+      Math.max(
+        ...[table, ...table.querySelectorAll('th, td')].map((e) => e.scrollWidth - e.clientWidth),
+      ),
+    );
+  expect(hidden).toBeLessThanOrEqual(0);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -369,6 +429,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await runsNaturalGas(page);
     for (const truck of ['Hydrogen', 'CNG', 'Diesel']) await openTruck(page, truck);
     await free(page).getByText('View data table').click();
+    const comparison = page.getByRole('region', { name: 'Scenario comparison' });
+    await comparison.getByText('View data table').click();
     const scan = async () => {
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -378,7 +440,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`);
     };
     expect(await scan()).toEqual([]);
-    for (const name of [/^Limitations/, /^Scenario settings and sources/]) {
+    for (const name of [/^Limitations/, /^Scenario settings and sources/, 'Show the math']) {
       await page.getByRole('button', { name }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       expect(await scan()).toEqual([]);

@@ -71,3 +71,21 @@
 .compact .percent {
   font-size: inherit;
 }
+
+.medium .bar {
+  height: 1.5rem;
+}
+
+.medium .labels {
+  gap: 0 var(--space-4);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.medium .labels li {
+  display: inline-flex;
+}
+
+.medium .percent {
+  font-size: var(--text-md);
+}
