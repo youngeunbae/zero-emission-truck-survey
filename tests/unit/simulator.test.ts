@@ -11,9 +11,16 @@ import {
   spokenLevel,
   type AttributeId,
 } from '../../src/tabs/simulator/attributeRows.ts';
+import {
+  DERIVED_TERMS,
+  marker,
+  parameterRows,
+  utilityGroups,
+} from '../../src/tabs/simulator/modelMath.ts';
 import { wrapText } from '../../src/tabs/simulator/resultPng.ts';
 import { resultSetup } from '../../src/tabs/simulator/resultSetup.ts';
 import { resultViews, spokenResult } from '../../src/tabs/simulator/results.ts';
+import { scenarioComparison } from '../../src/tabs/simulator/scenarioComparison.ts';
 import { scenarioSourceTable } from '../../src/tabs/simulator/scenarioSources.ts';
 import {
   activeScenario,
@@ -264,4 +271,145 @@ describe('scenario sources table', () => {
 it('wraps image text into lines that fit', () => {
   expect(wrapText('one two three four', 9, (s) => s.length)).toEqual(['one two', 'three', 'four']);
   expect(wrapText('', 9, (s) => s.length)).toEqual([]);
+});
+
+describe('scenario comparison', () => {
+  // Shares from the R golden file, as in the end-to-end tests.
+  it('shows the three presets for the current fleet, whatever the sliders say', () => {
+    const { choices, table } = scenarioComparison(simulator, start.profile);
+    const percents = choices.map((c) => c.rows.map((r) => r.items.map((i) => i.percent)));
+    expect(percents).toEqual([
+      [
+        ['3%', '1%', '96%'],
+        ['9%', '3%', '88%'],
+        ['18%', '13%', '69%'],
+      ],
+      [
+        ['67%', '33%'],
+        ['67%', '33%'],
+        ['55%', '45%'],
+      ],
+    ]);
+    expect(table.columns).toEqual([
+      'Truck',
+      "Today's Market",
+      'Enhanced Policy Support',
+      'Next-Generation ZEVs',
+    ]);
+    expect(table.rows[2]).toEqual(['Free choice: Diesel', '96%', '88%', '69%']);
+    expect(table.rows).toHaveLength(5);
+  });
+
+  it('adds CNG for fleets that run natural gas', () => {
+    const { choices } = scenarioComparison(simulator, { ...start.profile, segment: 'ngv' });
+    expect(choices[0]?.rows[0]?.items.map((i) => `${i.label} ${i.percent}`)).toEqual([
+      'Battery-electric 13%',
+      'Hydrogen 8%',
+      'CNG 25%',
+      'Diesel 54%',
+    ]);
+  });
+});
+
+describe('Show the math', () => {
+  // Calculates a formula exactly as written on screen ("a + b * (c + d)").
+  const evaluate = (formula: string, values: Record<string, number>): number => {
+    const tokens = formula.match(/\w+|[()+*]/g) ?? [];
+    let i = 0;
+    const factor = (): number => {
+      const token = tokens[i++];
+      if (token === '(') {
+        const inside = sum();
+        i++; // the closing bracket
+        return inside;
+      }
+      const value = token === undefined ? undefined : values[token];
+      if (value === undefined) throw new Error(`"${token}" is not explained`);
+      return value;
+    };
+    const product = (): number => {
+      let result = factor();
+      while (tokens[i] === '*') {
+        i++;
+        result *= factor();
+      }
+      return result;
+    };
+    const sum = (): number => {
+      let result = product();
+      while (tokens[i] === '+') {
+        i++;
+        result += product();
+      }
+      return result;
+    };
+    return sum();
+  };
+
+  it.each([
+    ['small company', 'small', 'under_15m'],
+    ['small fleet, large company', 'small', '15m_plus'],
+    ['large fleet', 'large', '15m_plus'],
+  ] as const)('the formulas on screen give the model probabilities (%s)', (_, size, revenue) => {
+    for (const segment of ['non_ngv', 'ngv'] as const) {
+      for (const scenario of simulator.scenarios) {
+        const levels = scenarioLevels(scenario);
+        const small = size === 'small' ? 1 : 0;
+        const smallOrg = small === 1 && revenue === 'under_15m' ? 1 : 0;
+        const values: Record<string, number> = {
+          ...Object.fromEntries(simulator.parameters.map((p) => [p.name, p.estimate])),
+          ...levels,
+          small_fleet: small,
+          large_fleet: 1 - small,
+          small_org: smallOrg,
+          large_org: 1 - smallOrg,
+          bet_adopter: 1,
+          hfcet_adopter: 0,
+        };
+        for (const [name, formula] of DERIVED_TERMS) values[name] = evaluate(formula, values);
+
+        const model = choiceProbabilities(simulator, levels, {
+          fleetSize: size,
+          revenue,
+          segment,
+          betAdopter: true,
+          hfcetAdopter: false,
+        });
+        const groups = utilityGroups(simulator.utilities);
+        for (const [id, shares] of [
+          ['forced_all', model.forced],
+          [`unforced_${segment}`, model.unforced],
+        ] as const) {
+          const functions = groups.find((g) => g.id === id)?.functions ?? [];
+          expect(functions).toHaveLength(shares.length);
+          const exps = functions.map(([, formula]) => Math.exp(evaluate(formula, values)));
+          const total = exps.reduce((a, b) => a + b, 0);
+          functions.forEach(([name], i) => {
+            const share = shares.find((s) => name === `V_${s.truck}`);
+            expect((exps[i] ?? NaN) / total).toBeCloseTo(share?.probability ?? NaN, 10);
+          });
+        }
+      }
+    }
+  });
+
+  it('markers follow the robust p-values, not the stars in the data', () => {
+    expect([0.0099, 0.01, 0.049, 0.05, 0.1, null].map(marker)).toEqual([
+      '***',
+      '**',
+      '**',
+      '*',
+      '',
+      '',
+    ]);
+    // design Appendix B: significant with classical t only, or less so with robust t.
+    const rows = parameterRows(simulator.parameters);
+    const markerOf = (name: string) => rows.find((r) => r.name === name)?.marker;
+    expect(markerOf('mu_unforced_ng')).toBe('');
+    expect(markerOf('b_ocost_large_fleet')).toBe('');
+    expect(markerOf('b_offsite_small_org')).toBe('');
+    expect(markerOf('asc_hfcet_shift_adopter')).toBe('**');
+    expect(rows).toHaveLength(simulator.parameters.length);
+    expect(rows[0]).toMatchObject({ name: 'asc_bet', estimate: '0.000', fixed: true, t: '–' });
+  });
 });

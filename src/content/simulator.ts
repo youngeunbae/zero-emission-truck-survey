@@ -184,6 +184,13 @@ export const simulatorContent = {
     shareColumn: 'Choice Probability',
   },
 
+  comparison: {
+    title: 'Scenario comparison',
+    subtitle: 'The three preset scenarios, for the fleet profile selected above.',
+    fileName: 'truck-choice-probability-scenarios',
+    tableRow: (choice: string, truck: string) => `${choice}: ${truck}`,
+  },
+
   limitations: {
     title: 'Limitations and interpretation',
     heading: 'Limitations and Interpretation',
@@ -223,6 +230,41 @@ export const simulatorContent = {
     note: 'Numbers in brackets refer to the sources below the table.',
     assumption: 'Scenario assumption',
     listHeading: 'Sources',
+  },
+
+  // The only place for technical terms (design §7).
+  math: {
+    button: 'Show the math',
+    title: 'Show the Math',
+    close: 'Close',
+    utilityHeading: 'Utility Functions',
+    groups: {
+      forced_all: 'If a zero-emission truck were required',
+      unforced_non_ngv: 'Free choice: fleets without natural gas trucks',
+      unforced_ngv: 'Free choice: fleets with natural gas trucks',
+    } as Record<string, string>,
+    probabilityHeading: 'Choice Probabilities',
+    derivedHeading: 'Terms that depend on the fleet profile',
+    variablesHeading: 'Variables',
+    variables: [
+      ['pcost', 'Purchase price (1 = same as diesel)'],
+      ['ocost', 'Fuel and maintenance costs (1 = same as diesel)'],
+      ['range', 'Driving range (in 100 miles)'],
+      ['offsite_binary', 'Off-site station within 20 minutes (1 = yes, 0 = no)'],
+      ['onsite', 'Share of on-site station costs paid by the fleet (1 = all)'],
+      ['small_fleet, large_fleet', 'Fleet size (1 = yes, 0 = no)'],
+      ['small_org, large_org', 'Organization size (1 = yes, 0 = no)'],
+      ['bet_adopter, hfcet_adopter', 'Currently operating that truck type (1 = yes, 0 = no)'],
+    ],
+    tableHeading: 'Joint Model Parameters',
+    columns: ['Parameter', 'Estimate', 'Classical t', 'Robust t'],
+    fixed: '(fixed)',
+    robust:
+      'Robust standard errors account for each fleet answering 12 choices; significance markers use robust t.',
+    otherModels: {
+      before: 'The ',
+      after: ' (Table 5) also reports separate models for the required choice and the free choice.',
+    },
   },
 } as const;
 

@@ -42,6 +42,7 @@
   /* Typography: system fonts, so nothing loads from outside servers */
   --font-sans:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, 'Liberation Mono', monospace;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
@@ -65,6 +66,7 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --target-min: 44px; /* touch targets (SPEC §9) */
+  --color-overlay: rgb(0 0 0 / 50%);
   --sticky-offset: 4rem; /* height kept clear under the sticky tab strip */
 }
 

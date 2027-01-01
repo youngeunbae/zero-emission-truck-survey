@@ -1,0 +1,28 @@
+.comparison {
+  margin-top: var(--space-4);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+}
+
+.row + .row {
+  margin-top: var(--space-4);
+}
+
+.scenario {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+}

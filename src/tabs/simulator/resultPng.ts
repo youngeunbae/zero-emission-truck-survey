@@ -1,8 +1,10 @@
-// Draws one result bar as an image for "Download PNG". Drawn from the numbers, not
-// copied from the page, so it looks the same on every device.
+// Draws the results as images for "Download PNG". Drawn from the numbers, not copied
+// from the page, so they look the same on every device.
+import type { ShareBarItem } from '../../components/shareBarItem.ts';
 import { simulatorContent } from '../../content/simulator.ts';
 import { NOT_IN_SURVEY, type ResultSetup } from './resultSetup.ts';
 import type { ResultView } from './results.ts';
+import type { ScenarioComparison } from './scenarioComparison.ts';
 
 const WIDTH = 1100;
 const MARGIN = 40;
@@ -39,23 +41,67 @@ const STRONG: Style = { ...BODY, weight: 700 };
 const MUTED: Style = { ...BODY, color: '--color-text-muted' };
 const BIG: Style = { size: 30, weight: 700, color: '--color-text' };
 
-/** Top to bottom: title, result bar, Fleet Profile, Scenario Settings, notes. The two
- *  settings boxes are grey, as on the page. */
+const INNER = WIDTH - 2 * MARGIN;
+const LEFT = MARGIN + PAD;
+const BOX_INNER = INNER - 2 * PAD;
+
+/** One bar with its percentages: title, result bar, Fleet Profile, Scenario Settings,
+ *  notes. The two settings boxes are grey, as on the page. */
 export function downloadResultPng(
   view: ResultView,
   setup: ResultSetup,
   n: number,
   fileName: string,
 ): void {
+  savePng(fileName, (pen) => {
+    let y = MARGIN;
+    pen.write(view.title, MARGIN, y, INNER, TITLE);
+    y = pen.bar(view.items, y + 52, BIG) + 24;
+    y = pen.profileBox(setup.profile, y) + 16;
+    y = pen.box(y, (top) => drawSettings(pen, setup, top)) + 20;
+    return pen.notes(n, y);
+  });
+}
+
+/** The three preset scenarios: one group of bars per choice, then Fleet Profile and notes. */
+export function downloadComparisonPng(
+  comparison: ScenarioComparison,
+  profile: ResultSetup['profile'],
+  n: number,
+  fileName: string,
+): void {
+  savePng(fileName, (pen) => {
+    let y = MARGIN;
+    pen.write(simulatorContent.comparison.title, MARGIN, y, INNER, TITLE);
+    y += 56;
+    for (const choice of comparison.choices) {
+      pen.write(choice.title, MARGIN, y, INNER, HEADING);
+      y += 36;
+      for (const row of choice.rows) {
+        pen.write(row.label, MARGIN, y, INNER, BODY);
+        y = pen.bar(row.items, y + 28, HEADING) + 18;
+      }
+      y += 10;
+    }
+    y = pen.profileBox(profile, y) + 20;
+    return pen.notes(n, y);
+  });
+}
+
+/** Runs `draw`, which returns the height it needs, and downloads the result. */
+function savePng(fileName: string, draw: (pen: Pen) => number): void {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   // Drawn twice: the first time only to learn how tall the image gets.
-  const height = draw(ctx, view, setup, n, 0);
+  const pen = createPen(ctx);
+  const height = draw(pen);
   canvas.width = WIDTH * SCALE;
   canvas.height = height * SCALE;
   ctx.scale(SCALE, SCALE);
-  draw(ctx, view, setup, n, height);
+  ctx.textBaseline = 'top'; // setting the size resets the canvas
+  pen.fill(0, 0, WIDTH, height, '--color-bg');
+  draw(pen);
 
   canvas.toBlob((blob) => {
     if (!blob) return;
@@ -68,14 +114,10 @@ export function downloadResultPng(
   }, 'image/png');
 }
 
-/** Draws everything and returns the height it needs. */
-function draw(
-  ctx: CanvasRenderingContext2D,
-  view: ResultView,
-  setup: ResultSetup,
-  n: number,
-  height: number,
-): number {
+type Pen = ReturnType<typeof createPen>;
+
+/** The drawing steps both images share. Steps that take up height return where they end. */
+function createPen(ctx: CanvasRenderingContext2D) {
   const text = simulatorContent;
   const css = getComputedStyle(document.documentElement);
   // Turns "var(--color-truck-bet)" or "--color-text" into the current theme's color.
@@ -98,76 +140,75 @@ function draw(
   /** A grey box. Its content is drawn first time to measure, second time to show. */
   const box = (y: number, content: (top: number) => number) => {
     const bottom = content(y + PAD) + PAD;
-    fill(MARGIN, y, inner, bottom - y, '--color-input-area');
+    fill(MARGIN, y, INNER, bottom - y, '--color-input-area');
     content(y + PAD);
     return bottom;
   };
-  const inner = WIDTH - 2 * MARGIN;
-  const left = MARGIN + PAD;
-  const boxInner = inner - 2 * PAD;
-
-  ctx.textBaseline = 'top';
-  fill(0, 0, WIDTH, height, '--color-bg');
-
-  let y = MARGIN;
-  write(view.title, MARGIN, y, inner, TITLE);
-  y += 52;
-
-  // The result bar and its percentages.
-  let x = MARGIN;
-  view.items.forEach((item, i) => {
-    const width = item.share * inner;
-    const labelX = MARGIN + (i * inner) / view.items.length;
-    ctx.strokeStyle = color('--color-control-border');
-    fill(x, y, Math.max(width - 2, 1), 50, item.color);
-    ctx.strokeRect(x + 0.5, y + 0.5, Math.max(width - 3, 1), 49);
-    fill(labelX, y + 69, 15, 15, item.color);
-    ctx.strokeRect(labelX + 0.5, y + 69.5, 14, 14);
-    write(item.label, labelX + 23, y + 67, inner, BODY);
-    write(item.percent, labelX + 23, y + 90, inner, BIG);
-    x += width;
-  });
-  y += 146;
-
-  y = box(y, (top) => {
-    write(text.profile.heading, left, top, boxInner, HEADING);
-    let lineY = top + 34;
-    setup.profile.forEach(({ label, value }) => {
-      write(label, left, lineY, boxInner, MUTED);
-      write(value, left + 470, lineY, boxInner, STRONG);
-      lineY += LINE + 2;
+  /** A result bar with names under it. Big percentages get a line of their own. */
+  const bar = (items: readonly ShareBarItem[], y: number, percent: Style) => {
+    const big = percent === BIG;
+    const height = big ? 50 : 28;
+    let x = MARGIN;
+    items.forEach((item, i) => {
+      const width = item.share * INNER;
+      const labelX = MARGIN + (i * INNER) / items.length;
+      const labelY = y + height + (big ? 17 : 8);
+      ctx.strokeStyle = color('--color-control-border');
+      fill(x, y, Math.max(width - 2, 1), height, item.color);
+      ctx.strokeRect(x + 0.5, y + 0.5, Math.max(width - 3, 1), height - 1);
+      fill(labelX, labelY + 2, 15, 15, item.color);
+      ctx.strokeRect(labelX + 0.5, labelY + 2.5, 14, 14);
+      write(item.label, labelX + 23, labelY, INNER, BODY);
+      const percentX = big ? 0 : ctx.measureText(`${item.label} `).width;
+      write(item.percent, labelX + 23 + percentX, labelY + (big ? 23 : -2), INNER, percent);
+      x += width;
     });
-    return lineY;
-  });
-  y += 16;
-
-  y = box(y, (top) => {
-    write(`${text.scenarios.heading}: ${setup.scenario}`, left, top, boxInner, HEADING);
-    const { columns, rows } = setup.table;
-    const first = boxInner * 0.36;
-    const rest = (boxInner - first) / (columns.length - 1);
-    let rowY = top + 38;
-    [columns, ...rows].forEach((cells, r) => {
-      const lines = cells.map((words, c) =>
-        write(
-          words,
-          c === 0 ? left : left + first + (c - 1) * rest,
-          rowY,
-          (c === 0 ? first : rest) - 16,
-          r === 0 || c > 0 ? STRONG : BODY,
-        ),
-      );
-      rowY += Math.max(...lines) * LINE + 6;
-      fill(left, rowY, boxInner, 1, '--color-border');
-      rowY += 9;
+    return y + height + (big ? 72 : 34);
+  };
+  const profileBox = (profile: ResultSetup['profile'], y: number) =>
+    box(y, (top) => {
+      write(text.profile.heading, LEFT, top, BOX_INNER, HEADING);
+      let lineY = top + 34;
+      profile.forEach(({ label, value }) => {
+        write(label, LEFT, lineY, BOX_INNER, MUTED);
+        write(value, LEFT + 470, lineY, BOX_INNER, STRONG);
+        lineY += LINE + 2;
+      });
+      return lineY;
     });
-    if (!setup.hasMark) return rowY - 9;
-    write(text.image.notInSurvey(NOT_IN_SURVEY), left, rowY + 2, boxInner, MUTED);
-    return rowY + LINE;
-  });
-  y += 20;
+  /** The last lines; returns the height of the whole image. */
+  const notes = (n: number, y: number) => {
+    const lines = [text.results.caption, `${text.image.source} ${text.image.sample(n)}`];
+    let noteY = y;
+    for (const line of lines) noteY += write(line, MARGIN, noteY, INNER, MUTED) * LINE + 8;
+    return noteY - 8 + MARGIN;
+  };
+  return { write, fill, box, bar, profileBox, notes };
+}
 
-  const notes = [text.results.caption, `${text.image.source} ${text.image.sample(n)}`];
-  for (const note of notes) y += write(note, MARGIN, y, inner, MUTED) * LINE + 8;
-  return y - 8 + MARGIN;
+/** Attribute table for the trucks in the bar. */
+function drawSettings(pen: Pen, setup: ResultSetup, top: number): number {
+  const text = simulatorContent;
+  pen.write(`${text.scenarios.heading}: ${setup.scenario}`, LEFT, top, BOX_INNER, HEADING);
+  const { columns, rows } = setup.table;
+  const first = BOX_INNER * 0.36;
+  const rest = (BOX_INNER - first) / (columns.length - 1);
+  let rowY = top + 38;
+  [columns, ...rows].forEach((cells, r) => {
+    const lines = cells.map((words, c) =>
+      pen.write(
+        words,
+        c === 0 ? LEFT : LEFT + first + (c - 1) * rest,
+        rowY,
+        (c === 0 ? first : rest) - 16,
+        r === 0 || c > 0 ? STRONG : BODY,
+      ),
+    );
+    rowY += Math.max(...lines) * LINE + 6;
+    pen.fill(LEFT, rowY, BOX_INNER, 1, '--color-border');
+    rowY += 9;
+  });
+  if (!setup.hasMark) return rowY - 9;
+  pen.write(text.image.notInSurvey(NOT_IN_SURVEY), LEFT, rowY + 2, BOX_INNER, MUTED);
+  return rowY + LINE;
 }

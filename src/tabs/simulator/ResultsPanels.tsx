@@ -12,7 +12,9 @@ import { resultSetup } from './resultSetup.ts';
 import type { SimulatorSettings } from './simulatorState.ts';
 import type { ResultView } from './results.ts';
 import styles from './ResultsPanels.module.css';
+import { ScenarioComparisonChart } from './ScenarioComparisonChart.tsx';
 import { ScenarioSources } from './ScenarioSources.tsx';
+import { ShowTheMath } from './ShowTheMath.tsx';
 
 interface ResultsPanelsProps {
   simulator: Simulator;
@@ -72,12 +74,16 @@ export function ResultsPanels(props: ResultsPanelsProps) {
           </>,
         )}
       </div>
+      <ScenarioComparisonChart simulator={simulator} profile={settings.profile} n={n} />
       <p className={styles.caption}>{text.caption}</p>
       <div>
         <LimitationsTip n={n} />
       </div>
       <div>
         <ScenarioSources simulator={simulator} />
+      </div>
+      <div>
+        <ShowTheMath simulator={simulator} />
       </div>
     </section>
   );
