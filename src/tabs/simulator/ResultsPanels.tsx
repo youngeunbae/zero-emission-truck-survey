@@ -8,6 +8,8 @@ import { simulatorContent } from '../../content/simulator.ts';
 import type { Simulator } from '../../data/types.ts';
 import { PaperLink } from './PaperLink.tsx';
 import { downloadResultPng } from './resultPng.ts';
+import { resultSetup } from './resultSetup.ts';
+import type { SimulatorSettings } from './simulatorState.ts';
 import type { ResultView } from './results.ts';
 import styles from './ResultsPanels.module.css';
 import { ScenarioSources } from './ScenarioSources.tsx';
@@ -22,12 +24,11 @@ interface ResultsPanelsProps {
   required: ResultView;
   /** Fleets behind the model. */
   n: number;
-  /** Fleet and scenario in one line, printed on the downloaded image. */
-  setup: string;
+  settings: SimulatorSettings;
 }
 
 export function ResultsPanels(props: ResultsPanelsProps) {
-  const { simulator, headingRef, barRef, free, required, n, setup } = props;
+  const { simulator, headingRef, barRef, free, required, n, settings } = props;
   const headingId = useId();
   const text = simulatorContent.results;
   const panel = (view: ResultView, id: 'free' | 'required', footnote?: ReactNode) => (
@@ -40,7 +41,14 @@ export function ResultsPanels(props: ResultsPanelsProps) {
         columns: [text.truckColumn, text.shareColumn],
         rows: view.items.map((i) => [i.label, i.percent]),
       }}
-      onDownload={() => downloadResultPng(view, n, setup, `${text.fileNames[id]}.png`)}
+      onDownload={() =>
+        downloadResultPng(
+          view,
+          resultSetup(simulator, settings, view.trucks),
+          n,
+          `${text.fileNames[id]}.png`,
+        )
+      }
     >
       <div ref={id === 'free' ? barRef : undefined}>
         <ShareBar items={view.items} size="large" />
@@ -76,19 +84,24 @@ export function ResultsPanels(props: ResultsPanelsProps) {
 }
 
 function LimitationsTip({ n }: { n: number }) {
-  const { title, items, more } = simulatorContent.limitations;
+  const { title, heading, items, more } = simulatorContent.limitations;
+  const { dissertation } = simulatorContent;
   return (
     <InfoTip label={title} tag={title}>
-      <h4>{title}</h4>
-      <ol>
-        {items.map((item, i) => (
-          <li key={i}>{typeof item === 'function' ? item(n) : item}</li>
+      <h4>{heading}</h4>
+      <ul>
+        {items.map(({ lead, text }) => (
+          <li key={lead}>
+            <b>{lead}</b> {typeof text === 'function' ? text(n) : text}
+          </li>
         ))}
-      </ol>
-      <p>
-        {more}
-        <PaperLink />.
-      </p>
+        <li>
+          <b>{more.lead}</b> {more.before}
+          <PaperLink />
+          {more.between}
+          <a href={dissertation.url}>{dissertation.name}</a>.
+        </li>
+      </ul>
     </InfoTip>
   );
 }

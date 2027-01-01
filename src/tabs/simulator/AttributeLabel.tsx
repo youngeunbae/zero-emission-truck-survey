@@ -13,7 +13,7 @@ interface AttributeLabelProps {
 
 /** An attribute's label with its ⓘ and "Weak evidence" tag. */
 export function AttributeLabel({ row, parameters, showTag = true }: AttributeLabelProps) {
-  const { lead, text, items } = simulatorContent.grid.onsiteInfo;
+  const { lead, text, costs } = simulatorContent.grid.onsiteInfo;
   return (
     <>
       <span>{row.label}</span>{' '}
@@ -22,8 +22,15 @@ export function AttributeLabel({ row, parameters, showTag = true }: AttributeLab
           <p>{lead}</p>
           <p>{text}</p>
           <ul>
-            {items.map((item) => (
-              <li key={item}>{item}</li>
+            {costs.map(({ truck, items }) => (
+              <li key={truck}>
+                <b>{truck}</b>
+                <ul>
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
             ))}
           </ul>
         </InfoTip>

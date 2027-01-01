@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { nearestStep, stepPositions } from '../../src/components/sliderScale.ts';
 import { parseSimulator } from '../../src/data/parse.ts';
 import { attributeLevels } from '../../src/data/selectors.ts';
 import { formatKw, formatPValue } from '../../src/format/numbers.ts';
@@ -11,6 +12,7 @@ import {
   type AttributeId,
 } from '../../src/tabs/simulator/attributeRows.ts';
 import { wrapText } from '../../src/tabs/simulator/resultPng.ts';
+import { resultSetup } from '../../src/tabs/simulator/resultSetup.ts';
 import { resultViews, spokenResult } from '../../src/tabs/simulator/results.ts';
 import { scenarioSourceTable } from '../../src/tabs/simulator/scenarioSources.ts';
 import {
@@ -161,6 +163,80 @@ describe('result bars', () => {
       'CNG',
       'Diesel',
     ]);
+  });
+});
+
+describe('slider step positions', () => {
+  const rounded = (values: number[]) => stepPositions(values).map((p) => Number(p.toFixed(4)));
+
+  it('follow the size of the values', () => {
+    // 150, 200, 250, 300, 400, 500 miles
+    expect(rounded([1.5, 2, 2.5, 3, 4, 5])).toEqual([0, 0.1429, 0.2857, 0.4286, 0.7143, 1]);
+  });
+
+  it('keep crowded steps 6% apart, and the others in proportion', () => {
+    // Hydrogen fuel and maintenance costs
+    const positions = stepPositions([0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 2, 3, 4]);
+    const gaps = positions.slice(1).map((p, i) => p - (positions[i] ?? 0));
+    expect(Math.min(...gaps)).toBeCloseTo(0.06, 9);
+    expect(gaps[8]).toBeCloseTo(gaps[7] ?? 0, 9); // 300 to 400% = 200 to 300%
+    expect(gaps[7]).toBeCloseTo(2 * (gaps[6] ?? 0), 9); // twice 150 to 200%
+    expect(positions.at(-1)).toBe(1);
+  });
+
+  it('snap to the nearest step', () => {
+    const positions = [0, 0.1, 0.5, 1];
+    expect([0, 0.04, 0.06, 0.29, 0.31, 0.9, 1].map((p) => nearestStep(positions, p))).toEqual([
+      0, 0, 1, 1, 2, 3, 3,
+    ]);
+  });
+
+  it('reject levels that are not in order', () => {
+    expect(() => stepPositions([1, 1])).toThrow(RangeError);
+  });
+});
+
+describe('settings on the downloaded image', () => {
+  it('list the fleet profile and the scenario', () => {
+    const setup = resultSetup(simulator, start, ['bet', 'hfcet']);
+    expect(setup.scenario).toBe("Today's Market");
+    expect(setup.profile.map((p) => p.value)).toEqual([
+      'Small (20 trucks or fewer)',
+      'Under $15M',
+      'No',
+      'No',
+      'No',
+    ]);
+    expect(setup.table.columns).toEqual(['Attribute', 'Battery-electric', 'Hydrogen']);
+    expect(setup.table.rows.map((r) => r.slice(1))).toEqual([
+      ['150%', '200%'],
+      ['80%', '200%*'],
+      ['200 miles', '400 miles'],
+      ['No', 'No'],
+      ['60%', '80%'],
+      ['0%', '0%'],
+      ['About 2 hr 30 min (150 kW charger)', '10 min'],
+    ]);
+    expect(setup.hasMark).toBe(true);
+  });
+
+  it('follow the current settings, and skip revenue for large fleets', () => {
+    const changed = {
+      ...start,
+      profile: { ...start.profile, fleetSize: 'large', segment: 'ngv' } as const,
+      levels: { ...start.levels, bet_range: 5, hfcet_ocost: 1 },
+    };
+    const setup = resultSetup(simulator, changed, ['bet', 'hfcet', 'cngt', 'dt']);
+    expect(setup.scenario).toBe('Custom');
+    expect(setup.profile.map((p) => p.value)).toEqual(['Large (more than 20)', 'Yes', 'No', 'No']);
+    expect(setup.table.rows[2]?.slice(1)).toEqual([
+      '500 miles',
+      '400 miles',
+      '700 miles',
+      '700 miles',
+    ]);
+    expect(setup.table.rows[4]?.slice(3)).toEqual(['—', '—']);
+    expect(setup.hasMark).toBe(false);
   });
 });
 

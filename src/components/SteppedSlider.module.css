@@ -147,8 +147,8 @@
   height: var(--thumb);
   border: 3px solid var(--color-bg);
   border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 0 1px var(--color-accent);
+  background: var(--color-selected);
+  box-shadow: 0 0 0 1px var(--color-selected-ring);
 }
 
 .outside {

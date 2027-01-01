@@ -5,7 +5,6 @@ import { sectionSize } from '../../data/selectors.ts';
 import type { Scenario } from '../../data/types.ts';
 import { useData } from '../../hooks/useData.ts';
 import { useMediaQuery } from '../../hooks/useMediaQuery.ts';
-import type { FleetProfile } from '../../model/fleetProfile.ts';
 import { choiceProbabilities, scenarioLevels } from '../../model/probabilities.ts';
 import { AttributeAccordion } from './AttributeAccordion.tsx';
 import { AttributeTable } from './AttributeTable.tsx';
@@ -71,10 +70,7 @@ export function SimulatorTab() {
           {text.intro.sourceAuthors}
           <i>{text.intro.sourceTitle}</i>
           {text.intro.sourceVenue}(
-          <i>
-            <PaperLink name={text.paper.nameInSource} />
-          </i>
-          )
+          <PaperLink name={text.paper.nameInSource} />)
         </p>
       </header>
 
@@ -107,7 +103,7 @@ export function SimulatorTab() {
           headingRef={resultsHeading}
           barRef={fullBar}
           n={n}
-          setup={describeSetup(settings.profile, active)}
+          settings={settings}
         />
         <QuickResults
           views={[views.free, views.required]}
@@ -119,20 +115,4 @@ export function SimulatorTab() {
       <SpokenResults text={`${spokenResult(views.free)} ${spokenResult(views.required)}`} />
     </div>
   );
-}
-
-/** The fleet and scenario in one line, from the labels on screen. */
-function describeSetup(profile: FleetProfile, active: string | null): string {
-  const { profile: p, scenarios } = simulatorContent;
-  const answer = (yes: boolean) => (yes ? p.yes : p.no);
-  return [
-    active === null ? scenarios.custom : (scenarios.labels[active] ?? active),
-    `${p.fleetSize}: ${profile.fleetSize === 'small' ? p.small : p.large}`,
-    ...(profile.fleetSize === 'small'
-      ? [`${p.revenue}: ${profile.revenue === 'under_15m' ? p.under15m : p.over15m}`]
-      : []),
-    `${p.naturalGas} ${answer(profile.segment === 'ngv')}`,
-    `${p.betAdopter} ${answer(profile.betAdopter)}`,
-    `${p.hfcetAdopter} ${answer(profile.hfcetAdopter)}`,
-  ].join(' · ');
 }

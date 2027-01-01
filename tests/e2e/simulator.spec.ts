@@ -127,6 +127,40 @@ test('scrolling the page with a finger on a slider does not change it', async ({
   await expect(slider).toHaveAttribute('aria-valuetext', /^150% of diesel/);
 });
 
+test('every step of a slider can be reached with the arrow keys and by dragging', async ({
+  page,
+}) => {
+  await open(page);
+  await openTruck(page, 'Hydrogen');
+  // The slider with the most uneven steps: 80% to 400%.
+  const slider = page.getByRole('slider', { name: 'Hydrogen: Fuel and maintenance costs' });
+  const values = ['80%', '90%', '100%', '110%', '120%', '130%', '150%', '200%', '300%', '400%'];
+  await slider.focus();
+  await page.keyboard.press('Home');
+  const places: number[] = [];
+  for (const value of values) {
+    await expect(slider).toHaveAttribute('aria-valuetext', new RegExp(`^${value} of diesel`));
+    const box = await slider.boundingBox();
+    places.push((box?.x ?? 0) + (box?.width ?? 0) / 2);
+    await page.keyboard.press('ArrowRight');
+  }
+  // Each step has its own place, and 300% to 400% takes the same room as 200% to 300%.
+  const gaps = places.slice(1).map((x, i) => x - (places[i] ?? 0));
+  expect(Math.min(...gaps)).toBeGreaterThan(4);
+  expect(Math.abs((gaps[8] ?? 0) - (gaps[7] ?? 0))).toBeLessThan(2);
+
+  const box = await slider.boundingBox();
+  const y = (box?.y ?? 0) + (box?.height ?? 0) / 2;
+  await page.mouse.move(places[9] ?? 0, y);
+  await page.mouse.down();
+  for (const i of [8, 7, 6, 2]) {
+    await page.mouse.move(places[i] ?? 0, y, { steps: 3 });
+    await expect(slider).toHaveAttribute('aria-valuetext', new RegExp(`^${values[i]} of diesel`));
+  }
+  await page.mouse.up();
+  await expect(slider).toHaveAttribute('aria-valuenow', '1');
+});
+
 test('a data file that fails to load shows a message, and is asked for once', async ({ page }) => {
   let requests = 0;
   await page.route('**/data/simulator.json', (route) => {
@@ -223,7 +257,7 @@ test('Custom keeps every level and shows what to do next', async ({ page }) => {
 
 test('scenario sources: every preset value with its references', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: /^Scenario Settings and Sources/ }).click();
+  await page.getByRole('button', { name: /^Scenario settings and sources/ }).click();
   const note = page.getByRole('dialog');
   await expect(note.getByRole('columnheader').nth(1)).toHaveText("Today's Market");
   await expect(note.getByRole('row', { name: /^Purchase price 150%/ })).toBeVisible();
@@ -331,7 +365,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`);
     };
     expect(await scan()).toEqual([]);
-    for (const name of [/^Limitations/, /^Scenario Settings and Sources/]) {
+    for (const name of [/^Limitations/, /^Scenario settings and sources/]) {
       await page.getByRole('button', { name }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       expect(await scan()).toEqual([]);

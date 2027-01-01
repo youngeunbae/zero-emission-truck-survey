@@ -20,13 +20,22 @@ export const simulatorContent = {
       'Choice Experiment Survey of Drayage Fleet Operator Preferences for Zero-Emission Trucks.',
     sourceVenue: ' 104th Annual Meeting of the Transportation Research Board. ',
   },
-  /** Printed under the downloaded images. */
-  source: 'Source: Bae et al. (2025), Choice Experiment paper.',
-  sampleBadge: (n: number) => `Based on ${n} fleets that did the truck-choice tasks.`,
+  /** Downloaded images only. */
+  image: {
+    source: 'Source: Bae et al. (2025), Choice Experiment paper.',
+    sample: (n: number) => `Based on ${n} fleets that did the truck-choice tasks.`,
+    chargingTime: (time: string, charger: string) =>
+      `${time.charAt(0).toUpperCase()}${time.slice(1)} (${charger} charger)`,
+    notInSurvey: (mark: string) => `${mark} Not included in survey`,
+  },
   paper: {
     name: 'Choice Experiment paper',
     nameInSource: 'Choice Experiment Paper',
     url: 'https://escholarship.org/uc/item/2sf928j3',
+  },
+  dissertation: {
+    name: 'Alternative Fuel Adoption Behavior of Heavy-duty Vehicle Fleets',
+    url: 'https://escholarship.org/uc/item/8837p750',
   },
 
   profile: {
@@ -83,11 +92,22 @@ export const simulatorContent = {
     tableLabel: 'Attribute levels by truck',
     attributeColumn: 'Attribute',
     onsiteInfo: {
-      lead: 'Fleets saw this note in the survey:',
-      text: 'The total costs for constructing the infrastructure include both the purchase and installation of fueling/charging equipment. Such construction costs vary depending on a scale of the facilities (e.g., the number of chargers or filling hoses). Approximate average costs are as follows:',
-      items: [
-        'For BETs: 1) $80,000 per 50 kW charger; 2) $160,000 per 150 kW charger; 3) $250,000 per 350 kW charger; and 4) $480,000 per 1 MW charger.',
-        'For HFCETs: $2M for a fast-fill station.',
+      lead: 'The following information was provided to fleet operators in the survey:',
+      text: 'The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on a scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:',
+      costs: [
+        {
+          truck: 'Battery-electric trucks:',
+          items: [
+            '$80,000 per 50 kW charger',
+            '$160,000 per 150 kW charger',
+            '$250,000 per 350 kW charger',
+            '$480,000 per 1 MW charger',
+          ],
+        },
+        {
+          truck: 'Hydrogen fuel cell electric trucks:',
+          items: ['$2 million per fast-fill hydrogen fueling station'],
+        },
       ],
     },
     testedZone: 'Included in survey',
@@ -109,18 +129,18 @@ export const simulatorContent = {
         unit: 'of diesel',
       },
       ocost: {
-        label: 'Fuel and maintenance cost (compared with diesel)',
-        short: 'Fuel and maintenance cost',
+        label: 'Fuel and maintenance costs (compared with diesel)',
+        short: 'Fuel and maintenance costs',
         unit: 'of diesel',
       },
-      range: { label: 'Driving range on a full charge or tank', short: 'Driving range' },
+      range: { label: 'Driving range (on a full charge or tank)', short: 'Driving range' },
       offsite_binary: {
         label: 'Off-site charging or fueling station within 20 minutes',
         short: 'Off-site station within 20 minutes',
       },
       onsite: {
-        label: 'Share of on-site station cost the fleet pays (after incentives)',
-        short: 'Share of on-site station cost the fleet pays',
+        label: 'Share of on-site station costs paid by the fleet (after incentives)',
+        short: 'Share of on-site station costs paid by the fleet',
       },
       emission: { label: 'Emissions (compared with diesel)', short: 'Emissions' },
       refuel_time: { label: 'Charging or refueling time', short: 'Charging or refueling time' },
@@ -165,19 +185,39 @@ export const simulatorContent = {
 
   limitations: {
     title: 'Limitations and interpretation',
+    heading: 'Limitations and Interpretation',
     items: [
-      "Stated choices involve no monetary or other real-world consequences, and the model's constants are not calibrated to actual purchases. Predicted choice probabilities should therefore not be interpreted as vehicle sales, market shares or other real-world outcomes.",
-      (n: number) =>
-        `The model is estimated from 648 choices made by ${n} drayage trucking companies surveyed in 2023–2024. Results may differ for a different sample, or for a survey period with different market and policy conditions.`,
-      'The overall zero-emission vehicle transition in the truck sector depends not only on truck choices but also on fleet size and replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.',
-      'The multinomial logit model presented in this dashboard assumes linear effects and no taste differences between fleets beyond the fleet-size and company-size effects it includes.',
-      'Predictions in shaded slider zones extrapolate beyond the tested attribute levels, and some estimated coefficients are not statistically significant (marked "Weak evidence").',
+      {
+        lead: 'Hypothetical choices:',
+        text: 'The stated choices involved no monetary or other real-world consequences, and the model constants were not calibrated to actual purchases. Therefore, predicted choice probabilities should not be interpreted as vehicle sales, market shares, or other real-world outcomes.',
+      },
+      {
+        lead: 'Survey sample:',
+        text: (n: number) =>
+          `The model is estimated from 648 choices made by ${n} drayage trucking companies surveyed in 2023–2024. Results may differ for other fleet populations or under different market and policy conditions.`,
+      },
+      {
+        lead: 'Other factors influencing the ZEV transition:',
+        text: 'The overall transition to zero-emission vehicles (ZEVs) in the trucking sector depends on more than truck preferences. Other important factors include fleet size decisions, vehicle replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.',
+      },
+      {
+        lead: 'Model assumptions:',
+        text: 'The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and company-size effects included in the model.',
+      },
+      {
+        lead: 'Extrapolation and statistical uncertainty:',
+        text: 'Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak Evidence."',
+      },
     ],
-    more: 'For more on how to interpret these results, see the ',
+    more: {
+      lead: 'Further information:',
+      before: 'For additional details, see the ',
+      between: ' and the dissertation, ',
+    },
   },
 
   sources: {
-    title: 'Scenario Settings and Sources',
+    title: 'Scenario settings and sources',
     note: 'Numbers in brackets refer to the sources below the table.',
     assumption: 'Scenario assumption',
     listHeading: 'Sources',

@@ -1,6 +1,7 @@
 import * as Slider from '@radix-ui/react-slider';
 import { useRef } from 'react';
 import { chartContent } from '../content/charts.ts';
+import { nearestStep, stepPositions } from './sliderScale.ts';
 import styles from './SteppedSlider.module.css';
 
 export interface SliderStep {
@@ -23,23 +24,30 @@ interface SteppedSliderProps {
   onSettled?: () => void;
 }
 
-/** Where a step sits on the track, 0 to 100. Steps are evenly spaced. */
-function position(index: number, count: number): number {
-  return count > 1 ? (index / (count - 1)) * 100 : 0;
-}
+/** The slider itself runs from 0 to this; the steps sit at their own places in it. */
+const SCALE = 1000;
 
-/** Shaded stretches of the track, from halfway to the neighboring step. */
-function shadedZones(steps: readonly SliderStep[]): { left: number; width: number }[] {
-  const half = 50 / Math.max(steps.length - 1, 1);
+/** Shaded stretches of the track in percent, from halfway to the neighboring step. */
+function shadedZones(steps: readonly SliderStep[], positions: readonly number[]) {
+  const at = (i: number) => positions[Math.min(Math.max(i, 0), positions.length - 1)] ?? 0;
   return steps.flatMap((step, i) => {
     if (step.inTestedRange) return [];
-    const from = Math.max(0, position(i, steps.length) - half);
-    const to = Math.min(100, position(i, steps.length) + half);
-    return [{ left: from, width: to - from }];
+    const from = (at(i - 1) + at(i)) / 2;
+    const to = (at(i) + at(i + 1)) / 2;
+    return [{ left: from * 100, width: (to - from) * 100 }];
   });
 }
 
-// A slider that stops only at the levels in the data. It works by dragging, by
+/** The step a key leads to, or null for keys that don't move a slider. */
+function stepForKey(key: string, index: number, last: number): number | null {
+  if (key === 'Home') return 0;
+  if (key === 'End') return last;
+  if (['ArrowRight', 'ArrowUp', 'PageUp'].includes(key)) return Math.min(index + 1, last);
+  if (['ArrowLeft', 'ArrowDown', 'PageDown'].includes(key)) return Math.max(index - 1, 0);
+  return null;
+}
+
+// A slider that stops only at the levels in the data, spaced by their size. It works by dragging, by
 // tapping a step, with the arrow keys, and with the − and + buttons.
 export function SteppedSlider(props: SteppedSliderProps) {
   const { label, outsideText, steps, value, onChange, onSettled } = props;
@@ -48,6 +56,8 @@ export function SteppedSlider(props: SteppedSliderProps) {
   const index = steps.findIndex((s) => s.value === value);
   const current = steps[index];
   if (!current) throw new Error(`${label}: ${value} is not one of the slider's levels`);
+
+  const positions = stepPositions(steps.map((s) => s.value));
 
   const moveTo = (i: number) => {
     const step = steps[i];
@@ -73,11 +83,18 @@ export function SteppedSlider(props: SteppedSliderProps) {
       <Slider.Root
         className={styles.root}
         min={0}
-        max={steps.length - 1}
+        max={SCALE}
         step={1}
         thumbAlignment="center"
-        value={[index]}
-        onValueChange={([i]) => i !== undefined && moveTo(i)}
+        value={[(positions[index] ?? 0) * SCALE]}
+        onValueChange={([at]) => at !== undefined && moveTo(nearestStep(positions, at / SCALE))}
+        // The built-in keys would move one thousandth at a time.
+        onKeyDown={(event) => {
+          const next = stepForKey(event.key, index, steps.length - 1);
+          if (next === null) return;
+          event.preventDefault();
+          pressTo(next);
+        }}
         // A finger that lands on the slider but then scrolls the page makes the
         // browser cancel the touch. Undo the change, so scrolling never moves a slider.
         onPointerDownCapture={() => {
@@ -91,13 +108,10 @@ export function SteppedSlider(props: SteppedSliderProps) {
         onValueCommit={() => {
           if (!cancelled.current) onSettled?.();
         }}
-        onKeyDownCapture={() => {
-          cancelled.current = false;
-        }}
       >
         <Slider.Track className={styles.track}>
           <span className={styles.marks} aria-hidden="true">
-            {shadedZones(steps).map((zone) => (
+            {shadedZones(steps, positions).map((zone) => (
               <span
                 key={zone.left}
                 className={styles.shaded}
@@ -108,12 +122,19 @@ export function SteppedSlider(props: SteppedSliderProps) {
               <span
                 key={step.value}
                 className={styles.tick}
-                style={{ left: `${position(i, steps.length)}%` }}
+                style={{ left: `${(positions[i] ?? 0) * 100}%` }}
               />
             ))}
           </span>
         </Slider.Track>
-        <Slider.Thumb className={styles.thumb} aria-label={label} aria-valuetext={current.spoken} />
+        <Slider.Thumb
+          className={styles.thumb}
+          aria-label={label}
+          aria-valuemin={steps[0]?.value}
+          aria-valuemax={steps.at(-1)?.value}
+          aria-valuenow={value}
+          aria-valuetext={current.spoken}
+        />
       </Slider.Root>
       <div className={styles.buttons}>
         <button

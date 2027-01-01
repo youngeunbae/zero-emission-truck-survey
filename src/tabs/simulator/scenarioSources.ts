@@ -1,4 +1,4 @@
-// The "Scenario Settings and Sources" table: what each preset assumes and where the
+// The "Scenario settings and sources" table: what each preset assumes and where the
 // value comes from. Everything is read from simulator.json.
 import { attributeLevels } from '../../data/selectors.ts';
 import { TRUCK_IDS, type Simulator, type TruckId } from '../../data/types.ts';
