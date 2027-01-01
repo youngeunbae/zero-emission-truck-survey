@@ -123,12 +123,6 @@
   white-space: nowrap;
 }
 
-@media (max-width: 30rem) {
-  .table :is(th, td) {
-    padding-inline: var(--space-1);
-  }
-}
-
 /* A fixed width, so the numbers line up with and without markers. */
 .marker {
   display: inline-block;
@@ -136,8 +130,23 @@
   text-align: left;
 }
 
-/* Very narrow screens: markers go under the number, so they are never cut off. */
-@media (max-width: 22rem) {
+/* Phones: column widths are fixed and markers go under the number, so the table fits
+   whatever font the device has and no marker is cut off. */
+@media (max-width: 30rem) {
+  .table {
+    table-layout: fixed;
+    font-size: 0.8125rem;
+  }
+
+  .table :is(th, td) {
+    padding-inline: 2px;
+  }
+
+  .table th:first-child {
+    width: 27%;
+    overflow-wrap: anywhere;
+  }
+
   .marker {
     display: block;
     width: auto;

@@ -412,7 +412,11 @@ test('no sideways scrolling at 320 px, with every section open', async ({ page }
   await page.getByRole('button', { name: 'Show the math' }).click();
   const hidden = await page
     .getByRole('region', { name: 'Joint Model Parameters' })
-    .evaluate((table) => table.scrollWidth - table.clientWidth);
+    .evaluate((table) =>
+      Math.max(
+        ...[table, ...table.querySelectorAll('th, td')].map((e) => e.scrollWidth - e.clientWidth),
+      ),
+    );
   expect(hidden).toBeLessThanOrEqual(0);
 });
 
