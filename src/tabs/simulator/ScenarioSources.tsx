@@ -20,7 +20,7 @@ function SourceTable({ simulator }: { simulator: Simulator }) {
   const { trucks, sources } = scenarioSourceTable(simulator);
   return (
     <>
-      <h4>{text.title}</h4>
+      <h4>{text.heading}</h4>
       <p>{text.note}</p>
       {/* Focusable, so the keyboard can scroll it sideways on narrow screens. */}
       <div className={styles.scroll} role="region" aria-label={text.title} tabIndex={0}>

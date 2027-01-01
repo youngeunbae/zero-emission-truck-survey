@@ -23,7 +23,8 @@ export const simulatorContent = {
   /** Downloaded images only. */
   image: {
     source: 'Source: Bae et al. (2025), Choice Experiment paper.',
-    sample: (n: number) => `Based on ${n} fleets that did the truck-choice tasks.`,
+    sample: (n: number) =>
+      `Based on a 2023–2024 survey in which ${n} drayage fleet operators of Class 8 heavy-duty trucks participated in the choice experiment, generating 648 choice observations.`,
     chargingTime: (time: string, charger: string) =>
       `${time.charAt(0).toUpperCase()}${time.slice(1)} (${charger} charger)`,
     notInSurvey: (mark: string) => `${mark} Not included in survey`,
@@ -93,7 +94,7 @@ export const simulatorContent = {
     attributeColumn: 'Attribute',
     onsiteInfo: {
       lead: 'The following information was provided to fleet operators in the survey:',
-      text: 'The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on a scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:',
+      text: 'The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on the scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:',
       costs: [
         {
           truck: 'Battery-electric trucks:',
@@ -202,11 +203,11 @@ export const simulatorContent = {
       },
       {
         lead: 'Model assumptions:',
-        text: 'The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and company-size effects included in the model.',
+        text: 'The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and organization-size effects included in the model.',
       },
       {
         lead: 'Extrapolation and statistical uncertainty:',
-        text: 'Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak Evidence."',
+        text: 'Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak evidence."',
       },
     ],
     more: {
@@ -218,6 +219,7 @@ export const simulatorContent = {
 
   sources: {
     title: 'Scenario settings and sources',
+    heading: 'Scenario Settings and Sources',
     note: 'Numbers in brackets refer to the sources below the table.',
     assumption: 'Scenario assumption',
     listHeading: 'Sources',

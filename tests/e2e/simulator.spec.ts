@@ -271,6 +271,7 @@ test('scenario sources: every preset value with its references', async ({ page }
   await open(page);
   await page.getByRole('button', { name: /^Scenario settings and sources/ }).click();
   const note = page.getByRole('dialog');
+  await expect(note.getByRole('heading').first()).toHaveText('Scenario Settings and Sources');
   await expect(note.getByRole('columnheader').nth(1)).toHaveText("Today's Market");
   await expect(note.getByRole('row', { name: /^Purchase price 150%/ })).toBeVisible();
   await expect(note.getByText('(Scenario assumption)')).toHaveCount(3);

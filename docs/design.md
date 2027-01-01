@@ -133,7 +133,7 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 - **On-site station costs ⓘ:**
   > "The following information was provided to fleet operators in the survey:
   >
-  > The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on a scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:
+  > The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on the scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:
   >
   > - **Battery-electric trucks:**
   >   - $80,000 per 50 kW charger
@@ -161,9 +161,9 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 
 **ⓘ "Limitations and interpretation"** (below that text; full text in Appendix A, ending with a link to the Choice Experiment paper).
 
-**ⓘ "Scenario settings and sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption". Line above the table: "Numbers in brackets refer to the sources below the table."
+**ⓘ "Scenario settings and sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption". Title inside the ⓘ: "Scenario Settings and Sources". Line above the table: "Numbers in brackets refer to the sources below the table."
 
-**Downloaded images**, top to bottom: title and result bar; a "Fleet Profile" box with the answers (no revenue for large fleets); a "Scenario Settings: [scenario]" box with the attribute table for the trucks in that bar, where "*" marks levels "Not included in survey"; the text under the results; "Source: Bae et al. (2025), Choice Experiment paper. Based on 54 fleets that did the truck-choice tasks."
+**Downloaded images**, top to bottom: title and result bar; a "Fleet Profile" box with the answers (no revenue for large fleets); a "Scenario Settings: [scenario]" box with the attribute table for the trucks in that bar, where "*" marks levels "Not included in survey"; the text under the results; "Source: Bae et al. (2025), Choice Experiment paper. Based on a 2023–2024 survey in which 54 drayage fleet operators of Class 8 heavy-duty trucks participated in the choice experiment, generating 648 choice observations."
 
 **"Show the math" drawer**
 
@@ -337,8 +337,8 @@ Build both options behind a small "Chart style" toggle, defaulting to the recomm
 > - **Hypothetical choices:** The stated choices involved no monetary or other real-world consequences, and the model constants were not calibrated to actual purchases. Therefore, predicted choice probabilities should not be interpreted as vehicle sales, market shares, or other real-world outcomes.
 > - **Survey sample:** The model is estimated from 648 choices made by 54 drayage trucking companies surveyed in 2023–2024. Results may differ for other fleet populations or under different market and policy conditions.
 > - **Other factors influencing the ZEV transition:** The overall transition to zero-emission vehicles (ZEVs) in the trucking sector depends on more than truck preferences. Other important factors include fleet size decisions, vehicle replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.
-> - **Model assumptions:** The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and company-size effects included in the model.
-> - **Extrapolation and statistical uncertainty:** Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak Evidence."
+> - **Model assumptions:** The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and organization-size effects included in the model.
+> - **Extrapolation and statistical uncertainty:** Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak evidence."
 > - **Further information:** For additional details, see the Choice Experiment paper and the dissertation, Alternative Fuel Adoption Behavior of Heavy-duty Vehicle Fleets (https://escholarship.org/uc/item/8837p750)."
 
 ## Appendix B. Classical vs robust t
