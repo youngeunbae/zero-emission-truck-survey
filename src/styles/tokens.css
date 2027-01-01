@@ -17,6 +17,18 @@
   --color-accent: #1a5fb4;
   --color-focus: #1a5fb4;
 
+  /* Shaded slider zone (levels that were not in the survey) */
+  --color-zone: #8794ad;
+
+  /* Simulator: input areas are grey, results are white. Navy for what is selected:
+     darker than the battery-electric blue, so the two aren't confused. */
+  --color-input-area: #eff1f3;
+  --color-text-soft: #3f454b;
+  --color-selected: #1f3a68;
+  --color-selected-text: #ffffff;
+  --color-selected-ring: #1f3a68;
+  --color-hover: #e4ebf6;
+
   /* Truck types (never used in the same chart as fleet-size colors) */
   --color-truck-bet: #257de0;
   --color-truck-hfcet: #00b894;
@@ -34,6 +46,7 @@
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
+  --text-results-heading: 1.5rem;
   --text-2xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
   --line-height: 1.5;
 
@@ -67,6 +80,13 @@
     --color-link: #8cc2ff;
     --color-accent: #8cc2ff;
     --color-focus: #8cc2ff;
+    --color-zone: #68768f;
+    --color-input-area: #1d2024;
+    --color-text-soft: #c9ced4;
+    --color-selected: #526896;
+    --color-selected-text: #ffffff;
+    --color-selected-ring: #b9cbee;
+    --color-hover: #252f3e;
     --color-truck-bet: #338ced;
     --color-truck-hfcet: #00a888;
     --color-truck-cngt: #d28e05;
@@ -87,6 +107,13 @@
   --color-link: #8cc2ff;
   --color-accent: #8cc2ff;
   --color-focus: #8cc2ff;
+  --color-zone: #68768f;
+  --color-input-area: #1d2024;
+  --color-text-soft: #c9ced4;
+  --color-selected: #526896;
+  --color-selected-text: #ffffff;
+  --color-selected-ring: #b9cbee;
+  --color-hover: #252f3e;
   --color-truck-bet: #338ced;
   --color-truck-hfcet: #00a888;
   --color-truck-cngt: #d28e05;

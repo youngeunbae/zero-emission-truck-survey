@@ -1,0 +1,36 @@
+.charger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.select {
+  min-height: var(--target-min);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.duration {
+  /* ::first-letter needs a block. */
+  display: inline-block;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+/* "about 2 hr" starts a line here. */
+.duration::first-letter {
+  text-transform: uppercase;
+}

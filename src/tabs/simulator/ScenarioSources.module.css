@@ -1,0 +1,33 @@
+.scroll {
+  overflow-x: auto;
+  margin-bottom: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+}
+
+.table :is(th, td) {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.table :is(thead th, th[scope='rowgroup']) {
+  font-weight: 700;
+}
+
+.table th[scope='rowgroup'] {
+  background: var(--color-input-area);
+}
+
+.list {
+  overflow-wrap: anywhere;
+}

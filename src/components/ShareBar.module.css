@@ -1,0 +1,73 @@
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+/* Widths come from each item's share (flex-grow). */
+.segment {
+  /* Outline: the lighter truck colors alone are under 3:1 against white. */
+  box-shadow: inset 0 0 0 1px var(--color-control-border);
+  flex: 0 1 0;
+  min-width: 2px;
+  transition: flex-grow 150ms ease-out;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labels li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: center;
+}
+
+.swatch {
+  box-shadow: inset 0 0 0 1px var(--color-control-border);
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.percent {
+  grid-column: 2;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.compact .bar {
+  height: 0.625rem;
+  border-radius: 4px;
+}
+
+.compact .labels {
+  gap: 0 0.625rem;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.compact .labels li {
+  display: inline-flex;
+  column-gap: var(--space-1);
+}
+
+.compact .swatch {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.compact .percent {
+  font-size: inherit;
+}

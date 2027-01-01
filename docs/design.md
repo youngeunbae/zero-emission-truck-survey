@@ -67,79 +67,109 @@ Notes:
 
 ## 3. Choice simulator tab
 
-**Title and framing**
+**Title:** "Truck Choice Simulator"
 
-- Title: "Truck choice simulator"
-- Subtitle: "See how truck prices, running costs, driving range and charging or refueling access could change which trucks fleets choose."
-- Source line: "Source: Bae et al. (2025), Choice Experiment paper."
+**Intro text** (Yune, 2026-12-31; fills the width of the page; 54 is read from `sample_sizes.json`)
 
-**How-to text** (one line under the subtitle): "Choose a fleet profile and a scenario, or move the sliders. The results update as you go."
+> This choice simulator is based on a 2023–2024 survey in which 54 drayage fleet operators of Class 8 heavy-duty trucks participated in the choice experiment, generating 648 choice observations.
+>
+> Explore how truck prices, operating costs, driving ranges, and infrastructure availability may influence fleet operators' truck choices. You can compare results across different scenarios under two conditions: _free choice_ and _zero-emission truck requirement_.
+>
+> To get started, select a fleet profile and configure your scenario. The results will update automatically as you make changes.
+>
+> Source: Bae et al. (2025). _Choice Experiment Survey of Drayage Fleet Operator Preferences for Zero-Emission Trucks._ 104th Annual Meeting of the Transportation Research Board. (Choice Experiment Paper, linked to https://escholarship.org/uc/item/2sf928j3)
 
-**Default view:** Today's market, for a small fleet with revenue under $15M that runs diesel trucks only and no zero-emission trucks.
+**Default view:** Today's Market, for a small fleet with revenue under $15M that runs no natural gas, battery-electric or hydrogen trucks.
 
-**Layout**
+**Layout.** Light grey areas are inputs and the white area is the output. The output has a slightly larger heading.
 
 ```
-[Fleet profile]
-[Scenario buttons: Today's market | Enhanced policy support | Next-generation ZEVs]   (shows "Custom" after any slider change)
-[Attribute grid: rows = attributes; columns = Battery-electric | Hydrogen | (CNG) | Diesel]
-[Free choice]                    [If a zero-emission truck were required]
-[Scenario comparison: the three scenarios side by side for the current fleet profile (always on)]
+[Fleet Profile]                   light grey
+[Scenario Settings]               light grey
+  Today's Market | Enhanced Policy Support | Next-Generation ZEVs | Custom (i)
+  Attribute table: rows = attributes; columns = Battery-electric | Hydrogen | (CNG) | Diesel
+                                    legend: Included in survey | Not included in survey (i)
+[Estimated Choice Probabilities]  white
+  Free choice                     | If a zero-emission truck were required
+  Text under the results, Limitations and interpretation (i), Scenario settings and sources (i)
 ```
 
-**Scenario sources.** An ⓘ next to the scenario buttons, titled "Where these values come from", lists each scenario value with its source (from `simulator.json`). Values without a source show "Scenario assumption".
+Selected buttons and the slider handles are dark navy, with white text on the buttons; hovered buttons are a very light navy. The "Not included in survey" zone is a muted slate blue. Neither is used for a truck. In the dark theme both are lighter, so they stand out from the dark background.
 
-**Fleet profile** (labels as shown on screen)
+**Fleet Profile** (each item has an ⓘ)
 
-- "Fleet size": Small (20 trucks or fewer) / Large (more than 20)
-- "Annual revenue": Under $15M / $15M or more. Shown only when a small fleet is selected. Company size is derived, not chosen: a small company runs 20 trucks or fewer **and** earns under $15M; every other fleet counts as large. ⓘ: "Company size is set from your answers. A small company runs 20 trucks or fewer and earns under $15 million a year. Every other fleet counts as a large company. Company size changes how much a nearby off-site station matters."
-- "Fuels the fleet uses now": Diesel only / Diesel and natural gas. **The CNG column appears in the grid and in the free-choice results only when "Diesel and natural gas" is selected.** Why CNG: in the choice experiment, compressed natural gas was the natural gas option shown to natural gas adopters (CNG or LNG), because the 2018–2019 interviews found that these fleets tended to continue with CNG only. ⓘ next to the CNG column: "In the survey, fleets that already ran natural gas trucks (compressed or liquefied) were offered a compressed natural gas (CNG) truck."
-- "Already runs battery-electric trucks?" Yes / No
-- "Already runs hydrogen trucks?" Yes / No
+- "Fleet size": Small (20 trucks or fewer) / Large (more than 20). ⓘ: "In this study, small fleets are defined as those operating 20 or fewer trucks, while large fleets operate more than 20 trucks. This classification follows the definition used by the California Air Resources Board. Source: California Air Resources Board. (2022). _Innovative Small E-Fleet Set-Aside, Appendix F to the FY 2021–22 Implementation Manual._"
+- "Annual revenue": Under $15M / $15M or more. Shown only when a small fleet is selected, because a large fleet is always a large organization. ⓘ: "Annual revenue is used to classify the company's organizational size, an important factor in this choice simulator. A company is classified as a small organization if its fleet operates 20 or fewer trucks and its annual revenue is under $15 million. All other companies are classified as large organizations."
+- "Currently operating natural gas trucks?" Yes / No. "Yes" means a natural gas fleet in the model, "No" a fleet without natural gas. **The CNG column appears in the table and in the free-choice results only with "Yes".** Why CNG: in the choice experiment, compressed natural gas was the natural gas option shown to natural gas adopters (CNG or LNG), because the 2018–2019 interviews found that these fleets tended to continue with CNG only. ⓘ: "Select "Yes" if your fleet currently operates one or more Class 8 natural gas trucks, including compressed natural gas or liquefied natural gas trucks."
+- "Currently operating battery-electric trucks?" Yes / No. ⓘ: "Select "Yes" if your fleet currently operates one or more Class 8 battery-electric trucks."
+- "Currently operating hydrogen fuel cell electric trucks?" Yes / No. ⓘ: "Select "Yes" if your fleet currently operates one or more Class 8 hydrogen fuel cell electric trucks."
 
-**Attribute grid** (levels from `simulator.json`; labels as shown on screen)
+**Scenario buttons**
 
-| Row label                                                           | Battery-electric                  | Hydrogen          | CNG                                        | Diesel         |
-| ------------------------------------------------------------------- | --------------------------------- | ----------------- | ------------------------------------------ | -------------- |
-| "Purchase price (compared with diesel, after incentives)"           | slider 50–200%                    | slider 50–200%    | slider 80–130%                             | 100% (fixed)   |
-| "Fuel and maintenance cost (compared with diesel)"                  | slider 50–100%                    | slider 80–400%    | slider 70–100%                             | 100% (fixed)   |
-| "Driving range on a full charge or tank"                            | slider 150–500 mi                 | slider 300–700 mi | 700 mi (fixed)                             | 700 mi (fixed) |
-| "Off-site charging or fueling station within 20 minutes"            | Yes / No                          | Yes / No          | Yes (fixed)                                | Yes (fixed)    |
-| "Share of on-site station cost the fleet pays (after incentives)" ⓘ | slider 20–100%                    | slider 20–100%    | —                                          | —              |
-| "Emissions (compared with diesel)"                                  | 0% (fixed)                        | 0% (fixed)        | 25% (fixed)                                | 100% (fixed)   |
-| "Charging or refueling time"                                        | calculated from range and charger | 10 min (fixed)    | 10 min fast-fill, 5–9 hr slow-fill (fixed) | 5 min (fixed)  |
-
-- Fixed values show as grey text.
-- **On-site station cost ⓘ:**
-  > "Fleets saw this note in the survey:
+- Four buttons, always shown. "Custom" is selected when the visitor presses it (levels stay as they are) or changes a level. While it is selected, "_Adjust the attribute levels below._" shows under it in grey.
+- ⓘ next to "Custom":
+  > "Each preset scenario represents a different set of market and policy conditions:
   >
-  > The total costs for constructing the infrastructure include both the purchase and installation of fueling/charging equipment. Such construction costs vary depending on a scale of the facilities (e.g., the number of chargers or filling hoses). Approximate average costs are as follows:
+  > - Today's Market: Reflects California market conditions as of late 2026.
+  > - Enhanced Policy Support: Assumes stronger financial incentives for trucks, fuels, and supporting infrastructure.
+  > - Next-Generation ZEVs: Assumes advances in zero-emission vehicle (ZEV) technologies by the 2030s, including lower truck prices, longer driving ranges, and lower fuel costs. It also assumes expanded fueling infrastructure, the growth of fueling-as-a-service networks, and gradually reduced financial incentives.
   >
-  > - For BETs: 1) $80,000 per 50 kW charger; 2) $160,000 per 150 kW charger; 3) $250,000 per 350 kW charger; and 4) $480,000 per 1 MW charger.
-  > - For HFCETs: $2M for a fast-fill station."
-- **Two slider zones.** Clear = levels tested in the survey; shaded = "Outside tested range". A small legend above the grid shows both zones, with an ⓘ next to it: "Clear parts of each slider show the levels fleets saw in the survey. Results in the shaded parts are less certain."
-- **Battery-electric charging time** recalculates from range, with a charger selector: "Charger: 50 / 150 / 350 / 1,000 kW". Example readout: "200 miles · about 2 hr 30 min on a 150 kW charger".
+  > Each scenario is based on relevant references and assumptions. For more details, see the additional explanations at the bottom of this webpage or refer to the Choice Experiment paper."
+
+**Attribute table** (first column heading: "Attribute"; levels from `simulator.json`; labels as shown on screen)
+
+| Row label                                                               | Battery-electric                  | Hydrogen          | CNG                                        | Diesel         |
+| ----------------------------------------------------------------------- | --------------------------------- | ----------------- | ------------------------------------------ | -------------- |
+| "Purchase price (compared with diesel, after incentives)"               | slider 50–200%                    | slider 50–200%    | slider 80–130%                             | 100% (fixed)   |
+| "Fuel and maintenance costs (compared with diesel)"                     | slider 50–100%                    | slider 80–400%    | slider 70–100%                             | 100% (fixed)   |
+| "Driving range (on a full charge or tank)"                              | slider 150–500 mi                 | slider 300–700 mi | 700 mi (fixed)                             | 700 mi (fixed) |
+| "Off-site charging or fueling station within 20 minutes"                | Yes / No                          | Yes / No          | Yes (fixed)                                | Yes (fixed)    |
+| "Share of on-site station costs paid by the fleet (after incentives)" ⓘ | slider 20–100%                    | slider 20–100%    | —                                          | —              |
+| "Emissions (compared with diesel)"                                      | 0% (fixed)                        | 0% (fixed)        | 25% (fixed)                                | 100% (fixed)   |
+| "Charging or refueling time"                                            | calculated from range and charger | 10 min (fixed)    | 10 min fast-fill, 5–9 hr slow-fill (fixed) | 5 min (fixed)  |
+
+- Fixed values show as bold grey text.
+- Each slider has its lowest and highest level above its two ends, and smaller − and + buttons below them. Steps are spaced by the size of their values. Steps that would be closer than 6% of the slider are set 6% apart, so that they can be told apart and tapped; this affects only hydrogen fuel and maintenance costs (80% to 150%).
+- **On-site station costs ⓘ:**
+  > "The following information was provided to fleet operators in the survey:
+  >
+  > The total costs for constructing the infrastructure include both the purchase and installation of charging or fueling equipment. Costs vary depending on the scale of the facilities, such as the number and power rating of chargers or the number of filling hoses. Approximate average construction costs used in the survey were:
+  >
+  > - **Battery-electric trucks:**
+  >   - $80,000 per 50 kW charger
+  >   - $160,000 per 150 kW charger
+  >   - $250,000 per 350 kW charger
+  >   - $480,000 per 1 MW charger
+  > - **Hydrogen fuel cell electric trucks:**
+  >   - $2 million per fast-fill hydrogen fueling station"
+- **Two slider zones.** White = "Included in survey"; solid slate blue = "Not included in survey". The legend sits at the bottom right of the section, with an ⓘ: "The shaded area represents attribute levels that were not included in the original survey experiment. Results for these levels are exploratory and may be less reliable than those evaluated in the survey."
+- **Battery-electric charging time** recalculates from range, with a charger selector: "Charger: 50 / 150 / 350 / 1,000 kW". Example readout: "About 2 hr 30 min", in grey, with an "Estimated" tag. ⓘ: "Larger batteries generally require more time to charge, while higher charging rates can reduce charging time. Based on the selected driving range and charger rate, using assumptions about battery capacity, charging time is estimated. See the Choice Experiment paper for further details."
 - **Significance markers.** Controls tied to terms with robust p > 0.05 get a small "Weak evidence" tag and ⓘ (Appendix B). For example:
-  - Hydrogen on-site station cost: "In the survey data, this setting has no clear effect on choices."
-  - Off-site station: "This mattered mainly for small companies, and even there the evidence is weak."
-  - Fuel and maintenance cost: "In the survey data, the effect of this setting is not statistically clear for either small or large fleets (p = 0.26 and 0.14), though the evidence is somewhat stronger for large fleets." The p-values are the robust ones, read from `robust_p`.
+  - Hydrogen on-site station costs: "The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks."
+  - Off-site station: "The survey results suggest that access to an off-site charging or fueling station within 20 minutes may influence truck choices mainly among small organizations. However, the statistical evidence for this effect is weak."
+  - Fuel and maintenance costs: "The survey results do not provide strong statistical evidence that this attribute influences truck choices for either small or large fleets (p = 0.26 and 0.14, respectively) though the evidence is somewhat stronger for large fleets." The p-values are the robust ones, read from `robust_p`.
 
-**Results: two equal panels, free choice first**
+**Results: section "Estimated Choice Probabilities", two equal panels, free choice first.** Data tables have the columns "Truck" and "Choice Probability". Image files are named `truck-choice-probability-free.png` and `truck-choice-probability-required.png`.
 
-1. **Free choice.** Title for diesel-only fleets: "Free choice: zero-emission or diesel". Title for fleets that run diesel and natural gas: "Free choice: zero-emission, diesel or CNG". One 100% bar (battery-electric / hydrogen / diesel / CNG), with large % labels. Percentages are whole numbers that add up to exactly 100%; shares under 1% show as "<1%".
+1. **Free choice.** Title for diesel-only fleets: "Free choice: zero-emission or diesel". Title for fleets that run diesel and natural gas: "Free choice: zero-emission, diesel or CNG". One 100% bar (battery-electric / hydrogen / CNG / diesel), with large % labels. Percentages are whole numbers that add up to exactly 100%; shares under 1% show as "<1%".
 2. **"If a zero-emission truck were required"**: one 100% bar (battery-electric / hydrogen), the same size as the first. Note under it:
    > "This shows which zero-emission truck fleets would pick if they had to buy one. In reality, if zero-emission trucks were not yet competitive on price or technology, many fleets might respond in other ways, such as delaying truck purchases as long as possible. See the Policy & technologies tab for how fleets planned to respond to the 2024 mandate."
-3. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
+3. **Quick Results:** a small white panel with rounded corners and a compact copy of both bars, titled "Free choice" and "If a zero-emission truck were required". It floats at the bottom of the screen while the visitor changes settings, and goes away when the first full result bar is on screen. "View full results ↓" jumps to them. Not on very short screens (a phone on its side).
+4. **Scenario comparison (always on):** small multiples of the three scenarios for the current fleet profile, so the change from today to policy support to next-generation trucks is visible at a glance.
 
-**Caption under the results:** "Shows how likely fleets like those in the survey would be to choose each truck under the conditions you set. Useful for comparing scenarios, not for predicting future sales."
+**Text under the results** (slightly smaller than body text): "The results show the estimated likelihood that fleet operators similar to those surveyed would choose each truck under the specified conditions. They are useful for comparing scenarios and understanding how different factors may influence truck choices, but should not be interpreted as predictions of actual future sales or market shares."
 
-**ⓘ "Limitations and interpretation"** (next to the results; full text in Appendix A, ending with a link to the Choice Experiment paper). The caption above stays as the one-line plain summary.
+**ⓘ "Limitations and interpretation"** (below that text; full text in Appendix A, ending with a link to the Choice Experiment paper).
+
+**ⓘ "Scenario settings and sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption". Title inside the ⓘ: "Scenario Settings and Sources". Line above the table: "Numbers in brackets refer to the sources below the table."
+
+**Downloaded images**, top to bottom: title and result bar; a "Fleet Profile" box with the answers (no revenue for large fleets); a "Scenario Settings: [scenario]" box with the attribute table for the trucks in that bar, where "*" marks levels "Not included in survey"; the text under the results; "Source: Bae et al. (2025), Choice Experiment paper. Based on a 2023–2024 survey in which 54 drayage fleet operators of Class 8 heavy-duty trucks participated in the choice experiment, generating 648 choice observations."
 
 **"Show the math" drawer**
 
 - Utility functions and the joint model's parameter table, with both classical and robust t columns, and this sentence: "Robust standard errors account for each fleet answering 12 choices; significance markers use robust t." Markers in the table are therefore worked out from `robust_p`; the `stars` field holds the paper's stars, which follow classical t, and is not shown.
 - Only the joint model is shown, because it is the model the simulator uses. Under the table: "The Choice Experiment paper (Table 5) also reports separate models for the required choice and the free choice.", with a link to the paper.
-- The compare-by selector doesn't apply to this tab, because the fleet profile does that job. Where the selector normally sits, show: "Use the fleet profile above to compare fleet types."
+- The compare-by selector doesn't apply to this tab, because the fleet profile does that job.
 
 ---
 
@@ -257,13 +287,13 @@ Notes:
 
 - Don't rely on color alone: use direct labels, patterns and text values.
 - Every chart gets a takeaway title plus a plain subtitle.
-- Sliders are keyboard-operable with visible focus and text readouts, e.g. "Purchase price: 150% of diesel, inside the tested range".
+- Sliders are keyboard-operable with visible focus and text readouts, e.g. "Purchase price: 150% of diesel, included in survey".
 - A "View data table" link under each chart.
 
 **Mobile**
 
 - Tabs become a scrollable strip; KPI cards go two per row.
-- Simulator: one accordion per truck, with the two result bars sticky at the top (free choice first).
+- Simulator: one accordion per truck, with the Quick Results panel at the bottom of the screen (free choice first).
 - Use horizontal bars. Tidy trees open collapsed to the parent level.
 
 **Other touches:** "Download PNG" and "Copy citation" per section, a "From the paper" link under charts that mirror a published figure, and light and dark mode.
@@ -302,15 +332,14 @@ Build both options behind a small "Chart style" toggle, defaulting to the recomm
 
 **ⓘ text**:
 
-> "**Limitations and interpretation**
+> "**Limitations and Interpretation**
 >
-> 1. Stated choices involve no monetary or other real-world consequences, and the model's constants are not calibrated to actual purchases. Predicted choice probabilities should therefore not be interpreted as vehicle sales, market shares or other real-world outcomes.
-> 2. The model is estimated from 648 choices made by 54 drayage trucking companies surveyed in 2023–2024. Results may differ for a different sample, or for a survey period with different market and policy conditions.
-> 3. The overall zero-emission vehicle transition in the truck sector depends not only on truck choices but also on fleet size and replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.
-> 4. The multinomial logit model presented in this dashboard assumes linear effects and no taste differences between fleets beyond the fleet-size and company-size effects it includes.
-> 5. Predictions in shaded slider zones extrapolate beyond the tested attribute levels, and some estimated coefficients are not statistically significant (marked "Weak evidence").
->
-> For more on how to interpret these results, see the Choice Experiment paper."
+> - **Hypothetical choices:** The stated choices involved no monetary or other real-world consequences, and the model constants were not calibrated to actual purchases. Therefore, predicted choice probabilities should not be interpreted as vehicle sales, market shares, or other real-world outcomes.
+> - **Survey sample:** The model is estimated from 648 choices made by 54 drayage trucking companies surveyed in 2023–2024. Results may differ for other fleet populations or under different market and policy conditions.
+> - **Other factors influencing the ZEV transition:** The overall transition to zero-emission vehicles (ZEVs) in the trucking sector depends on more than truck preferences. Other important factors include fleet size decisions, vehicle replacement decisions, financing and leasing options, vehicle availability, and federal and state policies.
+> - **Model assumptions:** The multinomial logit model presented in this dashboard assumes linear effects of the attributes and does not account for differences in preferences across fleets beyond the fleet-size and organization-size effects included in the model.
+> - **Extrapolation and statistical uncertainty:** Predictions in shaded slider zones extrapolate beyond the attribute levels tested in the survey and should be interpreted with caution. In addition, some estimated coefficients are not statistically significant and are marked as "Weak evidence."
+> - **Further information:** For additional details, see the Choice Experiment paper and the dissertation, Alternative Fuel Adoption Behavior of Heavy-duty Vehicle Fleets (https://escholarship.org/uc/item/8837p750)."
 
 ## Appendix B. Classical vs robust t
 

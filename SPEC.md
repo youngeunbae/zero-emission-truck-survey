@@ -57,7 +57,7 @@ The version is a setting read from the route, not a separate app. All three shar
 | Build | **Vite** | Fast dev server, simple static build |
 | Language | **TypeScript** (strict mode) | Catches errors before the page loads; agents work well with it |
 | UI | **React** | Most widely known; best agent support |
-| Accessible controls | **Radix UI primitives** (Tabs, Slider, Dialog, Toggle Group, Tooltip) | Keyboard and screen-reader support built in; unstyled, so the look is ours |
+| Accessible controls | **Radix UI primitives** (Tabs, Slider, Popover, Dialog) | Keyboard and screen-reader support built in; unstyled, so the look is ours |
 | Charts | **Observable Plot** | Concise, good defaults for bars, dot plots, heatmaps |
 | Tidy trees, waffle, custom marks | **D3** (d3-hierarchy, d3-shape, d3-scale) | Full control where Plot doesn't reach |
 | Styling | **CSS Modules + CSS custom properties** (design tokens) | Light/dark theming from one token file; no heavy UI kit |
@@ -159,7 +159,7 @@ The simulator reproduces the joint MNL from 04a–04c exactly. All math lives in
 
 **Inputs**
 - Fleet profile: `small_fleet` (and `large_fleet = 1 − small_fleet`), annual revenue (under $15M / $15M or more), `ngv_fleet` (fuels: diesel only / diesel and natural gas), `bet_adopter`, `hfcet_adopter`.
-- **Company size is derived, not chosen.** The visitor picks fleet size and annual revenue; the simulator sets `small_org = 1` only when the fleet is small (20 trucks or fewer) **and** revenue is under $15M, otherwise `small_org = 0`, and `large_org = 1 − small_org`. The revenue control appears only for small fleets, since a large fleet is always a large company. Its ⓘ: "Company size is set from your answers. A small company runs 20 trucks or fewer and earns under $15 million a year. Every other fleet counts as a large company. Company size changes how much a nearby off-site station matters." 
+- **Company size is derived, not chosen.** The visitor picks fleet size and annual revenue; the simulator sets `small_org = 1` only when the fleet is small (20 trucks or fewer) **and** revenue is under $15M, otherwise `small_org = 0`, and `large_org = 1 − small_org`. The revenue control appears only for small fleets, since a large fleet is always a large company. Its ⓘ text is in design §3. 
 - Attribute levels per truck (from 04d, in model units): `pcost`, `ocost` (ratios to diesel), `range` (in 100 miles; 2.0 = 200 mi), `offsite_binary` (0/1), `onsite` (ratio; BET and HFCET only). Variable names follow 04d's `model_variable` column (e.g. `bet_offsite_binary`). CNGT and DT off-site are fixed at 1 and still enter their utilities.
 - Fleet fuel segment (non-NGV / NGV) is not a model variable; it selects which unforced utility set and scale parameter apply (table under Golden tests).
 - Adopter flags: in the data, all 4 HFCET adopters also run BETs. The profile still allows "hydrogen yes, battery-electric no".
@@ -200,7 +200,7 @@ b_offsite_value = b_offsite_small_org * small_org   + b_offsite_large_org * larg
 
 **Not used in v1**: 04d's `in_alternative_design_range` flag (kept for a possible "expert" view later).
 
-**Controls** (design §3): stepped sliders that snap to the 04d levels; the clear and shaded zones come from `in_tested_range`. Off-site is a Yes/No toggle. Fixed values are grey text. Preset buttons set every level from 04e (including CNGT levels, even while the natural gas column is hidden); any manual change shows "Custom", and re-clicking a preset restores it. The scenario comparison calls the same model functions as the main panels. "What moves the needle" (how much each share changes when one setting moves one step) is not part of Milestone 4; Yune decides after using the simulator (2026-12-26).
+**Controls** (design §3): stepped sliders that snap to the 04d levels, spaced by their values (design §3); the clear and shaded zones come from `in_tested_range`. Off-site is a Yes/No toggle. Fixed values are grey text. Preset buttons set every level from 04e (including CNGT levels, even while the natural gas column is hidden); any manual change selects "Custom", and re-clicking a preset restores it. Pressing "Custom" itself changes no level. The scenario comparison calls the same model functions as the main panels. "What moves the needle" (how much each share changes when one setting moves one step) is not part of Milestone 4; Yune decides after using the simulator (2026-12-26).
 
 **Golden tests (the correctness check).** `r/golden_probabilities.R` computes probabilities in R for a grid of cases and writes `tests/golden/simulator_cases.json`: every preset and every single-control change × every fleet profile (see Coverage below). Fleet profiles: 3 size/revenue combinations (small fleet under $15M, small fleet $15M+, large fleet) × 2 fleet fuel segments × BET adopter yes/no × HFCET adopter yes/no. The fuel segment decides the choice sets, as in the experiment design:
 
@@ -239,7 +239,7 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 - Compare-by does not apply to the summary; each card shows its own n.
 - **KPI cards** are defined in one config file (`src/glance/kpiCards.ts`: id, value source, label, subtitle, n, target tab, order), so adding, removing or reordering cards is a config edit. Layout adapts to the count: desktop up to 4 per row, tablet 2–3 per row, phone 2 per row with the first 4 shown and "Show all" for the rest. Clicking a card folds the summary and opens its tab.
 - Under each tab title: source line and section n badge ("Based on 53 fleets still considering zero-emission trucks").
-- Compare-by control (top right on desktop, sticky bar on mobile). Hidden on the simulator, where it shows the line from design §3 instead.
+- Compare-by control (top right on desktop, sticky bar on mobile). Hidden on the simulator, where the fleet profile does that job.
 - Footer: © 2026 Youngeun Bae; visualizations CC BY 4.0; code MIT; how to cite; version switcher.
 
 **Every chart is wrapped in `ChartFrame`**, which provides: takeaway title, plain subtitle, n and footnotes, "View data table" (an accessible HTML table of the same numbers), "Download PNG", optional "Chart style" toggle, optional "From the paper" link, and tooltips in the form "43% (30 of 70)".
@@ -247,7 +247,7 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 | Tab | Content | Design ref |
 |---|---|---|
 | Fleet overview | Fleet size, fuels used, operation type and revenue, "Who answered what" funnel; ⓘ definitions | §2 |
-| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars (sticky on mobile); scenario comparison small multiples; "Where these values come from" ⓘ; "Limitations and interpretation" ⓘ; "Show the math" drawer with utilities, the joint model's parameter table (classical and robust t) and a link to the paper for the other Table 5 models | §3, App. A–B |
+| Choice simulator | Fleet profile; preset buttons; attribute grid (accordion per truck on mobile); free choice and required-ZEV result bars, with a "Quick Results" copy that stays in view until the full results do; scenario comparison small multiples; "Limitations and interpretation" ⓘ; "Scenario settings and sources" ⓘ; "Show the math" drawer with utilities, the joint model's parameter table (classical and robust t) and a link to the paper for the other Table 5 models | §3, App. A–B |
 | Policy & technologies | Repeal banner; awareness (stacked bar / waffle); planned response with bracket; policy themes (grouped bars / tidy tree); knowledge (diverging / stacked); BET vs HFCET ratings (dumbbell / hexagon) with item drill-down; barrier themes | §4, §10, §11 |
 | Charging behavior | Charging location with "Break down by"; station access (with "Too few to show"); acceptable charging time with reference line; time-of-day heatmap | §5 |
 | About | Purpose, how the study was done, who answered, policy note, model description, publications, how to cite, license and disclaimer | §8 |
@@ -272,12 +272,12 @@ Wording, chart titles, ⓘ text and captions: take them verbatim from `docs/desi
 
 ## 9. Accessibility (target: WCAG 2.2 AA)
 
-- All controls work with keyboard only, with a visible focus ring. Slider readouts are text ("Purchase price: 150% of diesel, inside the tested range") and announced by screen readers.
+- All controls work with keyboard only, with a visible focus ring. Slider readouts are text ("Purchase price: 150% of diesel, included in survey") and announced by screen readers.
 - Tidy-tree nodes are focusable and navigable with arrow keys; each tree has a data-table alternative.
 - Every chart has a text title, a summary, and the "View data table" alternative.
 - Respects `prefers-reduced-motion` and `prefers-color-scheme`.
 - Playwright + axe runs on every tab in both themes and fails CI on any serious or critical issue.
-- WCAG 2.2 points that matter most here: focus never hidden behind the sticky tab strip or result bars; sliders usable without dragging (keys, tap a step, − / +); targets ≥ 44 px (stricter than the 24 px minimum); content reflows without horizontal scrolling at 320 px and 200% zoom; tooltips dismissible with Esc; simulator result changes announced politely to screen readers.
+- WCAG 2.2 points that matter most here: focus never hidden behind the sticky tab strip or result bars; sliders usable without dragging (keys, tap a step, − / +; the − / + buttons are drawn at 34 px with a 44 px tap area); targets ≥ 44 px (stricter than the 24 px minimum); content reflows without horizontal scrolling at 320 px and 200% zoom; tooltips dismissible with Esc; simulator result changes announced politely to screen readers.
 
 ## 10. Performance and compatibility
 

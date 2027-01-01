@@ -76,3 +76,15 @@ export function formatDuration(minutes: number): string {
   if (hours === 0) return `about ${rest} min`;
   return rest === 0 ? `about ${hours} hr` : `about ${hours} hr ${rest} min`;
 }
+
+/** p-values with two decimals, e.g. 0.2619 -> "0.26"; very small ones as "<0.01". */
+export function formatPValue(p: number): string {
+  if (!Number.isFinite(p) || p < 0 || p > 1) throw new RangeError(`Not a valid p-value: ${p}`);
+  return p < 0.01 ? '<0.01' : p.toFixed(2);
+}
+
+/** Charger power, e.g. 1000 -> "1,000 kW". */
+export function formatKw(kw: number): string {
+  if (!Number.isFinite(kw) || kw <= 0) throw new RangeError(`Not a valid power: ${kw}`);
+  return `${kw.toLocaleString('en-US')} kW`;
+}

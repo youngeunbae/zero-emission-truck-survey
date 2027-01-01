@@ -2,13 +2,16 @@
 // e.g. "policy response shares for small fleets". Charts use these, so the
 // same question is always answered the same way.
 import type {
+  AttributeLevel,
   Distribution,
   FleetGroup,
   SampleSizes,
   SectionId,
   SectionSize,
+  Simulator,
   TechPerceptions,
   TidyTree,
+  TruckId,
 } from './types.ts';
 
 export function sectionSize(sizes: SampleSizes, id: SectionId): SectionSize {
@@ -64,4 +67,16 @@ export function tidyShares(tree: TidyTree, group: FleetGroup) {
       share: n > 0 ? node.counts[group] / n : 0,
     }))
     .sort((a, b) => b.count - a.count || a.parent_id - b.parent_id || a.child_id - b.child_id);
+}
+
+/** One truck's levels of one simulator attribute, lowest first. Empty when the
+ *  truck doesn't have that attribute (e.g. diesel has no on-site station cost). */
+export function attributeLevels(
+  simulator: Pick<Simulator, 'levels'>,
+  attribute: string,
+  truck: TruckId,
+): AttributeLevel[] {
+  return simulator.levels
+    .filter((l) => l.attribute === attribute && l.alternative === truck)
+    .sort((a, b) => a.order - b.order);
 }

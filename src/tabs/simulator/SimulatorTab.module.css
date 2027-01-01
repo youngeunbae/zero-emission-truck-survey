@@ -1,0 +1,44 @@
+.simulator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.simulator header p {
+  margin: var(--space-2) 0 0;
+}
+
+.simulator header .source {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* The space between the cards is a margin, not a grid gap: the Quick Results strip at
+   the end must not add any. */
+.card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-input-area);
+}
+
+.card + .card {
+  margin-top: var(--space-5);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+
+/* Keeps a control clear of the tab strip (top) and the Quick Results panel (bottom)
+   when the keyboard moves focus to it (WCAG 2.2, "focus not obscured"). */
+.stage :is(a, button, input, select, summary, [role='slider']) {
+  scroll-margin-block: 4rem 13rem;
+}
