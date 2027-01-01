@@ -1,0 +1,1 @@
+import{d as e,o as t,u as n}from"./index-DS1zlnsE.js";var r=e(n(),1),i={placeholder:`_placeholder_1163c_1`},a=t();function o({heading:e,text:t}){let n=r.useId();return a.jsxs(`section`,{className:i.placeholder,"aria-labelledby":n,children:[a.jsx(`h2`,{id:n,children:e}),a.jsx(`p`,{children:t})]})}export{o as t};
