@@ -145,9 +145,9 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 - **Two slider zones.** White = "Included in survey"; solid slate blue = "Not included in survey". The legend sits at the bottom right of the section, with an ⓘ: "The shaded area represents attribute levels that were not included in the original survey experiment. Results for these levels are exploratory and may be less reliable than those evaluated in the survey."
 - **Battery-electric charging time** recalculates from range, with a charger selector: "Charger: 50 / 150 / 350 / 1,000 kW". Example readout: "About 2 hr 30 min", in grey, with an "Estimated" tag. ⓘ: "Larger batteries generally require more time to charge, while higher charging rates can reduce charging time. Based on the selected driving range and charger rate, using assumptions about battery capacity, charging time is estimated. See the Choice Experiment paper for further details."
 - **Significance markers.** Controls tied to terms with robust p > 0.05 get a small "Weak evidence" tag and ⓘ (Appendix B). For example:
-  - Hydrogen on-site station cost: "The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks."
+  - Hydrogen on-site station costs: "The survey results do not provide clear statistical evidence that this attribute influences the choice of hydrogen trucks."
   - Off-site station: "The survey results suggest that access to an off-site charging or fueling station within 20 minutes may influence truck choices mainly among small organizations. However, the statistical evidence for this effect is weak."
-  - Fuel and maintenance cost: "The survey results do not provide strong statistical evidence that this attribute influences truck choices for either small or large fleets (p = 0.26 and 0.14, respectively) though the evidence is somewhat stronger for large fleets." The p-values are the robust ones, read from `robust_p`.
+  - Fuel and maintenance costs: "The survey results do not provide strong statistical evidence that this attribute influences truck choices for either small or large fleets (p = 0.26 and 0.14, respectively) though the evidence is somewhat stronger for large fleets." The p-values are the robust ones, read from `robust_p`.
 
 **Results: section "Estimated Choice Probabilities", two equal panels, free choice first.** Data tables have the columns "Truck" and "Choice Probability". Image files are named `truck-choice-probability-free.png` and `truck-choice-probability-required.png`.
 
@@ -163,7 +163,7 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 
 **ⓘ "Scenario settings and sources"** (below the limitations): a table with every preset value per truck and scenario and numbered sources, from `simulator.json`. Values without a source show "Scenario assumption". Line above the table: "Numbers in brackets refer to the sources below the table."
 
-**Downloaded images**, top to bottom: title and result bar; a "Fleet Profile" box with the five answers; a "Scenario Settings: [scenario]" box with the attribute table for the trucks in that bar, where "*" marks levels "Not included in survey"; the text under the results; "Source: Bae et al. (2025), Choice Experiment paper. Based on 54 fleets that did the truck-choice tasks."
+**Downloaded images**, top to bottom: title and result bar; a "Fleet Profile" box with the answers (no revenue for large fleets); a "Scenario Settings: [scenario]" box with the attribute table for the trucks in that bar, where "*" marks levels "Not included in survey"; the text under the results; "Source: Bae et al. (2025), Choice Experiment paper. Based on 54 fleets that did the truck-choice tasks."
 
 **"Show the math" drawer**
 

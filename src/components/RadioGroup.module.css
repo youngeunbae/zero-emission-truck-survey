@@ -47,7 +47,7 @@
   background: var(--color-hover);
 }
 
-/* Picked: heavier border and text, not color alone. */
+/* Picked: bold white text on a dark fill, not color alone. */
 .option input:checked + span {
   border-color: var(--color-selected-ring);
   background: var(--color-selected);

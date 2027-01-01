@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -127,7 +128,7 @@ test('scrolling the page with a finger on a slider does not change it', async ({
   await expect(slider).toHaveAttribute('aria-valuetext', /^150% of diesel/);
 });
 
-test('every step of a slider can be reached with the arrow keys and by dragging', async ({
+test('every step of a slider can be reached with the arrow keys, by tapping and by dragging', async ({
   page,
 }) => {
   await open(page);
@@ -151,6 +152,11 @@ test('every step of a slider can be reached with the arrow keys and by dragging'
 
   const box = await slider.boundingBox();
   const y = (box?.y ?? 0) + (box?.height ?? 0) / 2;
+  // Taps: each step in turn, also when the handle on the step before covers it.
+  for (const [i, x] of places.entries()) {
+    await page.mouse.click(x, y);
+    await expect(slider).toHaveAttribute('aria-valuetext', new RegExp(`^${values[i]} of diesel`));
+  }
   await page.mouse.move(places[9] ?? 0, y);
   await page.mouse.down();
   for (const i of [8, 7, 6, 2]) {
@@ -237,7 +243,13 @@ test('data table and image download', async ({ page }) => {
   await free(page)
     .getByRole('button', { name: /^Download PNG/ })
     .click();
-  expect((await download).suggestedFilename()).toBe('truck-choice-probability-free.png');
+  const image = await download;
+  expect(image.suggestedFilename()).toBe('truck-choice-probability-free.png');
+  // A PNG stores its width and height in bytes 16 to 23. Twice 1,100 px wide, and tall
+  // enough for the bar and both settings boxes.
+  const bytes = await readFile(await image.path());
+  expect(bytes.readUInt32BE(16)).toBe(2200);
+  expect(bytes.readUInt32BE(20)).toBeGreaterThan(2000);
 });
 
 test('Custom keeps every level and shows what to do next', async ({ page }) => {

@@ -53,6 +53,7 @@ export function SteppedSlider(props: SteppedSliderProps) {
   const { label, outsideText, steps, value, onChange, onSettled } = props;
   const valueAtTouch = useRef(value);
   const cancelled = useRef(false);
+  const pressedAt = useRef(0);
   const index = steps.findIndex((s) => s.value === value);
   const current = steps[index];
   if (!current) throw new Error(`${label}: ${value} is not one of the slider's levels`);
@@ -64,7 +65,7 @@ export function SteppedSlider(props: SteppedSliderProps) {
     if (step && step.value !== value) onChange(step.value);
   };
   const pressTo = (i: number) => {
-    if (!steps[i]) return;
+    if (!steps[i] || i === index) return;
     moveTo(i);
     onSettled?.();
   };
@@ -88,6 +89,14 @@ export function SteppedSlider(props: SteppedSliderProps) {
         thumbAlignment="center"
         value={[(positions[index] ?? 0) * SCALE]}
         onValueChange={([at]) => at !== undefined && moveTo(nearestStep(positions, at / SCALE))}
+        // A press on the handle does nothing by itself, but where steps are close
+        // together the handle covers the next one. So a tap there moves to the step
+        // under the finger, as it does anywhere else on the slider.
+        onClick={(event) => {
+          if (Math.abs(event.clientX - pressedAt.current) > 3) return; // End of a drag.
+          const { left, width } = event.currentTarget.getBoundingClientRect();
+          pressTo(nearestStep(positions, (event.clientX - left) / width));
+        }}
         // The built-in keys would move one thousandth at a time.
         onKeyDown={(event) => {
           const next = stepForKey(event.key, index, steps.length - 1);
@@ -97,7 +106,8 @@ export function SteppedSlider(props: SteppedSliderProps) {
         }}
         // A finger that lands on the slider but then scrolls the page makes the
         // browser cancel the touch. Undo the change, so scrolling never moves a slider.
-        onPointerDownCapture={() => {
+        onPointerDownCapture={(event) => {
+          pressedAt.current = event.clientX;
           valueAtTouch.current = value;
           cancelled.current = false;
         }}
