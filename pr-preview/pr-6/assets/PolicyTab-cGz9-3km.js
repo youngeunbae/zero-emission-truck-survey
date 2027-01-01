@@ -1,1 +1,0 @@
-import{t as e}from"./Placeholder-DsT3276U.js";import{a as t,o as n}from"./index-Ch69xA4b.js";var r={placeholder:`TODO(Yune): content for this tab arrives in a later milestone.`},i=t();function a(){return i.jsx(e,{heading:n.policy,text:r.placeholder})}export{a as PolicyTab};
