@@ -407,6 +407,13 @@ test('no sideways scrolling at 320 px, with every section open', async ({ page }
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+
+  // A cut-off table would hide significance markers.
+  await page.getByRole('button', { name: 'Show the math' }).click();
+  const hidden = await page
+    .getByRole('region', { name: 'Joint Model Parameters' })
+    .evaluate((table) => table.scrollWidth - table.clientWidth);
+  expect(hidden).toBeLessThanOrEqual(0);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

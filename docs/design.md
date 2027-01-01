@@ -168,7 +168,20 @@ Selected buttons and the slider handles are dark navy, with white text on the bu
 **"Show the math" drawer**
 
 - Opens from a "Show the math" button at the end of the results. Title inside: "Show the Math". Sections: "Utility Functions", "Choice Probabilities" (the logit formula) and "Joint Model Parameters".
-- Under the utility functions: "Terms that depend on the fleet profile" (the 04b formulas) and "Variables", a short list of what each variable name means.
+- Utility functions are grouped as "If a zero-emission truck were required", "Free choice: fleets without natural gas trucks" and "Free choice: fleets with natural gas trucks". Below them: "Terms That Depend on the Fleet Profile" (the 04b formulas) and "Variables and Symbols":
+  - V, P: "Utility and choice probability of a truck"
+  - i, j: "The truck in question, and every truck in the choice"
+  - `asc_`, `b_`, `mu_`: "Truck constants, coefficients, and scale of the free choice"
+  - `bet_`, `hfcet_`, `cngt_`, `dt_`: "Battery-electric, hydrogen, CNG and diesel trucks"
+  - pcost: "Purchase price (1 = same as diesel)"
+  - ocost: "Fuel and maintenance costs (1 = same as diesel)"
+  - range: "Driving range (in 100 miles)"
+  - offsite_binary: "Off-site station within 20 minutes (1 = yes, 0 = no)"
+  - onsite: "Share of on-site station costs paid by the fleet (1 = all)"
+  - small_fleet, large_fleet: "Fleet size (1 = yes, 0 = no)"
+  - small_org, large_org: "Organization size (1 = yes, 0 = no)"
+  - bet_adopter, hfcet_adopter: "Currently operating that truck type (1 = yes, 0 = no)"
+- Table columns: "Parameter", "Estimate", "Classical t", "Robust t". The constant that is set to 0 shows "(fixed)".
 - Markers: "*** p < 0.01, ** p < 0.05, * p < 0.10", from robust p.
 - Utility functions and the joint model's parameter table, with both classical and robust t columns, and this sentence: "Robust standard errors account for each fleet answering 12 choices; significance markers use robust t." Markers in the table are therefore worked out from `robust_p`; the `stars` field holds the paper's stars, which follow classical t, and is not shown.
 - Only the joint model is shown, because it is the model the simulator uses. Under the table: "The Choice Experiment paper (Table 5) also reports separate models for the required choice and the free choice.", with a link to the paper.

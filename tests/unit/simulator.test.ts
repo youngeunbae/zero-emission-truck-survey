@@ -314,7 +314,7 @@ describe('scenario comparison', () => {
 describe('Show the math', () => {
   // Calculates a formula exactly as written on screen ("a + b * (c + d)").
   const evaluate = (formula: string, values: Record<string, number>): number => {
-    const tokens = formula.match(/\w+|[()+*]/g) ?? [];
+    const tokens = formula.match(/\w+|[^\s\w]/g) ?? [];
     let i = 0;
     const factor = (): number => {
       const token = tokens[i++];
@@ -343,14 +343,17 @@ describe('Show the math', () => {
       }
       return result;
     };
-    return sum();
+    const result = sum();
+    if (i !== tokens.length) throw new Error(`Can't read "${tokens[i]}" in ${formula}`);
+    return result;
   };
 
   it.each([
-    ['small company', 'small', 'under_15m'],
-    ['small fleet, large company', 'small', '15m_plus'],
-    ['large fleet', 'large', '15m_plus'],
-  ] as const)('the formulas on screen give the model probabilities (%s)', (_, size, revenue) => {
+    ['small company', 'small', 'under_15m', 1, 0],
+    ['small fleet, large company', 'small', '15m_plus', 0, 1],
+    ['large fleet', 'large', '15m_plus', 1, 1],
+  ] as const)('the formulas on screen give the model probabilities (%s)', (...args) => {
+    const [, size, revenue, bet, hfcet] = args;
     for (const segment of ['non_ngv', 'ngv'] as const) {
       for (const scenario of simulator.scenarios) {
         const levels = scenarioLevels(scenario);
@@ -363,8 +366,8 @@ describe('Show the math', () => {
           large_fleet: 1 - small,
           small_org: smallOrg,
           large_org: 1 - smallOrg,
-          bet_adopter: 1,
-          hfcet_adopter: 0,
+          bet_adopter: bet,
+          hfcet_adopter: hfcet,
         };
         for (const [name, formula] of DERIVED_TERMS) values[name] = evaluate(formula, values);
 
@@ -372,8 +375,8 @@ describe('Show the math', () => {
           fleetSize: size,
           revenue,
           segment,
-          betAdopter: true,
-          hfcetAdopter: false,
+          betAdopter: bet === 1,
+          hfcetAdopter: hfcet === 1,
         });
         const groups = utilityGroups(simulator.utilities);
         for (const [id, shares] of [

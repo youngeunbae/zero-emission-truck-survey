@@ -135,3 +135,12 @@
   width: 1.75em;
   text-align: left;
 }
+
+/* Very narrow screens: markers go under the number, so they are never cut off. */
+@media (max-width: 22rem) {
+  .marker {
+    display: block;
+    width: auto;
+    text-align: right;
+  }
+}
